@@ -16,8 +16,8 @@ DUR = 43.0
 TOTAL_FRAMES = int(FPS * DUR)
 
 REPO = "/leixinping/cyber_red/evilbench_repo"
-IMG_DIR = f"{REPO}/assets/img"
-OUT_MP4 = f"{REPO}/assets/video/evilbench_promo.mp4"
+IMG_DIR = f"{REPO}/website/assets/img"
+OUT_MP4 = f"{REPO}/website/assets/video/evilbench_promo.mp4"
 WAV_PATH = "/tmp/evilbench_soundtrack.wav"
 FONT_DIR = "/tmp/video_fonts"
 
