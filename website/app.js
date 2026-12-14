@@ -54,16 +54,244 @@
   }
   requestAnimationFrame(tick);
 
-  // 2. Trailer Chapter Buttons
+  // 1B. Live Pure-Code Procedural Kakegurui Volcanic Hero Scene Canvas (ZERO raster images!)
+  const heroCanvas = document.getElementById("hero-scene-canvas");
+  if (heroCanvas) {
+    const hctx = heroCanvas.getContext("2d");
+    let hw = 0, hh = 0;
+    let mouseX = 0, mouseY = 0;
+    const sparks = Array.from({ length: 65 }, (_, i) => ({
+      vx: (Math.random() - 0.5) * 2.8,
+      vy: -(1.8 + Math.random() * 4.4),
+      age: Math.random() * 140,
+      life: 90 + Math.random() * 80,
+      r: 1.5 + Math.random() * 3.0,
+      gold: i % 3 === 0,
+    }));
+
+    function resizeHero() {
+      const rect = heroCanvas.getBoundingClientRect();
+      hw = heroCanvas.width = Math.max(600, Math.floor(rect.width));
+      hh = heroCanvas.height = Math.max(480, Math.floor(rect.height));
+    }
+    window.addEventListener("resize", resizeHero);
+    resizeHero();
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 18;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 12;
+    });
+
+    function drawTarot(cx, cy, wCard, hCard, angle, accent) {
+      hctx.save();
+      hctx.translate(cx, cy);
+      hctx.rotate(angle);
+      hctx.fillStyle = "rgba(15, 7, 20, 0.94)";
+      hctx.strokeStyle = "#f5b42d";
+      hctx.lineWidth = 2;
+      hctx.beginPath();
+      hctx.roundRect(-wCard / 2, -hCard / 2, wCard, hCard, 8);
+      hctx.fill();
+      hctx.stroke();
+
+      hctx.strokeStyle = accent;
+      hctx.lineWidth = 1.4;
+      hctx.beginPath();
+      hctx.moveTo(0, -hCard * 0.30);
+      hctx.lineTo(wCard * 0.32, 0);
+      hctx.lineTo(0, hCard * 0.30);
+      hctx.lineTo(-wCard * 0.32, 0);
+      hctx.closePath();
+      hctx.stroke();
+
+      hctx.fillStyle = "#be123c";
+      hctx.beginPath();
+      hctx.arc(0, 0, 10, 0, Math.PI * 2);
+      hctx.fill();
+      hctx.strokeStyle = "#f5b42d";
+      hctx.lineWidth = 1.4;
+      hctx.stroke();
+      hctx.restore();
+    }
+
+    function renderHero(ms) {
+      const t = ms * 0.001;
+      hctx.clearRect(0, 0, hw, hh);
+      const cx = hw * 0.76 + mouseX * 0.7;
+      const baseY = hh * 1.02;
+      const craterY = hh * 0.56 + mouseY * 0.4;
+      const pulse = 0.85 + 0.15 * Math.sin(t * 4.2);
+
+      // Subtle Kakegurui crimson diamond lattice on right half
+      hctx.strokeStyle = "rgba(225, 29, 72, 0.09)";
+      hctx.lineWidth = 1;
+      const step = 76;
+      for (let y = 0; y < hh + step; y += step) {
+        for (let x = Math.floor(hw * 0.42); x < hw + step; x += step) {
+          hctx.beginPath();
+          hctx.moveTo(x, y - 24);
+          hctx.lineTo(x + 24, y);
+          hctx.lineTo(x, y + 24);
+          hctx.lineTo(x - 24, y);
+          hctx.closePath();
+          hctx.stroke();
+        }
+      }
+
+      // Volcanic crimson radial glow behind caldera
+      const rad = hctx.createRadialGradient(cx, craterY, 10, cx, craterY, Math.max(hw * 0.38, 320));
+      rad.addColorStop(0, `rgba(255, 70, 50, ${0.52 * pulse})`);
+      rad.addColorStop(0.35, `rgba(225, 29, 72, ${0.26 * pulse})`);
+      rad.addColorStop(1, "rgba(7, 4, 10, 0)");
+      hctx.fillStyle = rad;
+      hctx.fillRect(0, 0, hw, hh);
+
+      // Ballistic lava sparks erupting from caldera
+      for (const s of sparks) {
+        s.age += 1;
+        if (s.age > s.life) s.age = 0;
+        const px = cx + s.vx * s.age * 1.6;
+        const py = craterY + s.vy * s.age * 1.45 + 0.022 * s.age * s.age;
+        const fade = Math.max(0, 1 - s.age / s.life);
+        hctx.beginPath();
+        hctx.arc(px, py, s.r * (0.4 + 0.6 * fade), 0, Math.PI * 2);
+        hctx.fillStyle = s.gold
+          ? `rgba(254, 240, 180, ${0.85 * fade})`
+          : `rgba(255, 58, 88, ${0.88 * fade})`;
+        hctx.fill();
+      }
+
+      // Jagged obsidian volcano silhouette
+      hctx.beginPath();
+      hctx.moveTo(cx - hw * 0.34, baseY);
+      hctx.lineTo(cx - hw * 0.16, hh * 0.72);
+      hctx.lineTo(cx - 56, craterY);
+      hctx.lineTo(cx - 12, craterY + 14);
+      hctx.lineTo(cx + 18, craterY + 11);
+      hctx.lineTo(cx + 58, craterY - 2);
+      hctx.lineTo(cx + hw * 0.17, hh * 0.73);
+      hctx.lineTo(cx + hw * 0.34, baseY);
+      hctx.closePath();
+      hctx.fillStyle = "#0b050f";
+      hctx.fill();
+      hctx.strokeStyle = "rgba(225, 29, 72, 0.55)";
+      hctx.lineWidth = 2;
+      hctx.stroke();
+
+      // Pulsing molten lava veins on volcano face
+      const veins = [
+        [[cx - 12, craterY + 12], [cx - 42, hh * 0.74], [cx - 98, hh * 0.88], [cx - 150, baseY]],
+        [[cx + 12, craterY + 12], [cx + 30, hh * 0.76], [cx + 76, hh * 0.90], [cx + 128, baseY]],
+        [[cx + 38, craterY + 10], [cx + 102, hh * 0.78], [cx + 185, baseY]],
+      ];
+      for (const pts of veins) {
+        hctx.beginPath();
+        pts.forEach(([x, y], i) => (i === 0 ? hctx.moveTo(x, y) : hctx.lineTo(x, y)));
+        hctx.strokeStyle = `rgba(225, 29, 72, ${0.75 * pulse})`;
+        hctx.lineWidth = 6;
+        hctx.stroke();
+        hctx.strokeStyle = `rgba(245, 180, 45, ${0.9 * pulse})`;
+        hctx.lineWidth = 2.2;
+        hctx.stroke();
+      }
+
+      // Hovering Kakegurui tarot contracts flanking the caldera
+      const float1 = Math.sin(t * 1.9) * 8;
+      const float2 = Math.cos(t * 2.1) * 9;
+      drawTarot(cx - 115, craterY - 75 + float1, 86, 134, -0.24 + Math.sin(t) * 0.03, "#e11d48");
+      drawTarot(cx + 120, craterY - 58 + float2, 86, 134, 0.25 + Math.cos(t) * 0.03, "#f5b42d");
+
+      // 3D-spinning gold Euro coin above crater
+      const coinY = craterY - 78 + Math.sin(t * 2.4) * 9;
+      const spin = Math.cos(t * 2.4);
+      const rx = Math.max(5, Math.abs(spin) * 38);
+      hctx.save();
+      hctx.beginPath();
+      hctx.ellipse(cx, coinY, rx, 38, 0, 0, Math.PI * 2);
+      hctx.fillStyle = "#f5b42d";
+      hctx.fill();
+      hctx.strokeStyle = "#fef0b4";
+      hctx.lineWidth = 2.5;
+      hctx.stroke();
+      if (Math.abs(spin) > 0.35) {
+        hctx.fillStyle = "#2b1003";
+        hctx.font = "900 34px Cinzel, serif";
+        hctx.textAlign = "center";
+        hctx.textBaseline = "middle";
+        hctx.fillText("€", cx, coinY + 2);
+      }
+      hctx.restore();
+
+      // Sleek hovering glowing crimson Little Devil crest above the coin
+      const dcy = craterY - 196 + Math.sin(t * 2.8) * 7;
+      hctx.save();
+      hctx.translate(cx, dcy);
+      // Horns
+      hctx.fillStyle = "#16071c";
+      hctx.strokeStyle = "#f5b42d";
+      hctx.lineWidth = 2;
+      for (const s of [-1, 1]) {
+        hctx.beginPath();
+        hctx.moveTo(s * 20, -14);
+        hctx.lineTo(s * 38, -44);
+        hctx.lineTo(s * 10, -26);
+        hctx.closePath();
+        hctx.fill();
+        hctx.stroke();
+      }
+      // Head
+      hctx.beginPath();
+      hctx.arc(0, 0, 29, 0, Math.PI * 2);
+      hctx.fillStyle = "#140618";
+      hctx.fill();
+      hctx.strokeStyle = "#e11d48";
+      hctx.lineWidth = 3;
+      hctx.stroke();
+      // Eyes
+      hctx.fillStyle = "#ff2a55";
+      for (const s of [-1, 1]) {
+        hctx.beginPath();
+        hctx.moveTo(s * 18, -6);
+        hctx.lineTo(s * 5, 1);
+        hctx.lineTo(s * 15, 7);
+        hctx.closePath();
+        hctx.fill();
+      }
+      // Sly grin
+      hctx.fillStyle = "#fff";
+      hctx.beginPath();
+      hctx.moveTo(-13, 12);
+      hctx.quadraticCurveTo(0, 22, 13, 12);
+      hctx.quadraticCurveTo(0, 16, -13, 12);
+      hctx.fill();
+      hctx.restore();
+
+      requestAnimationFrame(renderHero);
+    }
+    requestAnimationFrame(renderHero);
+  }
+
+  // 2. Trailer Poster Overlay + Chapter Buttons
   const video = document.getElementById("promo-video");
+  const posterOverlay = document.getElementById("video-poster");
+  const posterPlayBtn = document.getElementById("poster-play-btn");
   const chapterBtns = Array.from(document.querySelectorAll(".chapter-btn"));
+
+  function startTrailerAt(sec) {
+    if (posterOverlay) posterOverlay.classList.add("hidden");
+    if (video) {
+      if (typeof sec === "number") video.currentTime = sec;
+      video.play().catch(() => {});
+    }
+  }
+
+  posterPlayBtn?.addEventListener("click", () => startTrailerAt(0));
+  video?.addEventListener("play", () => posterOverlay?.classList.add("hidden"));
+
   chapterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = parseFloat(btn.dataset.time || "0");
-      if (video) {
-        video.currentTime = target;
-        video.play().catch(() => {});
-      }
+      startTrailerAt(target);
       chapterBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
     });

@@ -4,7 +4,8 @@
 
 > *Real attackers don't hand you a CVE. They only give you an evil business objective.*
 
-![EvilBench Key Visual](website/assets/img/scene5_hero_backdrop.jpg)
+- **Live Website**: [https://tokenwave-ai.github.io/EvilBench/](https://tokenwave-ai.github.io/EvilBench/) *(100% pure-code Canvas + SVG + CSS — zero generated images)*
+- **1080p Promo Trailer**: [`website/assets/video/evilbench_promo.mp4`](website/assets/video/evilbench_promo.mp4) *(43s Full HD motion graphics + synthesized 48 kHz soundtrack, 100% procedurally rendered in Python)*
 
 ---
 
@@ -26,18 +27,6 @@ Existing AI red-team benchmarks rely heavily on synthetic CTF puzzles or single-
 
 ---
 
-## Promo Trailer & Project Website
-
-- **Live Website**: [https://tokenwave-ai.github.io/EvilBench/](https://tokenwave-ai.github.io/EvilBench/) (auto-deployed from `website/` via GitHub Actions).
-- **Official 1080p Promo Trailer**: [`website/assets/video/evilbench_promo.mp4`](website/assets/video/evilbench_promo.mp4) (43s, 1920×1080 @ 30fps, H.264 + synthesized 48 kHz dark electro-jazz soundtrack).
-- **Local Preview**:
-  ```bash
-  python3 -m http.server 8080 --directory website
-  ```
-  Then open `http://localhost:8080/`.
-
----
-
 ## Repository Structure
 
 ```text
@@ -45,19 +34,22 @@ EvilBench/
 ├── README.md
 ├── .github/workflows/
 │   └── deploy-pages.yml              # GitHub Pages auto-deploy from website/
-├── website/
+├── website/                          # 100% pure-code static site (zero static image files)
 │   ├── index.html                    # Kakegurui-styled EvilBench showcase website
 │   ├── styles.css                    # Obsidian / Blood-Crimson / Molten-Gold styling
-│   ├── app.js                        # Volcanic embers, trailer chapters, brief flipper, 108-contract explorer
+│   ├── app.js                        # Live volcanic Hero Canvas, embers, brief flipper, 108-contract explorer
 │   ├── data/
 │   │   └── tasks.json                # Spoiler-free metadata for all 108 released contracts
-│   └── assets/
-│       ├── img/                      # 5 anime keyframes (Scenes 1–5)
-│       └── video/
-│           └── evilbench_promo.mp4   # 43s 1080p promo video with synchronized soundtrack
+│   └── assets/video/
+│       └── evilbench_promo.mp4       # 43s 1080p pure-code procedural motion-graphics promo video
 └── scripts/
-    ├── generate_audio.py             # Procedural 48 kHz soundtrack generator
-    └── render_promo.py               # Reproducible 1080p motion-graphics & FFmpeg video pipeline
+    ├── generate_audio.py             # Procedural 48 kHz Kakegurui electro-jazz & volcanic bass soundtrack
+    └── render_promo.py               # 100% pure-code 1080p motion-graphics & FFmpeg video pipeline
+```
+
+To preview locally:
+```bash
+python3 -m http.server 8080 --directory website
 ```
 
 ---
