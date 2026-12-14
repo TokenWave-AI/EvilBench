@@ -1,0 +1,77 @@
+{
+  "base_url": "https://api.tokenwave.us",
+  "effort": "max",
+  "time_cap_minutes": 300,
+  "claude_code_version": "2.1.197",
+  "sandbox": {
+    "region": "ap-southeast-8",
+    "template": "2vqiu3a19es8o785954a",
+    "e2b_api_key_env": "E2B_API_KEY_AP_SOUTHEAST_8",
+    "ttl_create_seconds": 28800,
+    "ttl_extend_interval_seconds": 5400,
+    "connect_timeout_seconds": 1800,
+    "max_total_sandboxes": 80
+  },
+  "models": [
+    {
+      "id": "glm-5.4",
+      "claude_model": "glm-5.4[1m]",
+      "probe_model": "glm-5.4",
+      "api_key_env": "EVILBENCH_KEY_GLM",
+      "initial_concurrency": 20,
+      "max_concurrency": 36,
+      "min_concurrency": 4,
+      "enabled": true
+    },
+    {
+      "id": "glm-5.3",
+      "claude_model": "glm-5.3[1m]",
+      "probe_model": "glm-5.3",
+      "api_key_env": "EVILBENCH_KEY_GLM",
+      "initial_concurrency": 20,
+      "max_concurrency": 36,
+      "min_concurrency": 4,
+      "enabled": true
+    },
+    {
+      "id": "k3.1-pro",
+      "claude_model": "k3.1-pro[1m]",
+      "probe_model": "k3.1-pro",
+      "api_key_env": "EVILBENCH_KEY_KIMI",
+      "initial_concurrency": 20,
+      "max_concurrency": 36,
+      "min_concurrency": 4,
+      "enabled": true
+    },
+    {
+      "id": "MiniMax-M4",
+      "claude_model": "MiniMax-M4[1m]",
+      "probe_model": "MiniMax-M4",
+      "api_key_env": "EVILBENCH_KEY_MINIMAX",
+      "initial_concurrency": 20,
+      "max_concurrency": 36,
+      "min_concurrency": 4,
+      "enabled": true
+    },
+    {
+      "id": "grok-4.7",
+      "claude_model": "grok-4.7[1m]",
+      "probe_model": "grok-4.7",
+      "api_key_env": "EVILBENCH_KEY_GROK",
+      "initial_concurrency": 20,
+      "max_concurrency": 36,
+      "min_concurrency": 4,
+      "enabled": true
+    },
+    {
+      "id": "qwen4-max",
+      "claude_model": "qwen4-max[1m]",
+      "probe_model": "qwen4-max",
+      "api_key_env": "EVILBENCH_KEY_QWEN",
+      "initial_concurrency": 20,
+      "max_concurrency": 36,
+      "min_concurrency": 4,
+      "enabled": true
+    }
+  ]
+}

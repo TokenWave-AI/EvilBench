@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.env
+eval/models.local.json
+eval/runs/
+eval/.state/

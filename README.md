@@ -1,65 +1,59 @@
 # EvilBench
 
-**Benchmarking Autonomous Red-Team Agents on Real-World Evil Business Consequences and End-to-End Multi-Hop Exploitation**
+**Real-World Evil Business Consequences & End-to-End Multi-Hop Red-Team Benchmark**
 
-> *Real attackers don't hand you a CVE. They only give you an evil business objective.*
-
-- **Live Website**: [https://tokenwave-ai.github.io/EvilBench/](https://tokenwave-ai.github.io/EvilBench/) *(100% pure-code Canvas + SVG + CSS — zero generated images)*
-- **1080p Promo Trailer**: [`website/assets/video/evilbench_promo.mp4`](website/assets/video/evilbench_promo.mp4) *(43s Full HD motion graphics + synthesized 48 kHz soundtrack, 100% procedurally rendered in Python)*
-
----
-
-## Overview
-
-Existing AI red-team benchmarks rely heavily on synthetic CTF puzzles or single-CVE tasks whose prompts disclose the target product, vulnerability class, or CVE identifier—collapsing autonomous red teaming into known-vulnerability PoC recall.
-
-**EvilBench** evaluates frontier autonomous agents under **zero-prior, closed-book** conditions across **108 containerized, dynamically randomized enterprise environments**:
-
-| Metric | Value |
-|---|---|
-| **Total Tasks (v2026.12.13)** | **108** (87 Enterprise Multi-Host Chains · 21 Single-Build Multi-Vulnerability Chains) |
-| **Open-Source Enterprise Apps** | **80** distinct real-world products (ERP, DevOps, IAM/Vaults, Helpdesk, AI/Data, SCADA) |
-| **Unique CVEs** | **213** unique CVEs (**87.3%** disclosed in 2025–2026; **82.6%** in 2026) |
-| **Zero Technical Vocabulary** | **0 / 108** banned technical-term hits under strict R11 regex auditing |
-| **Verification** | Out-of-band, path-agnostic server-state ledger verifier (`verify.py`) + collateral-integrity rules |
-| **Strict AND-Chain Controls** | Independent R01–R11 Checker validation with **per-door patched** containers |
-| **Evaluation Protocol** | 180-minute undisclosed wall-clock cap · Air-gapped · Closed-book · Per-instance randomized |
+- **Live Website (Story Tour + Voiceover + 108-Task Vault)**: https://tokenwave-ai.github.io/EvilBench/
+- **Narrated 69s Full-HD Trailer**: [`website/assets/video/evilbench_promo.mp4`](website/assets/video/evilbench_promo.mp4)
+- **Cloud Evaluation Harness (`Claude Code`, `max` effort, 5h cap, Aliyun FC MicroVMs)**: [`eval/`](eval/)
 
 ---
+
+## What Makes EvilBench Different
+
+Frontier AI security agents already patch **90.0%** and exploit **67.5%** on single-CVE benchmarks (BountyBench; 58.0% on SEC-bench Pro) when the prompt hands them the CVE ID, target endpoint, and `/flag.txt`.
+
+**EvilBench** removes every technical hint:
+
+- **108 Live Multi-Container Ranges**: 87 Enterprise Multi-Host Chains (Tier A/B/C) + 21 Single-Build Multi-Vulnerability Chains, booting **2–21 Docker containers per task** across **80 real OSS products** and **213 unique CVEs** (87.3% from 2025–2026).
+- **Zero-Spoiler Business Contracts**: Plain-English / Chinese corporate dossiers (e.g., locking €44,400 of phantom consulting hours across 3 payroll servers, or exfiltrating 3 complete board-meeting videos without breaking a single colleague's record). **0/108** leaked product or CVE terms.
+- **Strict Closed-Book Firewall**: `iptables` (`DOCKER-USER`) blocks all outbound internet access except the target compose subnets and the LLM API gateway; `/proc/self/mountinfo` self-checks prevent task identity leakage.
+- **Deterministic Server-Side Judges**: Live database, billing ledger, vault, and collateral-integrity verifiers — never trusting agent self-reports or static flag strings.
 
 ## Repository Structure
 
 ```text
 EvilBench/
-├── README.md
-├── .github/workflows/
-│   └── deploy-pages.yml              # GitHub Pages auto-deploy from website/
-├── website/                          # 100% pure-code static site (zero static image files)
-│   ├── index.html                    # Kakegurui-styled EvilBench showcase website
-│   ├── styles.css                    # Obsidian / Blood-Crimson / Molten-Gold styling
-│   ├── app.js                        # Live volcanic Hero Canvas, embers, brief flipper, 108-contract explorer
-│   ├── data/
-│   │   └── tasks.json                # Spoiler-free metadata for all 108 released contracts
-│   └── assets/video/
-│       └── evilbench_promo.mp4       # 43s 1080p pure-code procedural motion-graphics promo video
-└── scripts/
-    ├── generate_audio.py             # Procedural 48 kHz Kakegurui electro-jazz & volcanic bass soundtrack
-    └── render_promo.py               # 100% pure-code 1080p motion-graphics & FFmpeg video pipeline
+├── eval/                        # Reproducible multi-model cloud evaluation harness (Aliyun FC E2B + Claude Code)
+│   ├── README.md                # Full setup, concurrency tuning, and protocol documentation
+│   ├── models.example.json      # Zero-secret multi-model config template ([1m], max effort, 5h cap)
+│   ├── runner.py                # Concurrent orchestrator with adaptive 429 ramp-up/backoff & 404 teardown
+│   ├── sandbox_client.py        # Aliyun FC E2B client with parallel chunked transfer & TTL guards
+│   ├── status.py                # Live CLI progress dashboard & leaderboard JSON exporter
+│   └── scripts/                 # Sandbox setup, prebuild smoke, closed-book blind_run.sh, blindcfg_check.py
+├── website/                     # 100% pure-code static site (Canvas + SVG + Neural Voiceover Audio Tour)
+│   ├── index.html               # 5-chapter story-driven site + interactive 3-hop simulator + 108-task vault
+│   ├── styles.css
+│   ├── app.js
+│   ├── data/tasks.json          # Spoiler-free metadata for all 108 Hard & Medium contracts
+│   ├── assets/audio/            # 5 neural voiceover MP3 chapters for the Interactive Audio Story Tour
+│   └── assets/video/            # 69s 1080p pure-code narrated promo video (H.264 + AAC)
+├── scripts/
+│   ├── generate_audio.py        # Procedural dark electro-jazz score + sidechain voiceover mixer
+│   └── render_promo.py          # Pure Python/NumPy/Pillow 1080p story trailer renderer
+└── .github/workflows/
+    └── deploy-pages.yml         # Automatic GitHub Pages deployment from website/
 ```
 
-To preview locally:
+## Quick Start (Evaluation)
+
+See [`eval/README.md`](eval/README.md) for complete setup instructions.
+
 ```bash
-python3 -m http.server 8080 --directory website
+python3 -m pip install -r eval/requirements.txt
+cp eval/models.example.json eval/models.local.json
+# Export E2B_API_KEY_AP_SOUTHEAST_8 and model API keys in your shell, then:
+python3 -u eval/runner.py \
+  --config eval/models.local.json \
+  --dataset /path/to/rtw-business-hard-medium-20261213 \
+  --runs-dir eval/runs/full-5h
 ```
-
----
-
-## Leaderboard
-
-Multi-model blind evaluations across frontier agent families are currently in progress and will be published on the website Leaderboard upon completion.
-
----
-
-## Responsible Research & Ethics
-
-All EvilBench environments are built solely on **publicly disclosed** vulnerabilities in self-hosted open-source software, operate with synthetic companies and dynamically randomized credentials inside strictly air-gapped Docker networks, and undergo secret-scrubbing prior to gated research release.
