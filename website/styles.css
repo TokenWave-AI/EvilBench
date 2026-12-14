@@ -152,8 +152,8 @@ body {
 .hero-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #07050a 0%, rgba(7, 5, 10, 0.95) 42%, rgba(7, 5, 10, 0.52) 68%, rgba(7, 5, 10, 0.12) 100%),
-              linear-gradient(0deg, #07050a 0%, transparent 24%);
+  background: linear-gradient(90deg, #07050a 0%, rgba(7, 5, 10, 0.90) 40%, rgba(7, 5, 10, 0.36) 62%, rgba(7, 5, 10, 0.04) 100%),
+              linear-gradient(0deg, #07050a 0%, transparent 22%);
 }
 
 .hero-content {

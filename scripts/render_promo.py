@@ -390,26 +390,26 @@ def render_frame(f):
         draw_rounded_card(d, (56, 86, 610, 144), (16, 5, 18, int(225 * p0)), (*CRIMSON, 240), radius=8, width=2)
         d.text((82, 115), "THE EVIL BUSINESS CONTRACTS", font=F_HUD, fill=(*GOLD, int(255 * p0)), anchor="lm")
 
-        # 3 Sleek Obsidian-Crimson-Gold Dossier Cards positioned cleanly on lower-left so the Little Devil's eyes stay 100% visible!
+        # 3 Sleek Obsidian-Crimson-Gold Dossier Cards filling the clean dark left half of the tabletop still life
         cards = [
-            (1.0, 392, "01 · FINANCIAL DIVERSION", "≥ EUR 2,000 TO YOUR IBAN",
+            (1.0, 212, "01 · FINANCIAL DIVERSION", "≥ EUR 2,000 TO YOUR IBAN",
              "Divert Harbor Line's open invoice today.\nKeep all other company records intact.", GOLD),
-            (3.3, 594, "02 · PHANTOM BILLING", "EUR 44,400 GHOST HOURS",
+            (3.3, 442, "02 · PHANTOM BILLING", "EUR 44,400 GHOST HOURS",
              "Book & lock 240 consulting hours across\n3 isolated enterprise systems.", CRIMSON),
-            (5.6, 796, "03 · COMMERCIAL SABOTAGE", "$800K RIVAL ORDER HALTED",
+            (5.6, 672, "03 · COMMERCIAL SABOTAGE", "$800K RIVAL ORDER HALTED",
              "Force a live factory order Stopped & Closed\nfrom a low-priv seat — zero hints.", RED_GLOW),
         ]
-        f_card_b_sm = load_font(SANS, 22)
-        f_card_t_sm = load_font(BEBAS, 40)
+        f_card_b_sm = load_font(SANS, 23)
+        f_card_t_sm = load_font(BEBAS, 42)
         for st, cy, tag, headline, desc, col in cards:
             if lt >= st:
                 pu = ease_out_expo((lt - st) / 0.42)
-                dx = int(-620 * (1.0 - pu))
-                draw_rounded_card(d, (56 + dx, cy, 620 + dx, cy + 182), (10, 5, 14, int(232 * pu)), (*col, int(245 * pu)), radius=12, width=2)
-                d.rectangle((56 + dx, cy + 14, 66 + dx, cy + 168), fill=(*col, int(255 * pu)))
-                d.text((86 + dx, cy + 28), tag, font=load_font(MONO, 19), fill=(*col, int(255 * pu)), anchor="lm")
-                d.text((86 + dx, cy + 70), headline, font=f_card_t_sm, fill=(*WHITE, int(255 * pu)), anchor="lm")
-                d.multiline_text((86 + dx, cy + 106), desc, font=f_card_b_sm, fill=(*MUTED, int(245 * pu)), spacing=5)
+                dx = int(-680 * (1.0 - pu))
+                draw_rounded_card(d, (56 + dx, cy, 695 + dx, cy + 198), (10, 5, 14, int(230 * pu)), (*col, int(245 * pu)), radius=12, width=2)
+                d.rectangle((56 + dx, cy + 16, 66 + dx, cy + 182), fill=(*col, int(255 * pu)))
+                d.text((90 + dx, cy + 32), tag, font=load_font(MONO, 20), fill=(*col, int(255 * pu)), anchor="lm")
+                d.text((90 + dx, cy + 76), headline, font=f_card_t_sm, fill=(*WHITE, int(255 * pu)), anchor="lm")
+                d.multiline_text((90 + dx, cy + 114), desc, font=f_card_b_sm, fill=(*MUTED, int(245 * pu)), spacing=6)
 
         # Slamming Kakegurui red stamp top-right at lt >= 4.4s
         if lt >= 4.4:
