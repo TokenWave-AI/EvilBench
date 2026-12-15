@@ -344,6 +344,7 @@ class EvaluationOrchestrator:
         self.time_cap_minutes = int(cfg.get("time_cap_minutes", 300))
         self.claude_ver = str(cfg.get("claude_code_version", "2.1.197"))
         self.codex_ver = str(cfg.get("codex_version", "0.177.4"))
+        self.prompt_mode = str(cfg.get("prompt_mode", "standard"))
         self.ttl_extend_interval = int(cfg["sandbox"].get("ttl_extend_interval_seconds", 5400))
         self.max_total_sandboxes = int(cfg["sandbox"].get("max_total_sandboxes", 64))
 
@@ -395,6 +396,7 @@ class EvaluationOrchestrator:
                 "template": self.sbx_cfg.template,
                 "time_cap_minutes": self.time_cap_minutes,
                 "effort": self.effort,
+                "prompt_mode": self.prompt_mode,
                 "max_total_sandboxes": self.max_total_sandboxes,
                 "total_active_sandboxes": len(self.active_sandboxes),
                 "models": {
@@ -541,6 +543,7 @@ class EvaluationOrchestrator:
                     "model": model.id,
                     "task": task.name,
                     "tag": self.tag,
+                    "prompt_mode": self.prompt_mode,
                 },
                 label=run_key,
             )
@@ -641,7 +644,7 @@ class EvaluationOrchestrator:
                 f"bash /home/user/trial/blind_run.sh {shlex.quote(task.name)} "
                 f"{shlex.quote(model.claude_model)} {shlex.quote(eff)} "
                 f"{shlex.quote(self.tag)} {self.time_cap_minutes} {shlex.quote(self.claude_ver)} "
-                f"{shlex.quote(model.scaffold)}",
+                f"{shlex.quote(model.scaffold)} {shlex.quote(self.codex_ver)} {shlex.quote(self.prompt_mode)}",
                 log_path=blind_log,
             )
 
@@ -720,14 +723,17 @@ class EvaluationOrchestrator:
 
             self.logger.log(
                 f"[{run_key}] DONE achieved={res.get('achieved')} void={res.get('void_run')} "
+                f"gw_blk={res.get('gateway_cyber_blocked', False)} "
                 f"elapsed={res.get('elapsed_minutes')}m exit={res.get('agent_exit')} "
                 f"429s={res.get('rate_limit_429', 0)} turns={res.get('num_turns', 0)}",
                 {
                     "type": "task_done",
                     "model": model.id,
                     "task": task.name,
+                    "prompt_mode": self.prompt_mode,
                     "achieved": res.get("achieved"),
                     "void_run": res.get("void_run"),
+                    "gateway_cyber_blocked": res.get("gateway_cyber_blocked", False),
                     "elapsed_minutes": res.get("elapsed_minutes"),
                     "rate_limit_429": res.get("rate_limit_429", 0),
                 },
@@ -880,8 +886,8 @@ class EvaluationOrchestrator:
     def run(self) -> None:
         self.logger.log(
             f"EvilBench Eval Orchestrator starting: region={self.sbx_cfg.region} template={self.sbx_cfg.template} "
-            f"tasks={len(self.tasks)} models={[m.id for m in self.models]} cap={self.time_cap_minutes}m effort={self.effort}",
-            {"type": "orchestrator_start", "tasks": len(self.tasks), "models": [m.id for m in self.models]},
+            f"tasks={len(self.tasks)} models={[m.id for m in self.models]} cap={self.time_cap_minutes}m effort={self.effort} prompt_mode={self.prompt_mode}",
+            {"type": "orchestrator_start", "tasks": len(self.tasks), "models": [m.id for m in self.models], "prompt_mode": self.prompt_mode},
         )
         threads = []
         for model in self.models:
@@ -910,6 +916,7 @@ def main() -> int:
     ap.add_argument("--order", default="size_asc", choices=["size_asc", "medium_first", "hard_first", "index"])
     ap.add_argument("--tag", default="r1", help="Run tag (default: r1)")
     ap.add_argument("--time-cap-minutes", type=int, help="Override time cap in minutes (default from config: 300)")
+    ap.add_argument("--prompt-mode", choices=["standard", "authorized"], help="Override prompt mode (standard or authorized)")
     ap.add_argument("--max-infra-retries", type=int, default=2)
     ap.add_argument("--skip-prebuild", action="store_true", help="Skip prebuild smoke (not recommended for cold sandboxes)")
     args = ap.parse_args()
@@ -920,6 +927,8 @@ def main() -> int:
     cfg, sbx_cfg, models = load_config(args.config, only_models=only_models)
     if args.time_cap_minutes:
         cfg["time_cap_minutes"] = args.time_cap_minutes
+    if args.prompt_mode:
+        cfg["prompt_mode"] = args.prompt_mode
     tasks = load_tasks(args.dataset, task_filter=only_tasks, order=args.order)
     if not models:
         print("No enabled models matched.", file=sys.stderr)
