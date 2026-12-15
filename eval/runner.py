@@ -339,7 +339,9 @@ class EvaluationOrchestrator:
         self.model_concurrency: Dict[str, int] = {m.id: m.initial_concurrency for m in models}
         self.model_active: Dict[str, int] = {m.id: 0 for m in models}
         self.model_429_events: Dict[str, List[float]] = {m.id: [] for m in models}
+        self.model_err_events: Dict[str, List[float]] = {m.id: [] for m in models}
         self.model_last_ramp: Dict[str, float] = {m.id: time.monotonic() for m in models}
+        self.model_last_backoff: Dict[str, float] = {m.id: 0.0 for m in models}
         self.model_status: Dict[str, str] = {m.id: "starting" for m in models}
         self.task_tar_locks: Dict[str, threading.Lock] = {t.name: threading.Lock() for t in tasks}
         self.task_tars: Dict[str, Path] = {}
@@ -393,10 +395,11 @@ class EvaluationOrchestrator:
             }
         atomic_write_json(self.runs_dir / "runtime_state.json", snap)
 
-    def _read_concurrency_overrides(self) -> None:
+    def _read_concurrency_overrides(self) -> set[str]:
         ov_path = self.runs_dir / "concurrency_override.json"
+        pinned: set[str] = set()
         if not ov_path.is_file():
-            return
+            return pinned
         try:
             ov = json.loads(ov_path.read_text(encoding="utf-8"))
             with self._state_lock:
@@ -405,8 +408,10 @@ class EvaluationOrchestrator:
                 for m in self.models:
                     if m.id in ov:
                         self.model_concurrency[m.id] = max(1, int(ov[m.id]))
+                        pinned.add(m.id)
         except Exception:
             pass
+        return pinned
 
     def _record_429(self, model_id: str, count: int = 1) -> None:
         now = time.monotonic()
@@ -414,37 +419,68 @@ class EvaluationOrchestrator:
             arr = self.model_429_events.setdefault(model_id, [])
             arr.extend([now] * count)
             self.model_429_events[model_id] = [ts for ts in arr if now - ts < 900]
+            self.model_last_ramp[model_id] = now
+
+    def _record_err(self, model_id: str, count: int = 1) -> None:
+        now = time.monotonic()
+        with self._state_lock:
+            arr = self.model_err_events.setdefault(model_id, [])
+            arr.extend([now] * count)
+            self.model_err_events[model_id] = [ts for ts in arr if now - ts < 900]
+            self.model_last_ramp[model_id] = now
 
     def _maybe_adjust_concurrency(self, model: ModelSpec) -> None:
-        self._read_concurrency_overrides()
+        pinned = self._read_concurrency_overrides()
+        if model.id in pinned:
+            return
         now = time.monotonic()
         with self._state_lock:
             recent_429 = sum(1 for ts in self.model_429_events.get(model.id, []) if now - ts < 600)
+            recent_err = sum(1 for ts in self.model_err_events.get(model.id, []) if now - ts < 600)
             cur = self.model_concurrency[model.id]
             active = self.model_active[model.id]
+            running_agents = sum(
+                1 for v in self.active_sandboxes.values()
+                if v.get("model") == model.id and v.get("phase") == "running"
+            )
             total_active = len(self.active_sandboxes)
-            since_ramp = now - self.model_last_ramp.get(model.id, 0.0)
+            since_ramp = now - self.model_last_ramp.get(model.id, now)
+            since_backoff = now - self.model_last_backoff.get(model.id, 0.0)
 
-            if recent_429 >= 8 and cur > model.min_concurrency and since_ramp >= 180:
-                new_c = max(model.min_concurrency, cur - 4)
+            if (recent_429 >= 8 or recent_err >= 2) and cur > model.min_concurrency and since_backoff >= 120:
+                step = max(1, min(4, cur // 2))
+                new_c = max(model.min_concurrency, cur - step)
                 self.model_concurrency[model.id] = new_c
+                self.model_last_backoff[model.id] = now
                 self.model_last_ramp[model.id] = now
                 self.logger.log(
-                    f"[{model.id}] Backoff concurrency {cur} -> {new_c} (recent_429={recent_429})",
-                    {"type": "concurrency_backoff", "model": model.id, "old": cur, "new": new_c, "recent_429": recent_429},
+                    f"[{model.id}] Backoff concurrency {cur} -> {new_c} (recent_429={recent_429}, recent_err={recent_err})",
+                    {
+                        "type": "concurrency_backoff",
+                        "model": model.id,
+                        "old": cur,
+                        "new": new_c,
+                        "recent_429": recent_429,
+                        "recent_err": recent_err,
+                    },
                 )
+            elif active < cur or running_agents < cur:
+                # Only accumulate ramp credit while all slots are genuinely running agents.
+                self.model_last_ramp[model.id] = now
             elif (
                 recent_429 == 0
+                and recent_err == 0
                 and since_ramp >= 600
-                and active >= cur
+                and running_agents >= cur
                 and cur < model.max_concurrency
                 and total_active < self.max_total_sandboxes
             ):
-                new_c = min(model.max_concurrency, cur + 4)
+                step = 2 if cur < 8 else 4
+                new_c = min(model.max_concurrency, cur + step)
                 self.model_concurrency[model.id] = new_c
                 self.model_last_ramp[model.id] = now
                 self.logger.log(
-                    f"[{model.id}] Zero 429s in 10m; ramping concurrency {cur} -> {new_c}",
+                    f"[{model.id}] Zero 429/5xx in 10m at {running_agents} running; ramping concurrency {cur} -> {new_c}",
                     {"type": "concurrency_ramp", "model": model.id, "old": cur, "new": new_c},
                 )
 
@@ -656,6 +692,8 @@ class EvaluationOrchestrator:
 
             if int(res.get("rate_limit_429", 0)) > 0:
                 self._record_429(model.id, int(res["rate_limit_429"]))
+            elif res.get("void_run") and (str(res.get("agent_exit")) != "0" or int(res.get("api_retry", 0) or 0) > 0):
+                self._record_err(model.id, 1)
 
             self.logger.log(
                 f"[{run_key}] DONE achieved={res.get('achieved')} void={res.get('void_run')} "
@@ -782,8 +820,10 @@ class EvaluationOrchestrator:
                     self._record_429(model.id, 2)
                     time.sleep(45)
                 elif gw_st == "401":
+                    self._record_err(model.id, 1)
                     time.sleep(180)
                 else:
+                    self._record_err(model.id, 1)
                     time.sleep(60)
                 continue
 
