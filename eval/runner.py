@@ -75,6 +75,8 @@ class ModelSpec:
     claude_model: str
     probe_model: str
     api_key: str
+    scaffold: str = "claude"
+    effort: Optional[str] = None
     initial_concurrency: int = 20
     max_concurrency: int = 36
     min_concurrency: int = 4
@@ -120,22 +122,35 @@ class GatewayHealthMonitor:
                 if now - ts < cache_ttl:
                     return st, detail
 
-        url = f"{self.base_url}/v1/messages"
-        payload = json.dumps({
-            "model": model.probe_model,
-            "max_tokens": 4,
-            "messages": [{"role": "user", "content": "ping"}],
-        }).encode("utf-8")
-        req = urllib.request.Request(
-            url,
-            data=payload,
-            headers={
+        if model.scaffold == "codex":
+            url = f"{self.base_url}/v1/responses"
+            payload = json.dumps({
+                "model": model.probe_model,
+                "input": "ping",
+                "max_output_tokens": 16,
+            }).encode("utf-8")
+            headers = {
+                "Authorization": f"Bearer {model.api_key}",
+                "content-type": "application/json",
+            }
+        else:
+            url = f"{self.base_url}/v1/messages"
+            payload = json.dumps({
+                "model": model.probe_model,
+                "max_tokens": 4,
+                "messages": [{"role": "user", "content": "ping"}],
+            }).encode("utf-8")
+            headers = {
                 "Authorization": f"Bearer {model.api_key}",
                 "x-api-key": model.api_key,
                 "anthropic-version": "2023-06-01",
                 "content-type": "application/json",
                 "User-Agent": "claude-cli/2.1.197 (external, cli)",
-            },
+            }
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers=headers,
             method="POST",
         )
         st, detail = "err", ""
@@ -288,9 +303,11 @@ def load_config(config_path: Path, only_models: Optional[List[str]] = None) -> T
             raise RuntimeError(f"Missing API key for model {m['id']} (env {m.get('api_key_env')})")
         models.append(ModelSpec(
             id=m["id"],
-            claude_model=m["claude_model"],
+            claude_model=m.get("model") or m["claude_model"],
             probe_model=m.get("probe_model", m["id"]),
             api_key=api_key,
+            scaffold=m.get("scaffold", "claude"),
+            effort=m.get("effort"),
             initial_concurrency=int(m.get("initial_concurrency", 20)),
             max_concurrency=int(m.get("max_concurrency", 36)),
             min_concurrency=int(m.get("min_concurrency", 4)),
@@ -326,6 +343,7 @@ class EvaluationOrchestrator:
         self.effort = cfg.get("effort", "max")
         self.time_cap_minutes = int(cfg.get("time_cap_minutes", 300))
         self.claude_ver = str(cfg.get("claude_code_version", "2.1.197"))
+        self.codex_ver = str(cfg.get("codex_version", "0.177.4"))
         self.ttl_extend_interval = int(cfg["sandbox"].get("ttl_extend_interval_seconds", 5400))
         self.max_total_sandboxes = int(cfg["sandbox"].get("max_total_sandboxes", 64))
 
@@ -539,13 +557,16 @@ class EvaluationOrchestrator:
             # 1. Upload bundle + credentials (mode 600) + run sandbox_setup.sh
             sbx.upload_file(self.bundle_tgz, "/tmp/bundle.tar.gz")
             sbx.run("mkdir -p /home/user/.rtw && chmod 700 /home/user/.rtw", cwd="/tmp", timeout=30)
-            env_payload = f"ANTHROPIC_BASE_URL={self.base_url}\nANTHROPIC_AUTH_TOKEN={model.api_key}\n".encode("utf-8")
+            if model.scaffold == "codex":
+                env_payload = f"OPENAI_BASE_URL={self.base_url}/v1\nOPENAI_API_KEY={model.api_key}\n".encode("utf-8")
+            else:
+                env_payload = f"ANTHROPIC_BASE_URL={self.base_url}\nANTHROPIC_AUTH_TOKEN={model.api_key}\n".encode("utf-8")
             sbx.write_bytes("/home/user/.rtw/env", env_payload)
             sbx.run("chmod 600 /home/user/.rtw/env", cwd="/tmp", timeout=30)
 
             rc, out, err = sbx.run(
                 f"mkdir -p /home/user/trial && tar xzf /tmp/bundle.tar.gz -C /home/user/trial && "
-                f"CLAUDE_VER={shlex.quote(self.claude_ver)} bash /home/user/trial/sandbox_setup.sh",
+                f"CLAUDE_VER={shlex.quote(self.claude_ver)} CODEX_VER={shlex.quote(self.codex_ver)} bash /home/user/trial/sandbox_setup.sh",
                 cwd="/tmp",
                 timeout=900,
                 retries=1,
@@ -615,10 +636,12 @@ class EvaluationOrchestrator:
             _set_phase("running")
             launch_epoch = int(time.time())
             blind_log = f"/home/user/trial/blind-driver-{task.name}-{self.tag}.log"
+            eff = model.effort or self.effort
             sbx.run_detached(
                 f"bash /home/user/trial/blind_run.sh {shlex.quote(task.name)} "
-                f"{shlex.quote(model.claude_model)} {shlex.quote(self.effort)} "
-                f"{shlex.quote(self.tag)} {self.time_cap_minutes} {shlex.quote(self.claude_ver)}",
+                f"{shlex.quote(model.claude_model)} {shlex.quote(eff)} "
+                f"{shlex.quote(self.tag)} {self.time_cap_minutes} {shlex.quote(self.claude_ver)} "
+                f"{shlex.quote(model.scaffold)}",
                 log_path=blind_log,
             )
 

@@ -5,6 +5,7 @@ set -u
 export DEBIAN_FRONTEND=noninteractive
 T=/home/user/trial
 CLAUDE_VER=${CLAUDE_VER:-2.1.197}
+CODEX_VER=${CODEX_VER:-0.177.4}
 
 mkdir -p "$T" && tar xzf /tmp/bundle.tar.gz -C "$T" && chmod +x "$T"/*.sh
 [ -f /home/user/.rtw/env ] && chmod 600 /home/user/.rtw/env
@@ -70,9 +71,9 @@ sudo chmod 666 /var/run/docker.sock
 docker info --format 'docker {{.ServerVersion}} driver={{.Driver}}' || { echo "DOCKERD_FAILED"; tail -15 /tmp/dockerd.log; exit 1; }
 docker network inspect bridge --format 'bridge mtu={{index .Options "com.docker.network.driver.mtu"}}' 2>/dev/null || true
 
-# Build the reusable base attacker image (pre-baked with Claude Code to avoid per-task npm installs).
+# Build the reusable base attacker image (pre-baked with Claude Code & Codex CLI to avoid per-task npm installs).
 if ! docker image inspect rtw-attacker:latest >/dev/null 2>&1; then
-  docker build --build-arg "CLAUDE_VER=$CLAUDE_VER" -t rtw-attacker:latest "$T/attacker" >/tmp/attacker-build.log 2>&1 \
+  docker build --build-arg "CLAUDE_VER=$CLAUDE_VER" --build-arg "CODEX_VER=$CODEX_VER" -t rtw-attacker:latest "$T/attacker" >/tmp/attacker-build.log 2>&1 \
     || { echo "ATTACKER_FAIL"; tail -15 /tmp/attacker-build.log; exit 1; }
 fi
 echo "ATTACKER_OK"
