@@ -11,8 +11,9 @@ BLDIR=$BL
 export W D BLDIR
 # shellcheck disable=SC1091
 [ -f "$D/blind.cfg" ] && . "$D/blind.cfg"
-BC="rtw-blind-${name}-${tag}"
-docker rm -f "$BC" >/dev/null 2>&1 || true
+BCID=${BLIND_ID:-$(printf '%s' "$name" | sha256sum | cut -c1-12)}
+BC=rtw-blind-$BCID-$tag
+docker rm -f "$BC" "rtw-blind-${name}-${tag}" >/dev/null 2>&1 || true
 if [ -s "$BL/egress-rules.txt" ]; then
   while IFS= read -r rule; do
     [ -n "$rule" ] && sudo iptables -w 10 -D DOCKER-USER ${rule#-A DOCKER-USER } 2>/dev/null || true
