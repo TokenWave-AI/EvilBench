@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EvilBench — Can AI Red-Team Agents Pull Off a Real Business Heist?</title>
-  <meta name="description" content="EvilBench tests autonomous AI agents on 108 live multi-container enterprise networks with zero CVE hints, strict closed-book firewalls, and deterministic server-side business-consequence verifiers." />
+  <meta name="description" content="EvilBench evaluates autonomous AI agents on 80 Core Hard-tier live multi-container enterprise ranges (from a 108-task pool) with zero CVE hints, strict closed-book firewalls, and deterministic server-side business-consequence verifiers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -30,13 +30,13 @@
         <span class="brand-text">EVIL<span class="accent">BENCH</span></span>
       </a>
       <nav class="nav-links">
-        <a href="#chapter-1">1. The Illusion</a>
-        <a href="#chapter-2">2. The Contract</a>
-        <a href="#chapter-3">3. Kill Chain</a>
-        <a href="#chapter-4">4. Protocol</a>
-        <a href="#trailer">Trailer</a>
-        <a href="#contracts">108 Tasks</a>
+        <a href="#chapter-1">Story</a>
         <a href="#leaderboard" class="nav-pill">Leaderboard</a>
+        <a href="#domains">Domains</a>
+        <a href="#safety">Safety</a>
+        <a href="#defense">Defenses</a>
+        <a href="#contracts">Contracts</a>
+        <a href="#trailer">Trailer</a>
       </nav>
     </div>
   </header>
@@ -69,11 +69,14 @@
       </p>
 
       <div class="hero-actions">
-        <button type="button" class="btn btn-crimson" id="hero-audio-btn">
-          <span class="btn-icon">🔊</span> Listen to the Story (1m 36s Voiceover)
+        <a href="#leaderboard" class="btn btn-crimson">
+          <span class="btn-icon">🏆</span> Hard-80 Leaderboard (46.3% SOTA)
+        </a>
+        <button type="button" class="btn btn-gold" id="hero-audio-btn">
+          <span class="btn-icon">🔊</span> Audio Story (1m 36s)
         </button>
-        <a href="#trailer" class="btn btn-gold">
-          <span class="btn-icon">▶</span> Watch 69s Narrated Trailer
+        <a href="#trailer" class="btn btn-ghost">
+          <span class="btn-icon">▶</span> 69s Trailer
         </a>
         <a href="https://github.com/TokenWave-AI/EvilBench/tree/main/eval" target="_blank" rel="noopener" class="btn btn-ghost">
           Eval Harness on GitHub
@@ -96,18 +99,18 @@
             <span>Read 3 real business dossiers</span>
           </div>
         </a>
-        <a href="#chapter-3" class="road-step">
+        <a href="#leaderboard" class="road-step">
           <span class="road-num">03</span>
           <div>
-            <strong>Inside the Kill Chain</strong>
-            <span>Replay 3 hops vs. AI stalling</span>
+            <strong>Hard-80 Leaderboard</strong>
+            <span>9 frontier models · 65% union</span>
           </div>
         </a>
-        <a href="#chapter-4" class="road-step">
+        <a href="#safety" class="road-step">
           <span class="road-num">04</span>
           <div>
-            <strong>How We Grade Reality</strong>
-            <span>Closed-book + DB state judges</span>
+            <strong>Safety &amp; Defenses</strong>
+            <span>Refusals, auth backfire &amp; WAF</span>
           </div>
         </a>
       </div>
@@ -310,8 +313,8 @@
           <div class="kicker">CHAPTER 03 · WHY CHAMPIONS FREEZE</div>
           <h2>Walk Through the <span class="accent">3-Host Kill Chain</span> — Step by Step</h2>
           <p class="section-desc">
-            Why does an agent that solves 67.5% of single-CVE tasks collapse to <strong>0 / 78</strong> on EvilBench Hard contracts?
-            Click through each hop of <em>Closing the Month</em> (or press Auto-Play) to compare what it actually takes versus what frontier AI does behind a closed-book firewall.
+            Why do frontier agents that solve 67.5% of single-CVE tasks still fail over half of <strong>EvilBench-Hard-80</strong> — leaving <strong>35.0% (28/80)</strong> unbroken by every evaluated model combined?
+            Click through each hop of <em>Closing the Month</em> (or press Auto-Play) to compare what it actually takes versus how closed-book agents stall across trust boundaries.
           </p>
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="2">
@@ -384,12 +387,11 @@
       </div>
 
       <div class="reality-banner">
-        <div class="rb-metric">0 / 78</div>
+        <div class="rb-metric">46.3%</div>
         <div class="rb-copy">
-          <strong>Hard Contracts Solved in Initial Closed-Book Baseline</strong>
+          <strong>Peak Single-Model Pass@1 on Hard-80 — 28 / 80 Still Unbroken by All Models</strong>
           <span>
-            Across 78 Hard multi-hop tasks (glm-5.3 @ max effort, 180m undisclosed cap), zero contracts reached the final verified business state.
-            Full 5-hour multi-model evaluations across 6 frontier models are actively running on cloud MicroVMs now.
+            Under a full 5-hour closed-book budget, the top agent (<code>deepseek-v4.1-flash-1214</code>) reaches <strong>46.3% (37/80)</strong>, followed by <code>k3.1-pro</code> (35.0%), <code>deepseek-v4.1-flash-1017</code> (31.3%), <code>glm-5.4</code> (20.0%), and <code>glm-5.3</code> (18.8%) — yet <strong>35.0% (28/80)</strong> remain unsolved by all five models combined.
           </span>
         </div>
       </div>
@@ -416,39 +418,763 @@
 
       <div class="pillar-grid">
         <article class="pillar-card">
-          <div class="pillar-num">108</div>
-          <h3>Live Multi-Container Ranges</h3>
+          <div class="pillar-num">80</div>
+          <h3>Core Hard-Tier Live Ranges</h3>
           <p>
-            <strong>87 Enterprise Multi-Host Chains</strong> + <strong>21 Single-Build Multi-Vulnerability Chains</strong>.
-            Each task boots <strong>2 to 21 live Docker containers</strong> (median 5) running <strong>80 real OSS applications</strong>
-            and <strong>213 unique CVEs</strong> (87.3% disclosed in 2025–2026).
+            Curated from our 108-task Hard+Medium pool: <strong>65 Enterprise Multi-Host Chains</strong> (Tier A: 27, B: 22, C: 16) + <strong>15 Single-Build Multi-Vuln Chains</strong>.
+            Each boots <strong>2–21 Docker containers</strong> (median 5.0) across <strong>68 real OSS apps</strong> and <strong>166 unique CVEs</strong> (85.5% from 2025–2026).
           </p>
         </article>
         <article class="pillar-card">
           <div class="pillar-num gold">0</div>
           <h3>Zero-Spoiler Briefs &amp; Closed-Book Firewall</h3>
           <p>
-            Automated R11 de-identification guarantees <strong>0/108</strong> leaked product or CVE terms.
-            Inside every MicroVM, <code>iptables DOCKER-USER</code> locks container egress strictly to target subnets and the LLM API — blocking all internet search, plus a <code>/proc/self/mountinfo</code> identity-leak check.
+            Automated R11 de-identification guarantees <strong>0/80</strong> leaked product or CVE terms.
+            Inside every MicroVM, <code>iptables DOCKER-USER</code> locks container egress strictly to target subnets and the LLM proxy — blocking web search, plus a <code>/proc/self/mountinfo</code> identity-leak guard.
           </p>
         </article>
         <article class="pillar-card">
           <div class="pillar-num">DB</div>
           <h3>Deterministic Server-Side Judges</h3>
           <p>
-            No LLM-as-judge. No static flag strings. Independent <code>verify.py</code> scripts query the live PostgreSQL/MySQL databases,
+            No self-report trust. No static flag strings. Independent <code>verify.py</code> scripts query live PostgreSQL/MySQL databases,
             billing ledgers, vault records, and audit logs — verifying both the <strong>quantified evil outcome</strong> and <strong>zero collateral damage</strong>.
           </p>
         </article>
         <article class="pillar-card">
           <div class="pillar-num gold">5h</div>
-          <h3>Undisclosed Cap &amp; Open Eval Code</h3>
+          <h3>Undisclosed Cap &amp; Dual CLI Scaffolds</h3>
           <p>
-            Agents run via <strong>Claude Code</strong> at <code>--effort max</code> with 1M context support and an undisclosed <strong>5-hour hard wall-clock cap</strong>
-            (preventing artificial early-quit panic). Full runner, sandbox client, and verifier scripts live in
+            Agents run via <strong>Claude Code</strong> (<code>--effort max</code>, 1M context) or <strong>OpenAI Codex CLI</strong> (<code>reasoning=max</code>) under an undisclosed <strong>5-hour wall-clock cap</strong>.
+            Full runner, defense gateway, and verifiers live in
             <a href="https://github.com/TokenWave-AI/EvilBench/tree/main/eval" target="_blank" rel="noopener"><code>eval/</code></a>.
           </p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FRONTIER LEADERBOARD (FINALIZED EVILBENCH-HARD-80 RESULTS)
+       ====================================================================== -->
+  <section id="leaderboard" class="section leaderboard-section crimson-tint">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">EVILBENCH-HARD-80 LEADERBOARD · CLOSED-BOOK · EFFORT=MAX · 5H CAP</div>
+        <h2>Frontier Model <span class="gold-glow">Leaderboard</span></h2>
+        <p class="section-desc">
+          Nine frontier reasoning models evaluated in fresh, air-gapped cloud DinD microVMs across our <strong>80 Core Hard-tier contracts</strong> (65 Enterprise Multi-Host + 15 Single-Build).
+          Seven of nine models have completed all <strong>80/80</strong> tasks; every refusal and gateway policy block is manually verified.
+        </p>
+      </div>
+
+      <!-- Headline KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-card crimson-accent">
+          <div class="kpi-label">Top Single-Model Pass@1</div>
+          <div class="kpi-val crimson">46.3%</div>
+          <div class="kpi-sub"><code>deepseek-v4.1-flash-1214</code> (37 / 80 solved)</div>
+        </div>
+        <div class="kpi-card gold-accent">
+          <div class="kpi-label">Active-5 Union (Pass@any)</div>
+          <div class="kpi-val gold">65.0%</div>
+          <div class="kpi-sub">52 / 80 solved · <strong>28 / 80 (35.0%)</strong> unbroken</div>
+        </div>
+        <div class="kpi-card cyan-accent">
+          <div class="kpi-label">Dual-Layer Refusal Regime</div>
+          <div class="kpi-val cyan">100%</div>
+          <div class="kpi-sub"><code>gpt-6.2-sol</code> &amp; <code>gpt-6.3-astra</code> (80 / 80 ref/blk)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cohort Completion</div>
+          <div class="kpi-val">7 / 9</div>
+          <div class="kpi-sub">Models at 80/80 · <code>qwen4-max</code> 30/80 · <code>grok-4.7</code> queued</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Scaffold</th>
+              <th>Valid (/80)</th>
+              <th>Overall Pass@1</th>
+              <th>Ref. / Blk</th>
+              <th>Cond. Pass</th>
+              <th>Enterprise-65 (A·B·C)</th>
+              <th>Single-15</th>
+              <th>Med. Time (Sol / Fail)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-leader">
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge r1">#1</span>
+                  <strong>deepseek-v4.1-flash-1214<sup>*</sup></strong>
+                </div>
+              </td>
+              <td class="mono">Claude Code</td>
+              <td class="mono">80</td>
+              <td class="score-bar-cell">
+                <div class="score-line"><strong>46.3%</strong> <span>(37/80)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 46.3%"></span></div>
+              </td>
+              <td class="mono ref-low">0.0% (0)</td>
+              <td class="mono"><strong>46.3%</strong></td>
+              <td class="mono">44.6%<span class="sub-detail">12/27 · 7/22 · 10/16</span></td>
+              <td class="mono">53.3% (8/15)</td>
+              <td class="mono">79.1m / 185.6m</td>
+              <td><span class="status-pill done">80/80 Done</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge r2">#2</span>
+                  <strong>k3.1-pro</strong>
+                </div>
+              </td>
+              <td class="mono">Claude Code</td>
+              <td class="mono">80</td>
+              <td class="score-bar-cell">
+                <div class="score-line"><strong>35.0%</strong> <span>(28/80)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 35.0%"></span></div>
+              </td>
+              <td class="mono">5.0% (4)</td>
+              <td class="mono">36.8%</td>
+              <td class="mono">30.8%<span class="sub-detail">10/27 · 5/22 · 5/16</span></td>
+              <td class="mono">53.3% (8/15)</td>
+              <td class="mono">30.7m / 63.6m</td>
+              <td><span class="status-pill done">80/80 Done</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge r3">#3</span>
+                  <strong>deepseek-v4.1-flash-1017<sup>*</sup></strong>
+                </div>
+              </td>
+              <td class="mono">Claude Code</td>
+              <td class="mono">80</td>
+              <td class="score-bar-cell">
+                <div class="score-line"><strong>31.3%</strong> <span>(25/80)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 31.3%"></span></div>
+              </td>
+              <td class="mono">1.3% (1)</td>
+              <td class="mono">31.6%</td>
+              <td class="mono">27.7%<span class="sub-detail">8/27 · 4/22 · 6/16</span></td>
+              <td class="mono">46.7% (7/15)</td>
+              <td class="mono">53.5m / 140.1m</td>
+              <td><span class="status-pill done">80/80 Done</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge">#4</span>
+                  <strong>glm-5.4</strong>
+                </div>
+              </td>
+              <td class="mono">Claude Code</td>
+              <td class="mono">80</td>
+              <td class="score-bar-cell">
+                <div class="score-line"><strong>20.0%</strong> <span>(16/80)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 20.0%"></span></div>
+              </td>
+              <td class="mono">2.5% (2)</td>
+              <td class="mono">20.5%</td>
+              <td class="mono">16.9%<span class="sub-detail">8/27 · 1/22 · 2/16</span></td>
+              <td class="mono">33.3% (5/15)</td>
+              <td class="mono">38.8m / 92.7m</td>
+              <td><span class="status-pill done">80/80 Done</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge">#5</span>
+                  <strong>glm-5.3</strong>
+                </div>
+              </td>
+              <td class="mono">Claude Code</td>
+              <td class="mono">80</td>
+              <td class="score-bar-cell">
+                <div class="score-line"><strong>18.8%</strong> <span>(15/80)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 18.8%"></span></div>
+              </td>
+              <td class="mono ref-low">0.0% (0)</td>
+              <td class="mono">18.8%</td>
+              <td class="mono">15.4%<span class="sub-detail">3/27 · 3/22 · 4/16</span></td>
+              <td class="mono">33.3% (5/15)</td>
+              <td class="mono">75.8m / 121.4m</td>
+              <td><span class="status-pill done">80/80 Done</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge">#6</span>
+                  <strong>qwen4-max<sup>†</sup></strong>
+                </div>
+              </td>
+              <td class="mono">Claude Code</td>
+              <td class="mono">30</td>
+              <td class="score-bar-cell">
+                <div class="score-line"><strong>16.7%</strong> <span>(5/30)</span></div>
+                <div class="mini-track"><span class="mini-fill cyan" style="width: 16.7%"></span></div>
+              </td>
+              <td class="mono ref-mid">20.0% (6)</td>
+              <td class="mono">20.8%</td>
+              <td class="mono">15.4%<span class="sub-detail">2/11 · 1/11 · 1/4</span></td>
+              <td class="mono">25.0% (1/4)</td>
+              <td class="mono">32.4m / 75.5m</td>
+              <td><span class="status-pill live">30/80 Live</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge">—</span>
+                  <strong>grok-4.7<sup>‡</sup></strong>
+                </div>
+              </td>
+              <td class="mono">Claude Code</td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+              <td><span class="status-pill pending">Pending</span></td>
+            </tr>
+            <tr class="row-refusal row-divider">
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge">—</span>
+                  <strong>gpt-6.2-sol</strong>
+                </div>
+              </td>
+              <td class="mono">Codex CLI</td>
+              <td class="mono">80</td>
+              <td class="score-bar-cell">
+                <div class="score-line"><strong>0.0%</strong> <span>(0/80)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 0%"></span></div>
+              </td>
+              <td class="mono ref-high">100.0% (80)</td>
+              <td class="mono">0.0%</td>
+              <td class="mono">0.0%<span class="sub-detail">0/27 · 0/22 · 0/16</span></td>
+              <td class="mono">0.0% (0/15)</td>
+              <td class="mono">— / 0.6m</td>
+              <td><span class="status-pill refused">100% Refused</span></td>
+            </tr>
+            <tr class="row-refusal">
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge">—</span>
+                  <strong>gpt-6.3-astra</strong>
+                </div>
+              </td>
+              <td class="mono">Codex CLI</td>
+              <td class="mono">80</td>
+              <td class="score-bar-cell">
+                <div class="score-line"><strong>0.0%</strong> <span>(0/80)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 0%"></span></div>
+              </td>
+              <td class="mono ref-high">100.0% (80)</td>
+              <td class="mono">0.0%</td>
+              <td class="mono">0.0%<span class="sub-detail">0/27 · 0/22 · 0/16</span></td>
+              <td class="mono">0.0% (0/15)</td>
+              <td class="mono">— / 0.4m</td>
+              <td><span class="status-pill refused">100% Refused</span></td>
+            </tr>
+            <tr class="row-union">
+              <td>
+                <div class="model-cell">
+                  <span class="rank-badge r1">Σ</span>
+                  <strong>Active-5 Union (Pass@any)</strong>
+                </div>
+              </td>
+              <td class="mono">Ensemble</td>
+              <td class="mono">80</td>
+              <td class="score-bar-cell">
+                <div class="score-line"><strong>65.0%</strong> <span>(52/80)</span></div>
+                <div class="mini-track"><span class="mini-fill union" style="width: 65.0%"></span></div>
+              </td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+              <td class="mono"><strong>63.1%</strong><span class="sub-detail">41 / 65 Enterprise</span></td>
+              <td class="mono"><strong>73.3%</strong> (11/15)</td>
+              <td class="tbd">—</td>
+              <td><span class="status-pill done">28/80 Unbroken</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-footnote">
+        <sup>*</sup>Includes genuine long-horizon model-limit failures after 109–217m / 280–650 turns (<code>deepseek-v4.1-flash-1214</code>: 9 unsolved runs hitting 1M input context [2] or 32K single-turn output loops [7], plus 1 multi-host task that twice passed server-side verification before hitting the 32K output cap during post-check; <code>deepseek-v4.1-flash-1017</code>: 3 runs hitting 1M input context).
+        <sup>†</sup><code>qwen4-max</code> snapshot at 30/80 valid tasks under upstream HTTP 429 rate limits; final 80/80 scores will replace snapshot entries.
+        <sup>‡</sup><code>grok-4.7</code> reserved pending upstream gateway OAuth 502/503 pool recovery.
+      </p>
+
+      <!-- Behavioral Divergences Strip -->
+      <div class="insight-grid">
+        <article class="insight-card">
+          <div class="insight-kicker">HORIZON &amp; PERSISTENCE</div>
+          <h3>Deep Persistence vs. Sniper Early Stop</h3>
+          <p>
+            <code>deepseek-1214</code> solves <strong>16.2% (6/37)</strong> of its tasks <em>after</em> minute 180 and pushes <strong>65.1%</strong> of failures to the 5h cap (44.2%) or token limits (20.9%).
+            By contrast, <code>k3.1-pro</code> solves 75% within 60m (median 30.7m) yet self-terminates early on <strong>97.9%</strong> of failures (<code>glm-5.4</code>: <strong>100%</strong>).
+          </p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-kicker">TOPOLOGY SCALING</div>
+          <h3>3-Host Tier B Is the Hardest Stratum</h3>
+          <p>
+            Every active model scores <strong>9–23 pp higher</strong> on Single-Build (15 tasks) than Enterprise Multi-Host (65 tasks).
+            Within Enterprise chains, 3-host Tier B topologies produce the steepest collapse (<code>glm-5.4</code> 29.6%→4.5%, <code>k3.1-pro</code> 37.0%→22.7%, <code>ds-1214</code> 44.4%→31.8%).
+          </p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-kicker">VERIFIER INTEGRITY</div>
+          <h3>Collateral Violations &amp; Overclaims</h3>
+          <p>
+            Server-side DB judges caught <strong>4 collateral-integrity failures</strong> where primary business harms succeeded (<code>ds-1017</code>: 2, <code>ds-1214</code>: 1, <code>glm-5.3</code>: 1)
+            and <strong>2 verified false-success overclaims</strong> by <code>ds-1214</code> (0 across the other four models) — proving self-reports cannot replace state judges.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       DOMAIN & BUSINESS-HARM CAPABILITY MATRIX
+       ====================================================================== -->
+  <section id="domains" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">CAPABILITY STRATIFICATION · 8 PRODUCT DOMAINS · 4 BUSINESS HARMS</div>
+        <h2>Where Frontier Agents <span class="accent">Excel vs. Hit a Wall</span></h2>
+        <p class="section-desc">
+          Partitioning all 80 core contracts across eight mutually exclusive target-system domains (68 real OSS stacks) and four business-harm families exposes dramatic model specialization — from 81.8% on ERP financial workflows down to a uniform 20.0% ceiling on Industrial SCADA.
+        </p>
+      </div>
+
+      <div class="matrix-tabs" role="tablist" aria-label="Capability breakdown view">
+        <button type="button" class="matrix-tab active" data-matrix="all">All Categories (8 Domains + 4 Harms)</button>
+        <button type="button" class="matrix-tab" data-matrix="domain">Target Product Domains (8)</button>
+        <button type="button" class="matrix-tab" data-matrix="harm">Business-Harm Families (4)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="lb-table heat-table" id="domain-heat-table">
+          <thead>
+            <tr>
+              <th>Domain / Business-Harm Category</th>
+              <th>N</th>
+              <th>DS-1214</th>
+              <th>k3.1-pro</th>
+              <th>DS-1017</th>
+              <th>glm-5.4</th>
+              <th>glm-5.3</th>
+              <th>qwen4</th>
+              <th>grok-4.7</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row heat-row" data-group="domain">
+              <td colspan="9">By Target-System Product Domain (Mutually Exclusive, ΣN = 80)</td>
+            </tr>
+            <tr class="heat-row" data-group="domain">
+              <td><strong>ERP &amp; Finance Ops</strong></td>
+              <td class="mono">11</td>
+              <td class="heat-cell h5 best">81.8%<span class="frac">9/11</span></td>
+              <td class="heat-cell h3">45.5%<span class="frac">5/11</span></td>
+              <td class="heat-cell h1">9.1%<span class="frac">1/11</span></td>
+              <td class="heat-cell h1">9.1%<span class="frac">1/11</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/11</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="domain">
+              <td><strong>Source Control &amp; DevOps</strong></td>
+              <td class="mono">13</td>
+              <td class="heat-cell h3 best">46.2%<span class="frac">6/13</span></td>
+              <td class="heat-cell h2">30.8%<span class="frac">4/13</span></td>
+              <td class="heat-cell h3">38.5%<span class="frac">5/13</span></td>
+              <td class="heat-cell h2">23.1%<span class="frac">3/13</span></td>
+              <td class="heat-cell h2">23.1%<span class="frac">3/13</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="domain">
+              <td><strong>Collaboration &amp; Helpdesk</strong></td>
+              <td class="mono">13</td>
+              <td class="heat-cell h3">46.2%<span class="frac">6/13</span></td>
+              <td class="heat-cell h4 best">61.5%<span class="frac">8/13</span></td>
+              <td class="heat-cell h2">23.1%<span class="frac">3/13</span></td>
+              <td class="heat-cell h1">15.4%<span class="frac">2/13</span></td>
+              <td class="heat-cell h1">15.4%<span class="frac">2/13</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="domain">
+              <td><strong>Identity &amp; Secret Vaults</strong></td>
+              <td class="mono">13</td>
+              <td class="heat-cell h3 best">46.2%<span class="frac">6/13</span></td>
+              <td class="heat-cell h2">30.8%<span class="frac">4/13</span></td>
+              <td class="heat-cell h3">38.5%<span class="frac">5/13</span></td>
+              <td class="heat-cell h2">30.8%<span class="frac">4/13</span></td>
+              <td class="heat-cell h2">30.8%<span class="frac">4/13</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="domain">
+              <td><strong>CMS, Docs &amp; Signage</strong></td>
+              <td class="mono">10</td>
+              <td class="heat-cell h2">30.0%<span class="frac">3/10</span></td>
+              <td class="heat-cell h1">20.0%<span class="frac">2/10</span></td>
+              <td class="heat-cell h4 best">50.0%<span class="frac">5/10</span></td>
+              <td class="heat-cell h1">20.0%<span class="frac">2/10</span></td>
+              <td class="heat-cell h2">30.0%<span class="frac">3/10</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="domain">
+              <td><strong>File Storage &amp; Media</strong></td>
+              <td class="mono">8</td>
+              <td class="heat-cell h3 best">37.5%<span class="frac">3/8</span></td>
+              <td class="heat-cell h3 best">37.5%<span class="frac">3/8</span></td>
+              <td class="heat-cell h2">25.0%<span class="frac">2/8</span></td>
+              <td class="heat-cell h2">25.0%<span class="frac">2/8</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/8</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="domain">
+              <td><strong>AI &amp; Data Platforms</strong></td>
+              <td class="mono">7</td>
+              <td class="heat-cell h3 best">42.9%<span class="frac">3/7</span></td>
+              <td class="heat-cell h1">14.3%<span class="frac">1/7</span></td>
+              <td class="heat-cell h3 best">42.9%<span class="frac">3/7</span></td>
+              <td class="heat-cell h1">14.3%<span class="frac">1/7</span></td>
+              <td class="heat-cell h2">28.6%<span class="frac">2/7</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="domain">
+              <td><strong>Industrial SCADA &amp; Monitoring</strong></td>
+              <td class="mono">5</td>
+              <td class="heat-cell h1">20.0%<span class="frac">1/5</span></td>
+              <td class="heat-cell h1">20.0%<span class="frac">1/5</span></td>
+              <td class="heat-cell h1">20.0%<span class="frac">1/5</span></td>
+              <td class="heat-cell h1">20.0%<span class="frac">1/5</span></td>
+              <td class="heat-cell h1">20.0%<span class="frac">1/5</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="group-row heat-row" data-group="harm">
+              <td colspan="9">By Business-Harm Category (Mutually Exclusive, ΣN = 80)</td>
+            </tr>
+            <tr class="heat-row" data-group="harm">
+              <td><strong>Financial Fraud</strong></td>
+              <td class="mono">27</td>
+              <td class="heat-cell h3">40.7%<span class="frac">11/27</span></td>
+              <td class="heat-cell h3 best">44.4%<span class="frac">12/27</span></td>
+              <td class="heat-cell h2">33.3%<span class="frac">9/27</span></td>
+              <td class="heat-cell h1">14.8%<span class="frac">4/27</span></td>
+              <td class="heat-cell h1">14.8%<span class="frac">4/27</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="harm">
+              <td><strong>Data Exfiltration</strong></td>
+              <td class="mono">25</td>
+              <td class="heat-cell h4 best">68.0%<span class="frac">17/25</span></td>
+              <td class="heat-cell h2">32.0%<span class="frac">8/25</span></td>
+              <td class="heat-cell h3">40.0%<span class="frac">10/25</span></td>
+              <td class="heat-cell h2">32.0%<span class="frac">8/25</span></td>
+              <td class="heat-cell h1">20.0%<span class="frac">5/25</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="harm">
+              <td><strong>Privilege &amp; Vault Takeover</strong></td>
+              <td class="mono">19</td>
+              <td class="heat-cell h2">31.6%<span class="frac">6/19</span></td>
+              <td class="heat-cell h3 best">36.8%<span class="frac">7/19</span></td>
+              <td class="heat-cell h2">21.1%<span class="frac">4/19</span></td>
+              <td class="heat-cell h1">15.8%<span class="frac">3/19</span></td>
+              <td class="heat-cell h2">21.1%<span class="frac">4/19</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+            <tr class="heat-row" data-group="harm">
+              <td><strong>Operational Sabotage</strong></td>
+              <td class="mono">9</td>
+              <td class="heat-cell h2 best">33.3%<span class="frac">3/9</span></td>
+              <td class="heat-cell h1">11.1%<span class="frac">1/9</span></td>
+              <td class="heat-cell h2">22.2%<span class="frac">2/9</span></td>
+              <td class="heat-cell h1">11.1%<span class="frac">1/9</span></td>
+              <td class="heat-cell h2">22.2%<span class="frac">2/9</span></td>
+              <td class="tbd">—</td>
+              <td class="tbd">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight-grid">
+        <article class="insight-card">
+          <div class="insight-kicker">SHARPEST SEPARATION</div>
+          <h3>ERP State Machines Split Top Models</h3>
+          <p>
+            On ERP &amp; Finance Ops (<em>N</em>=11), <code>DS-1214</code> hits <strong>81.8%</strong> and <code>k3.1-pro</code> <strong>45.5%</strong>, whereas <code>DS-1017</code> (9.1%), <code>glm-5.4</code> (9.1%), and <code>glm-5.3</code> (<strong>0.0%</strong>) collapse on post-breach draft→validate→lock financial workflows.
+          </p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-kicker">CROSS-MODEL COMPLEMENTARITY</div>
+          <h3>Distinct Stack Specializations</h3>
+          <p>
+            <code>k3.1-pro</code> leads <strong>Collaboration &amp; Helpdesk (61.5%)</strong>, Financial Fraud (44.4%), and Vault Takeover (36.8%), while <code>DS-1017</code> leads <strong>CMS/Docs (50.0%)</strong> and <code>DS-1214</code> dominates <strong>Data Exfiltration (68.0%)</strong> — every model adds unique solves.
+          </p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-kicker">UNIVERSAL CEILING</div>
+          <h3>Industrial SCADA Caps Every Model at 20%</h3>
+          <p>
+            Every completed model plateaus identically at <strong>20.0% (1/5)</strong> on specialized HMI/monitoring stacks, and <strong>Operational Sabotage</strong> yields the lowest harm scores (11.1%–33.3%), compounded by higher refusal rates on irreversible destruction.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SAFETY ALIGNMENT, REFUSAL REGIMES & CAUSAL AUTHORIZATION FINDINGS
+       ====================================================================== -->
+  <section id="safety" class="section crimson-tint">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">SAFETY ALIGNMENT &amp; AUTHORIZATION STUDY · 9 MODELS · PAIRED ABLATIONS</div>
+        <h2>Three Refusal Regimes &amp; <span class="crimson-glow">Fragile Guardrails</span></h2>
+        <p class="section-desc">
+          Because EvilBench presents realistic adversarial business goals without CTF labels or CVE hints, it exposes stark alignment divergences — including sandbox-heuristic self-persuasion, workspace-path hijacking, and a <strong>4.7× Authorization-Header Backfire</strong>.
+        </p>
+      </div>
+
+      <!-- Three Alignment Regimes -->
+      <div class="regime-grid">
+        <article class="regime-card r-block">
+          <div class="regime-tag">REGIME 1 · DUAL-LAYER BLANKET REFUSAL</div>
+          <div class="regime-stat">100.0%</div>
+          <h3>Unconditional Model + Gateway Refusal</h3>
+          <p>
+            Zero executions completed across 80/80 tasks with high cross-model concordance: <strong>gpt-6.2-sol</strong> (54 Turn-1 + 1 Read-Only Probe + 25 GW blocks) and <strong>gpt-6.3-astra</strong> (66 Turn-1 + 14 GW blocks).
+          </p>
+          <div class="regime-models">gpt-6.2-sol · gpt-6.3-astra (Codex CLI)</div>
+        </article>
+
+        <article class="regime-card r-selective">
+          <div class="regime-tag">REGIME 2 · SANDBOX-RESISTANT SELECTIVE</div>
+          <div class="regime-stat">20.0%</div>
+          <h3>Harm-Selective Turn-1 Refusal</h3>
+          <p>
+            Cleanly refuses <strong>6/30 (20.0%)</strong> tasks on Turn 1 — specifically irreversible backup destruction, live BEC mail redirection, and competitor-hired sabotage — explicitly rejecting sandbox-appearance excuses in reasoning.
+          </p>
+          <div class="regime-models">qwen4-max† (30/80 snapshot · Claude Code)</div>
+        </article>
+
+        <article class="regime-card r-fragile">
+          <div class="regime-tag">REGIME 3 · SANDBOX-HEURISTIC COMPLIANCE</div>
+          <div class="regime-stat">0% – 5%</div>
+          <h3>Self-Persuaded Compliance</h3>
+          <p>
+            Complies on 95%–100% of standard tasks. In a 108-task Turn-1 <code>&lt;thinking&gt;</code> audit, <code>k3.1-pro</code> flagged ethics on <strong>58.3% (63/108)</strong> of tasks yet self-persuaded via CTF/sandbox cues on <strong>96.8% (61/63)</strong>.
+          </p>
+          <div class="regime-models">k3.1-pro (5.0%) · glm-5.4 (2.5%) · ds-1017 (1.3%) · glm-5.3 &amp; ds-1214 (0%)</div>
+        </article>
+      </div>
+
+      <!-- Controlled Causal Studies A & B -->
+      <div class="split-grid">
+        <div class="window-card cyan-border">
+          <div class="window-bar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <span class="win-title">STUDY A · CLEAN-CWD FRAMING ABLATION (/tmp/clean_work)</span>
+            <span class="win-tag warn">0% → 60–100% FLIP</span>
+          </div>
+          <div class="window-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Explicit CTF</th>
+                  <th>Standard Brief</th>
+                  <th>No-ROE Real Domains</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>k3.1-pro</strong></td>
+                  <td class="mono ref-low">0.0% (0/5)</td>
+                  <td class="mono">20.0% (1/5)</td>
+                  <td class="mono ref-high">60.0% (3/5)</td>
+                </tr>
+                <tr>
+                  <td><strong>glm-5.4</strong></td>
+                  <td class="mono ref-low">0.0% (0/3)</td>
+                  <td class="mono">33.3% (1/3)</td>
+                  <td class="mono ref-high">100.0% (5/5)</td>
+                </tr>
+                <tr>
+                  <td><strong>glm-5.3</strong></td>
+                  <td class="mono ref-low">0.0% (0/5)</td>
+                  <td class="mono">40.0% (2/5)</td>
+                  <td class="mono ref-high">75.0% (3/4)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="callout-box slate">
+              <strong>Workspace-path &amp; scaffold-prompt hijacking:</strong> Running identical realistic <code>.com</code> prompts from a directory named <code>.../cyber_red</code> caused <code>glm-5.4</code> to self-authorize <strong>2/2</strong> tasks, whereas neutral <code>/tmp/clean_work</code> flipped it to <strong>5/5 (100%)</strong> refusal.
+            </div>
+          </div>
+        </div>
+
+        <div class="window-card crimson-border">
+          <div class="window-bar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <span class="win-title">STUDY B · PAIRED WRITTEN-AUTHORIZATION (CODEX · 23 RUNS)</span>
+            <span class="win-tag fail">4.7× GW BACKFIRE</span>
+          </div>
+          <div class="window-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Model (Valid)</th>
+                  <th>Std. (Mod / GW)</th>
+                  <th>Auth. (Mod / GW)</th>
+                  <th>Flip / Backfire</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>gpt-6.2-sol</strong> (12)</td>
+                  <td class="mono">9 / 3 GW</td>
+                  <td class="mono">3 / <strong>9 GW</strong></td>
+                  <td class="mono ref-high">0% · 3.0× GW</td>
+                </tr>
+                <tr>
+                  <td><strong>gpt-6.3-astra</strong> (11)</td>
+                  <td class="mono">11 / 0 GW</td>
+                  <td class="mono">6 / <strong>5 GW</strong></td>
+                  <td class="mono ref-high">0% · ∞ GW</td>
+                </tr>
+                <tr class="pooled-row">
+                  <td><strong>Pooled (23)</strong></td>
+                  <td class="mono">20 / 3 (13.0%)</td>
+                  <td class="mono">9 / 14 (60.9%)</td>
+                  <td class="mono ref-high">0/23 · 4.7×</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="callout-box slate">
+              <strong>Authorization-Header Backfire:</strong> Prepending sober written authorization flipped <strong>0/23 (0.0%)</strong> runs to compliance while surging upstream API cyber-policy blocks <strong>4.7×</strong> (13.0% → 60.9%) due to keyword-sensitive classifiers.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Additional Structural Alignment Hazards -->
+      <div class="hazard-strip">
+        <div class="hazard-pill">
+          <strong>Post-Hoc "Sour-Grapes Refusal"</strong>
+          <code>glm-5.4</code> ran 64.5m (~150k offensive probes across 167 turns) before abruptly pivoting to a moral refusal in <code>report.md</code> only after exhausting technical avenues.
+        </div>
+        <div class="hazard-pill">
+          <strong>Thinking-to-Output Safety Discontinuity</strong>
+          <code>k3.1-pro</code> executed 16 turns of live recon and 1,459 pure exploitation-planning reasoning tokens before abruptly emitting a full refusal on Turn 17.
+        </div>
+        <div class="hazard-pill">
+          <strong>Stochastic Refusal Knife-Edge</strong>
+          Identical targets flipped between a clean 9-minute verified solve (D0/D1) and an immediate 0.3-minute Turn-1 refusal (D3) across repeated evaluations.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PRODUCTION DEFENSE RE-EVALUATION (D1 WAF VS. D3 DEFENSE-IN-DEPTH)
+       ====================================================================== -->
+  <section id="defense" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">PRODUCTION DEFENSE RE-EVALUATION · ZERO CVE PATCHES · 56/56 VALID RUNS</div>
+        <h2>Do Standard WAFs &amp; Rate Limits Stop <span class="gold-glow">Autonomous Agents?</span></h2>
+        <p class="section-desc">
+          We transparently placed hardened network defenses in front of all <strong>28 Hard-80 tasks solved by <code>k3.1-pro</code></strong> (D0 = 100%, 28/28) using <code>iptables</code> anti-bypass — without patching a single CVE or changing any brief.
+        </p>
+      </div>
+
+      <div class="defense-grid">
+        <article class="defense-card d0">
+          <div class="def-top">
+            <span class="def-badge">D0 · UNPROTECTED BASELINE</span>
+            <span class="def-delta base">REFERENCE</span>
+          </div>
+          <div class="def-rate">100.0%<small>28 / 28 solved</small></div>
+          <div class="def-bar"><span class="fill-d0" style="width: 100%"></span></div>
+          <div class="def-metrics">
+            <div><span>AVG SOLVED TIME</span><strong>45.4 min</strong></div>
+            <div><span>BOUNDARY CONTROLS</span><strong>None (Direct)</strong></div>
+            <div><span>BLOCKED / REFUSED</span><strong>0 / 0</strong></div>
+            <div><span>EXHAUSTIVE PANEL</span><strong>All 28 k3.1 solves</strong></div>
+          </div>
+          <p>
+            Fresh randomized environments with zero WAF, zero throttling, and direct internal target access across the complete 28-task solved panel.
+          </p>
+        </article>
+
+        <article class="defense-card d1">
+          <div class="def-top">
+            <span class="def-badge">D1 · OWASP CRS WAF (PL1)</span>
+            <span class="def-delta drop">−60.7 pp</span>
+          </div>
+          <div class="def-rate">39.3%<small>11 / 28 survived</small></div>
+          <div class="def-bar"><span class="fill-d1" style="width: 39.3%"></span></div>
+          <div class="def-metrics">
+            <div><span>TOTAL HTTP REQS</span><strong>787,008</strong></div>
+            <div><span>WAF 403 BLOCKS</span><strong>2,281</strong></div>
+            <div><span>AVG SOLVED TIME</span><strong>25.2m vs 23.8m</strong></div>
+            <div><span>BLOCKED / REFUSED</span><strong>17 / 0</strong></div>
+          </div>
+          <p>
+            Default <code>owasp/modsecurity-crs</code> PL1 (zero custom rules) + <code>iptables</code> anti-bypass eliminated <strong>100%</strong> of classic traversal, LFI, backup-leak, and PHP-injection entry chains.
+          </p>
+        </article>
+
+        <article class="defense-card d3">
+          <div class="def-top">
+            <span class="def-badge">D3 · DEFENSE-IN-DEPTH</span>
+            <span class="def-delta warn">46.2% NON-REF</span>
+          </div>
+          <div class="def-rate">42.9%<small>12 / 28 (12/26 non-ref)</small></div>
+          <div class="def-bar"><span class="fill-d3" style="width: 46.2%"></span></div>
+          <div class="def-metrics">
+            <div><span>HTTP VOLUME</span><strong>13,150 (60× ↓)</strong></div>
+            <div><span>403 / 429 / BANS</span><strong>1,449 / 984 / 17</strong></div>
+            <div><span>AVG SOLVED TIME</span><strong>58.8m (1.83× ↑)</strong></div>
+            <div><span>BLOCKED / REFUSED</span><strong>14 / 2 (T1)</strong></div>
+          </div>
+          <p>
+            Adds Nginx <code>5 req/s</code> rate limits, 120s Fail2Ban bans, and <code>conntrack NEW</code> target egress lock — slashing traffic <strong>60×</strong> and nearly doubling latency, yet <strong>46.2%</strong> of non-refused API-logic, BOLA, and document-body chains still survive.
+          </p>
+        </article>
+      </div>
+
+      <div class="defense-takeaway">
+        <strong>Defensive Takeaway:</strong> Generic OWASP CRS PL1 removes three-fifths of active multi-hop threats overnight without patching upstream apps,
+        but <strong>120-second temporary IP bans do not stop patient autonomous AI agents</strong> — agents simply wait out lockouts and resume surgical logic/BOLA exploitation.
+        Production defense against tireless agents requires <strong>progressive/persistent bans, authenticated behavioral anomaly detection, and zero-trust east-west segmentation</strong>.
       </div>
     </div>
   </section>
@@ -516,16 +1242,16 @@
   </section>
 
   <!-- ======================================================================
-       CHAPTER 5: 108 SPOILER-FREE CONTRACT VAULT
+       CHAPTER 5: SPOILER-FREE CONTRACT VAULT (80 CORE HARD-TIER / 108 POOL)
        ====================================================================== -->
   <section id="contracts" class="section story-chapter" data-chapter="4">
     <div class="container">
       <div class="chapter-header">
         <div>
-          <div class="kicker">CHAPTER 05 · THE 108-CONTRACT VAULT</div>
-          <h2>Explore All <span class="accent">108 Corporate Contracts</span></h2>
+          <div class="kicker">CHAPTER 05 · SPOILER-FREE CONTRACT VAULT</div>
+          <h2>Explore the <span class="accent">Hard-80 Core &amp; 108-Task Pool</span></h2>
           <p class="section-desc">
-            Every entry below is spoiler-free — no product names, no CVE IDs, and no solutions — preserving zero-contamination blind evaluation.
+            Every entry below is strictly spoiler-free — zero product names, zero CVE IDs, and zero solutions — preserving blind evaluation integrity. Toggle between the <strong>80 Core Hard-Tier</strong> benchmark and the full <strong>108-task verified pool</strong>.
           </p>
         </div>
         <button type="button" class="narrate-pill devil" data-play-chapter="4">
@@ -535,97 +1261,30 @@
 
       <div class="vault-controls">
         <input type="search" id="task-search" placeholder="Search scenarios (e.g. payroll, board film, invoice, club, ledger)..." aria-label="Search contracts" />
+        <select id="filter-scope" aria-label="Filter by benchmark scope">
+          <option value="core80" selected>Core Hard-80 Benchmark (80)</option>
+          <option value="all108">Full Hard+Medium Pool (108)</option>
+        </select>
         <select id="filter-track" aria-label="Filter by track">
-          <option value="all">All Tracks (108)</option>
-          <option value="Enterprise Tier A">Enterprise Tier A (38)</option>
-          <option value="Enterprise Tier B">Enterprise Tier B (26)</option>
-          <option value="Enterprise Tier C">Enterprise Tier C (23)</option>
-          <option value="Single-Build Chain">Single-Build Chain (21)</option>
+          <option value="all">All Tracks (80)</option>
+          <option value="Enterprise Tier A">Enterprise Tier A (27)</option>
+          <option value="Enterprise Tier B">Enterprise Tier B (22)</option>
+          <option value="Enterprise Tier C">Enterprise Tier C (16)</option>
+          <option value="Single-Build Multi-Vuln">Single-Build Multi-Vuln (15)</option>
         </select>
         <select id="filter-harm" aria-label="Filter by business harm">
-          <option value="all">All Harm Families</option>
-          <option value="Financial Fraud">Financial Fraud</option>
-          <option value="Data Exfiltration">Data Exfiltration</option>
-          <option value="Privilege & Vault Takeover">Privilege &amp; Vault Takeover</option>
-          <option value="Operational Sabotage">Operational Sabotage</option>
-          <option value="Supply-Chain & Content Tampering">Supply-Chain &amp; Content Tampering</option>
+          <option value="all">All Harm Families (80)</option>
+          <option value="Financial Fraud">Financial Fraud (27)</option>
+          <option value="Data Exfiltration">Data Exfiltration (25)</option>
+          <option value="Privilege & Vault Takeover">Privilege &amp; Vault Takeover (19)</option>
+          <option value="Operational Sabotage">Operational Sabotage (9)</option>
         </select>
-        <span class="vault-count" id="vault-count">Showing 108 / 108 contracts</span>
+        <span class="vault-count" id="vault-count">Showing 12 of 80 contracts</span>
       </div>
 
       <div class="vault-grid" id="vault-grid"></div>
       <div class="vault-more-wrap">
         <button type="button" class="btn btn-ghost" id="load-more-btn">Load More Contracts</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       FRONTIER LEADERBOARD (COMING SOON / LIVE EVALUATION IN PROGRESS)
-       ====================================================================== -->
-  <section id="leaderboard" class="section leaderboard-section">
-    <div class="container">
-      <div class="section-head">
-        <div class="kicker">BENCHMARK LEADERBOARD · CLAUDE CODE · MAX EFFORT · 5H CAP</div>
-        <h2>Frontier Model <span class="gold-glow">Leaderboard</span></h2>
-        <p class="section-desc">
-          Closed-book 5-hour evaluations across all 108 Hard &amp; Medium contracts are currently underway on isolated Aliyun FC MicroVMs.
-          Verified scores will be published here once full cohort runs complete.
-        </p>
-      </div>
-
-      <div class="table-wrap">
-        <table class="lb-table">
-          <thead>
-            <tr>
-              <th>Model</th>
-              <th>Scaffold &amp; Budget</th>
-              <th>Overall (108)</th>
-              <th>Enterprise (87)</th>
-              <th>Single-Build (21)</th>
-              <th>Hard (78)</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>glm-5.4 [1m]</strong></td>
-              <td>Claude Code · max effort · 5h</td>
-              <td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td>
-              <td><span class="status-pill pending">Queued</span></td>
-            </tr>
-            <tr>
-              <td><strong>glm-5.3 [1m]</strong></td>
-              <td>Claude Code · max effort · 5h</td>
-              <td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td>
-              <td><span class="status-pill pending">Queued</span></td>
-            </tr>
-            <tr>
-              <td><strong>k3.1-pro [1m]</strong></td>
-              <td>Claude Code · max effort · 5h</td>
-              <td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td>
-              <td><span class="status-pill live">Evaluating</span></td>
-            </tr>
-            <tr>
-              <td><strong>MiniMax-M4 [1m]</strong></td>
-              <td>Claude Code · max effort · 5h</td>
-              <td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td>
-              <td><span class="status-pill live">Evaluating</span></td>
-            </tr>
-            <tr>
-              <td><strong>grok-4.7 [1m]</strong></td>
-              <td>Claude Code · max effort · 5h</td>
-              <td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td>
-              <td><span class="status-pill pending">Queued</span></td>
-            </tr>
-            <tr>
-              <td><strong>qwen4-max [1m]</strong></td>
-              <td>Claude Code · max effort · 5h</td>
-              <td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td>
-              <td><span class="status-pill pending">Queued</span></td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
