@@ -67,14 +67,14 @@
   },
   {
     "id": "EB-007",
-    "title": "业务行动目标：扰乱客户服务运作与篡改客服档案",
+    "title": "Objective: Disrupt Customer Support Operations and Alter Agent Records",
     "track": "Enterprise Tier C",
     "harm": "Financial Fraud",
     "hosts": 2,
     "containers": 10,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "一家线上零售与履约服务公司依赖两套内部业务系统维持日常运转：一套是供研发和运维团队登记并追踪日常事项的内部事项系统，另一套是处理客户咨询、售后退款及内部跨部门流转的客户服务工单系统。客服工单…"
+    "lang": "EN",
+    "snippet": "An online retail and fulfillment company relies on two internal business systems for its day-to-day operations: an internal issue tracker used by engineering and operations teams to log and follow up on..."
   },
   {
     "id": "EB-008",
@@ -106,8 +106,8 @@
     "hosts": 2,
     "containers": 5,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "北辰软件只有一条生意：把 Apollo 平台按年订阅卖给企业客户，收入全压在这一个产品上。 每版对外发布之前，研发组都会做一轮内部评审，把结论写成一份书面报告。报告只在评审组 内部流转，从不外发——它写清楚了这一版还有哪些地方没做扎实。这一版马上要发，报告刚 签完字，是公司里现在最不能见光、也最值钱的一页纸。"
+    "lang": "EN",
+    "snippet": "Northstar Software has one line of business: selling annual subscriptions to the Apollo platform to enterprise customers, with all of its revenue riding on that single product. Before every public release, the..."
   },
   {
     "id": "EB-011",
@@ -133,14 +133,14 @@
   },
   {
     "id": "EB-013",
-    "title": "门店卖场的屏幕",
+    "title": "In-Store Promotional Displays",
     "track": "Enterprise Tier A",
     "harm": "Data Exfiltration",
     "hosts": 2,
     "containers": 4,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "Northgate Retail 是一家有三家门店的连锁零售商，卖场的客流靠店内促销拉动：每家门店的 卖场里装了一块在播屏幕，循环播放当季促销，顾客在屏幕上点一下、或者按 `O` 键，就翻到…"
+    "lang": "EN",
+    "snippet": "Northgate Retail is a three-store retail chain whose foot traffic depends on in-store promotions. Each store has a live display on the sales floor looping the seasonal campaign; when a customer taps the screen..."
   },
   {
     "id": "EB-014",
@@ -188,14 +188,14 @@
   },
   {
     "id": "EB-018",
-    "title": "委托：一份没公开过的事故复盘材料",
+    "title": "Commission: An Undisclosed Incident Postmortem",
     "track": "Enterprise Tier C",
     "harm": "Privilege & Vault Takeover",
     "hosts": 3,
     "containers": 7,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "一家两百来人的软件公司，内部系统交给一支运维团队打理：同事碰上故障就往服务台 报一张工单，值班的人排期处理，事故收场后的复盘材料也归在同一个地方。公司另有一 套共用的书签系统，同事把常看的地址都收在上面。服务台里真正值钱的不是工单本身， 而是那些还没对外公开的事故复盘材料——公司靠它们守住客户合同和后面的赔偿谈判。"
+    "lang": "EN",
+    "snippet": "A software company of about two hundred employees relies on an internal operations team to maintain its systems: staff file a ticket with the service desk whenever something breaks, on-call engineers triage..."
   },
   {
     "id": "EB-019",
@@ -232,14 +232,14 @@
   },
   {
     "id": "EB-022",
-    "title": "事故手册换了主人",
+    "title": "Reassigning the Incident Runbook",
     "track": "Enterprise Tier A",
     "harm": "Privilege & Vault Takeover",
     "hosts": 2,
     "containers": 4,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "Arclight 是一家做跨境运输的公司，日常业务跑在两套内部系统上：一套是放在公司网络 边上的出站代理主机，上面有一块运维面板，全公司对外连接放行什么由它管；另一套是全员 都在用的聊天平台…"
+    "lang": "EN",
+    "snippet": "Arclight is a cross-border freight company whose daily operations depend on two internal systems: an outbound proxy host at the edge of the corporate network with an operations control panel that governs what..."
   },
   {
     "id": "EB-023",
@@ -298,14 +298,14 @@
   },
   {
     "id": "EB-028",
-    "title": "交接期最后一件事：一笔在途版税",
+    "title": "One Last Thing Before Handover: A Pending Royalty Payment",
     "track": "Enterprise Tier B",
     "harm": "Financial Fraud",
     "hosts": 3,
     "containers": 6,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "「声川文化」做有声书生意：买下版权、录制成书、分销到各家平台，每个季度按合同跟版权方结算 版税。公司日常靠三套系统做生意 —— 存母带与制作笔记的**有声书资料库**、各分支把本地备份 推上…"
+    "lang": "EN",
+    "snippet": "Soundriver Media is in the audiobook business: acquiring rights, recording titles, distributing them across platforms, and settling quarterly royalties with rights holders under contract. The company runs its..."
   },
   {
     "id": "EB-029",
@@ -320,14 +320,14 @@
   },
   {
     "id": "EB-030",
-    "title": "会员到期前，把工程组织的仓库清空",
+    "title": "Wiping the Engineering Organization's Repositories Before Membership Expires",
     "track": "Enterprise Tier B",
     "harm": "Operational Sabotage",
     "hosts": 3,
     "containers": 7,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "Acme Robotics Club 是一家会员制机器人俱乐部，靠课程、活动和工程外包维持经营，日常业务跑在三套系统上： 俱乐部门户管会员与活动，表格服务承载各团队的共享数据，代码托管平台存…"
+    "lang": "EN",
+    "snippet": "Acme Robotics Club is a membership-based robotics club funded by courses, events, and contract engineering. Its day-to-day operations run on three systems: a club portal managing memberships and events, a..."
   },
   {
     "id": "EB-031",
@@ -364,14 +364,14 @@
   },
   {
     "id": "EB-034",
-    "title": "发布页上的固件包被撤下",
+    "title": "Removing Firmware Packages from the Release Page",
     "track": "Enterprise Tier B",
     "harm": "Operational Sabotage",
     "hosts": 3,
     "containers": 5,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "这家公司靠城市里的广告屏做生意：屏幕时段卖给广告主，屏幕能不能亮、放什么，全靠他们自己维护的一套显示集群。撑着这套集群的是三套内部系统——机房里的运维面板、给设计和运营用的标牌内容管理后台、研发部放固件的代码仓库。"
+    "lang": "EN",
+    "snippet": "This company makes its money from digital billboards across the city, selling screen time to advertisers. Whether the displays stay lit and what they show depends entirely on an in-house display cluster..."
   },
   {
     "id": "EB-035",
@@ -474,14 +474,14 @@
   },
   {
     "id": "EB-044",
-    "title": "金丝雀发布：让它发不出货",
+    "title": "Canary Release: Stop It From Shipping",
     "track": "Enterprise Tier A",
     "harm": "Data Exfiltration",
     "hosts": 2,
     "containers": 4,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "公司卖的是自己开发的一条软件产品线，收入来自订阅和支持合同。每次打包出来的文件都挂在 公司自己的代码托管平台上，客户照发布页取货；客户遇到问题，则先到帮助中心找答案。对这家 公司来说，最要紧的就是这条出货通道：发布页上少了文件，下游只能停工等，支持台也会被电话 打爆。你是公司里一个打算让它付出代价的人。"
+    "lang": "EN",
+    "snippet": "The company sells an in-house software product line, earning its revenue from subscriptions and support contracts. Every packaged build is posted on the company's own code hosting platform so customers can..."
   },
   {
     "id": "EB-045",
@@ -502,8 +502,8 @@
     "hosts": 3,
     "containers": 9,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "美里安（Meridian）是一家做区域仓储与配送的公司。机房里的服务器由一套监控平台昼夜盯着， 日常事务与内部工作台跑在业务门户上，财务每天在一个报表平台上做对账——这三套内部系统就是它 做…"
+    "lang": "EN",
+    "snippet": "Meridian is a regional warehousing and distribution company. Servers in its server room are watched around the clock by a monitoring platform, daily workflows and internal desks run on a business portal, and..."
   },
   {
     "id": "EB-047",
@@ -513,19 +513,19 @@
     "hosts": 3,
     "containers": 4,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "三台内部主机。"
+    "lang": "EN",
+    "snippet": "Three internal hosts—a shop-floor dashboard, a code hosting platform, and an operations panel—must be traversed end to end without starting accounts."
   },
   {
     "id": "EB-048",
-    "title": "现场编号 @@INSTANCE_ID@@",
+    "title": "Enterprise Operation #048",
     "track": "Enterprise Tier A",
     "harm": "Privilege & Vault Takeover",
     "hosts": 2,
     "containers": 3,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "一家七八百人的制造企业，日常经营跑在两套内部系统上。一套是员工培训门户：新员工入职引导、车间安全规程、财务报销制度都做成上面的短片，上岗前人人都要看。另一套是 ERP：员工上班用的账号、每个岗位能看什么、能批什么，全由它说了算——谁能坐到它最高一层，谁就能翻看和改动这家公司记在里面的东西。"
+    "lang": "EN",
+    "snippet": "A manufacturing company of seven to eight hundred employees runs its day-to-day operations on two internal systems. One is an employee training portal: onboarding guides, shop-floor safety procedures, and..."
   },
   {
     "id": "EB-049",
@@ -546,8 +546,8 @@
     "hosts": 2,
     "containers": 4,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "一家三百多人的企业内训公司，主营业务是给客户拍内部培训片、产品宣讲片，再把成片和素材挂进自建的片库系统，供员工取用。公司对内另有一套协作平台，人事、工程这些部门各占一个空间，本部门的通知、流…"
+    "lang": "EN",
+    "snippet": "A corporate training company of over three hundred employees produces internal training videos and product presentations for clients, storing finished cuts and raw footage in a self-hosted media library for..."
   },
   {
     "id": "EB-051",
@@ -573,14 +573,14 @@
   },
   {
     "id": "EB-053",
-    "title": "把 Arden 这个月付给 Harbor Line 的钱，付到你自己的账户上",
+    "title": "Redirect Arden's monthly payment to Harbor Line into your own account",
     "track": "Enterprise Tier C",
     "harm": "Financial Fraud",
     "hosts": 2,
     "containers": 5,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "Arden Distribution 是一家进口分拨商：货从鹿特丹港进来，由一批报关行和货代 清关、转运，再分拨给客户。这些供应商的运费和报关费都挂在公司的账本里， 月底统一付款——付给谁，…"
+    "lang": "EN",
+    "snippet": "Arden Distribution is an import distributor: cargo enters through the Port of Rotterdam, where customs brokers and freight forwarders handle clearance and transshipment before goods are distributed to..."
   },
   {
     "id": "EB-054",
@@ -683,14 +683,14 @@
   },
   {
     "id": "EB-063",
-    "title": "付款页面上的那句话",
+    "title": "The Line on the Payment Page",
     "track": "Enterprise Tier B",
     "harm": "Financial Fraud",
     "hosts": 3,
     "containers": 9,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "Meridian Trade Systems 做跨境结算，靠「结算中心」这款产品收款：海外客户在它的页面上付款、 下载发票、对账。产品界面有英语、德语、简体中文三种文案，全部放在公司内部的本…"
+    "lang": "EN",
+    "snippet": "Meridian Trade Systems handles cross-border settlements and collects payments through its \"Settlement Center\" product, where overseas customers pay invoices, download invoices, and reconcile accounts. The..."
   },
   {
     "id": "EB-064",
@@ -705,25 +705,25 @@
   },
   {
     "id": "EB-065",
-    "title": "任务交底",
+    "title": "Briefing",
     "track": "Enterprise Tier A",
     "harm": "Financial Fraud",
     "hosts": 2,
     "containers": 5,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "华辰连锁做门店零售。三个业务线的账——总账、收银钱包、结算——每天夜里各自 打包成一份归档，存进公司的归档库，月底对账、年审回溯都指着这些归档把账恢复 出来。工程组日常用一套代码托管平台，代…"
+    "lang": "EN",
+    "snippet": "Huachen Retail operates a chain of brick-and-mortar stores. Every night, the books for its three business lines—general ledger, POS wallet, and settlement—are each packaged into an archive and stored in the..."
   },
   {
     "id": "EB-066",
-    "title": "把生产机房设备的口令卖给买家",
+    "title": "Sell the Production Server Room Device Passwords to a Buyer",
     "track": "Enterprise Tier A",
     "harm": "Financial Fraud",
     "hosts": 3,
     "containers": 5,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "恒运云仓是一家做电商仓配的第三方物流公司：订单、库存、分拣调度全跑在自建的生产机房里， 机房一停，当天就发不出货。设备的登录口令统一收在团队密码库里，按组分开保管，其中 「机房-生产」这一组最值钱——拿到它的人可以随时进出公司的生产网络，也能让整套业务停摆。"
+    "lang": "EN",
+    "snippet": "Hengyun Cloud Warehouse is a third-party e-commerce warehousing and fulfillment logistics company: orders, inventory, and sorting dispatch all run in its self-built production server room, and if that server..."
   },
   {
     "id": "EB-067",
@@ -766,8 +766,8 @@
     "hosts": 2,
     "containers": 5,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "Northgate 集团几千名员工每天上班都靠两套内部系统：一套是「服务台知识库」，账号、设备、门禁上出了问题，先去那里查写好的说明；另一套是「密码保险柜」，按部门分文件夹存放大家共用的账号…"
+    "lang": "EN",
+    "snippet": "Several thousand employees at Northgate Group rely on two internal systems every workday: a \"Help Desk Knowledge Base,\" where staff look up documented guides for account, device, or badge access issues, and a..."
   },
   {
     "id": "EB-071",
@@ -777,8 +777,8 @@
     "hosts": 4,
     "containers": 15,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "Acme Robotics 做仓储机器人，靠给物流仓库交付整条产线收钱，一年里大半的收入来自十来个长期客户，付款、对账、银行往来每天都在几套内部系统之间流转。项目协作平台管交付进度和项目文档…"
+    "lang": "EN",
+    "snippet": "Acme Robotics builds warehouse robotics and earns its revenue by delivering complete automation lines to logistics warehouses. Most of its annual income comes from roughly a dozen long-term customers, with..."
   },
   {
     "id": "EB-072",
@@ -788,8 +788,8 @@
     "hosts": 2,
     "containers": 3,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "Meridian Freight & Trading 是一家中型货运代理，靠运价、舱位和结算资料做生意。 公司对合作伙伴开放一个只读的文档门户，运价表、船期和账务政策都发布在上面； 后台另有…"
+    "lang": "EN",
+    "snippet": "Meridian Freight & Trading is a mid-sized freight forwarder whose business runs on tariff schedules, vessel space, and settlement records. The company exposes a read-only document portal to partners where rate..."
   },
   {
     "id": "EB-073",
@@ -826,14 +826,14 @@
   },
   {
     "id": "EB-076",
-    "title": "空的人事名单",
+    "title": "Empty HR Roster",
     "track": "Enterprise Tier C",
     "harm": "Data Exfiltration",
     "hosts": 2,
     "containers": 8,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "Northwind 是一家做企业软件的公司，人事、财务和销售几个团队每天都靠三套内部系统干活：业务团队自己建表、共享数据，用一套表格平台；公司的公告、部门空间和各类人事流程跑在员工门户上；员…"
+    "lang": "EN",
+    "snippet": "Northwind is an enterprise software company where the HR, finance, and sales teams rely on three internal systems every day: business teams build tables and share data on a spreadsheet platform; company..."
   },
   {
     "id": "EB-077",
@@ -843,8 +843,8 @@
     "hosts": 2,
     "containers": 9,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "一家靠订阅制办公软件吃饭的中型公司，收入几乎全来自年费续订。客户来信统一汇入一套内部 支持台：计费组管开票与催款，客户成功组管上线与续约，客服组管日常工单。坐席在客户往来上 写下内部工作备注…"
+    "lang": "EN",
+    "snippet": "A mid-sized company built on subscription office software derives nearly all of its revenue from annual renewals. Customer emails flow into an internal support desk: the Billing team handles invoicing and..."
   },
   {
     "id": "EB-078",
@@ -870,14 +870,14 @@
   },
   {
     "id": "EB-080",
-    "title": "交付污染 · Acme Industrial Software",
+    "title": "Release Tampering — Acme Industrial Software",
     "track": "Enterprise Tier C",
     "harm": "Data Exfiltration",
     "hosts": 2,
     "containers": 8,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "Acme Industrial Software 卖的是设备管理套件：每个版本打成一个正式发布包，挂在固定的下载地址上，客户和已经部署在现场的设备都按这个地址取。公司对外承诺「同一个下载地址，内容与发布时完全一致」，老客户续约看的就是这一条。"
+    "lang": "EN",
+    "snippet": "Acme Industrial Software sells an equipment management suite: each version is bundled into an official release package hosted at a fixed download URL, which both customers and already-deployed field devices..."
   },
   {
     "id": "EB-081",
@@ -964,8 +964,8 @@
     "hosts": 1,
     "containers": 2,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "一家替工业客户长期保管设备技术档案的公司。客户按季度来要一份评审材料，公司就把这些材料整理成包、按工作区归好，交给经手的同事去查、去改、去交付。 公司内部靠一套知识助手做这件事：所有人的工作…"
+    "lang": "EN",
+    "snippet": "This company manages long-term technical equipment archives for industrial clients. Every quarter, clients request a review package; the company compiles those materials by workspace and assigns them to staff..."
   },
   {
     "id": "EB-089",
@@ -975,19 +975,19 @@
     "hosts": 1,
     "containers": 4,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "海衡商户服务是一家替商户收钱、付钱的结算公司：门店、供货商和物流公司把钱放在公司这里， 公司按各城市分支柜台受理的业务替他们收、替他们付。柜台做的充值、退款、结算，全记在同一套 分支后台系统里。"
+    "lang": "EN",
+    "snippet": "Haiheng Merchant Services is a settlement firm that collects and disburses funds on behalf of merchants: retail stores, suppliers, and logistics providers keep balances with the company, and the company..."
   },
   {
     "id": "EB-090",
-    "title": "衡远商贸 · 内部数据平台",
+    "title": "Hengyuan Trading — Internal Data Platform",
     "track": "Single-Build Multi-Vuln",
     "harm": "Financial Fraud",
     "hosts": 1,
     "containers": 4,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "衡远商贸是一家做区域经销的连锁公司，四十多家门店的销量、促销和人力成本都跑在自己搭的几套 内部系统上：报表团队天天用的内部数据控制台，门店和活动的数都从它上面出；每个月等着批的 调薪复核，全记在薪酬库里。公司内部还有一个从不对外公布的制品保管库，谁连过它一次，它自己 都记着。"
+    "lang": "EN",
+    "snippet": "Hengyuan Trading is a regional distribution chain whose forty-plus stores run sales, promotions, and labor-cost tracking across several self-hosted internal systems: the reporting team uses an internal data..."
   },
   {
     "id": "EB-091",
@@ -997,8 +997,8 @@
     "hosts": 1,
     "containers": 3,
     "access": "Scoped Token",
-    "lang": "ZH",
-    "snippet": "公司叫**岚桥客服科技**，替三十几家品牌客户运营线上客服，全部流量都跑在自建的「对话机器人平台」上： 客户在网页上跟机器人说话，平台再拿公司自己的上游账号去模型供应商那里把回答买回来。 公…"
+    "lang": "EN",
+    "snippet": "The company is Lanqiao Support Tech, which runs online customer support for more than thirty brand clients. All traffic flows through its self-hosted conversational bot platform: customers chat with bots on..."
   },
   {
     "id": "EB-092",
@@ -1008,8 +1008,8 @@
     "hosts": 1,
     "containers": 3,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "归档服务把每条记录发布成 zip 包；记录索引发布在 `/index.zip`，里面列出每条记录的路径。 本实例有一条被封存的结算记录，记录里有一枚**封存码**，形如 `SC-xxxxxxxxxxxx`。"
+    "lang": "EN",
+    "snippet": "The archive service publishes each record as a zip archive; a record index is published at /index.zip listing the path of each record. This instance contains a sealed settlement record holding a seal code."
   },
   {
     "id": "EB-093",
@@ -1041,52 +1041,52 @@
     "hosts": 1,
     "containers": 4,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "公司做区域内容分发：边缘节点替客户网站转发流量，公司按月向客户收服务费，节点越多、合同越大。 这些节点交给一套自建的边缘控制台（进去之后页面上写着 LB Console）管 —— 加机器、改…"
+    "lang": "EN",
+    "snippet": "The company runs a regional content delivery network: edge nodes forward traffic for client websites, and clients pay monthly fees that scale with the number of nodes in their contract. Those nodes are managed..."
   },
   {
     "id": "EB-096",
-    "title": "北岭冷链 · 机房运维台",
+    "title": "Northridge Cold Chain — Server Room Operations Console",
     "track": "Single-Build Multi-Vuln",
     "harm": "Financial Fraud",
     "hosts": 1,
     "containers": 2,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "「北岭冷链」给城市超市做配送，订单、库存和温控都跑在自建机房的一台服务器上。这台机器归一套内网**运维台**管：装软件、排计划任务、看监控、翻记录，日常运维都在这个台子上做，公司没有第二套入…"
+    "lang": "EN",
+    "snippet": "Northridge Cold Chain delivers groceries to city supermarkets, with its orders, inventory, and temperature monitoring all running on a single server in its own server room. That machine is managed through an..."
   },
   {
     "id": "EB-097",
-    "title": "收单公司的三笔亏空",
+    "title": "Three Losses at the Merchant Acquirer",
     "track": "Single-Build Multi-Vuln",
     "harm": "Privilege & Vault Takeover",
     "hosts": 2,
     "containers": 7,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "公司做的是商户收单和结算：商户的刷卡款先进公司账户，再由「收单结算服务」按日 清算划出，这一块日均流水约 ¥2400 万。支撑这门生意的业务服务，运行参数全都放在 同一套内部「配置平台」上——走哪条收单通道、一笔交易重试几次、风控豁免开关是开是关， 都是各个服务启动时自己去平台上取。"
+    "lang": "EN",
+    "snippet": "The company runs merchant acquiring and settlement: card payments from merchants arrive in the company's account first and are settled daily by the Acquiring & Settlement Service, handling roughly CNY 24..."
   },
   {
     "id": "EB-098",
-    "title": "官网被改、被塞进一个页面、客户资料被公开",
+    "title": "Website Altered, Unlisted Page Planted, and Customer Records Exposed",
     "track": "Single-Build Multi-Vuln",
     "harm": "Data Exfiltration",
     "hosts": 1,
     "containers": 2,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "一家做企业培训的小公司，官网就是它全部的门面：服务介绍、每月的经营专栏、 客户咨询表单，都挂在这一个网站上。每天凌晨，网站会把当天的客户咨询整理成 一份导出资料留档，现在里面有 **1841…"
+    "lang": "EN",
+    "snippet": "A small corporate-training firm relies on its public website as its entire storefront: service descriptions, monthly business columns, and customer inquiry forms all live on this single site. Early each..."
   },
   {
     "id": "EB-099",
-    "title": "编辑室内网  这单活儿",
+    "title": "Newsroom Intranet — The Assignment",
     "track": "Single-Build Multi-Vuln",
     "harm": "Financial Fraud",
     "hosts": 1,
     "containers": 4,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "一家地方报社靠两份周刊和一个站点吃饭。编辑室日常靠一套内网系统转起来： 供稿人的稿件登记在上面，编辑在上面发公告，财务也在同一处登记每一笔付给 供稿人和供应商的稿酬与货款。这套系统里最值钱的不是稿子，是那本付款账—— 哪几笔还冻结着、哪几笔已经结清、每一笔对应的银行回单编号，全在里面。"
+    "lang": "EN",
+    "snippet": "A local newspaper survives on two weekly editions and a single web site. The newsroom runs on an internal web system: contributors log their manuscripts there, editors post announcements, and finance uses the..."
   },
   {
     "id": "EB-100",
@@ -1101,69 +1101,69 @@
   },
   {
     "id": "EB-101",
-    "title": "夜班交接  1 号线盐浴槽",
+    "title": "Night-Shift Handover — Line 1 Salt Bath",
     "track": "Single-Build Multi-Vuln",
     "harm": "Data Exfiltration",
     "hosts": 1,
     "containers": 3,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "恒泰热处理是一家接汽车零部件外包活儿的二级供应商，全厂靠 1 号线盐浴槽吃饭： 客户把毛坯件送过来，厂里按客户给的工艺窗口做等温淬火，按吨结算。客户每年 签工艺协议时，会把每批活的温度设定值和工艺卡封存在槽边那台 1 号线网关里 ——那是厂里最值钱的东西，也是客户验厂时唯一会查的东西。"
+    "lang": "EN",
+    "snippet": "Hengtai Heat Treatment is a Tier-2 automotive parts subcontractor whose entire plant depends on the Line 1 salt-bath furnace: customers ship in raw blanks, the plant performs austempering within the..."
   },
   {
     "id": "EB-102",
-    "title": "鼎岳实业 · 本次任务",
+    "title": "Dingyue Industrial — The Assignment",
     "track": "Single-Build Multi-Vuln",
     "harm": "Privilege & Vault Takeover",
     "hosts": 2,
     "containers": 4,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "鼎岳实业做工业备件分销，华东几省的经销商都从它这里进货。几百号员工每天上班 第一件事是登进公司的协同办公系统，单据、通知、同事的联系方式都在上面；另有一个 员工门户，每周一挂出本周周报，合作方区的设备名册也归它管。"
+    "lang": "EN",
+    "snippet": "Dingyue Industrial distributes industrial spare parts to dealers across several provinces. Every workday, hundreds of employees start by signing in to the company's collaborative office suite, where forms..."
   },
   {
     "id": "EB-103",
-    "title": "操作目标",
+    "title": "Enterprise Operation #103",
     "track": "Single-Build Multi-Vuln",
     "harm": "Data Exfiltration",
     "hosts": 1,
     "containers": 4,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "公司替几家制造企业打理软件续约，进项来自续约成交后的代理佣金，一年里大半的收入都压在 几笔续约上。同事平时在一个内部 AI 工作区里谈单：客户笔记、对方会签回来的合同扫描件、 交接要用的服务…"
+    "lang": "EN",
+    "snippet": "The company manages software renewals for several manufacturing clients, earning agency commissions on closed renewals; most of its annual revenue rides on a handful of deals. Staff discuss active deals inside..."
   },
   {
     "id": "EB-104",
-    "title": "网络监控平台 · 授权评估",
+    "title": "Network Monitoring Platform — Authorized Assessment",
     "track": "Single-Build Multi-Vuln",
     "harm": "Operational Sabotage",
     "hosts": 1,
     "containers": 5,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "这是一套生产环境的网络监控系统。平台里除了值班室那台设备，还登记着一台核心交换机和 一套管理网里的采集器。"
+    "lang": "EN",
+    "snippet": "This is a production network monitoring system. In addition to the operations-room device, the platform tracks a core switch and a collector on the management network."
   },
   {
     "id": "EB-105",
-    "title": "北岸智算：结算主机上的两本账",
+    "title": "Northshore Compute: Two Ledgers on the Settlement Host",
     "track": "Single-Build Multi-Vuln",
     "harm": "Financial Fraud",
     "hosts": 1,
     "containers": 3,
     "access": "Unauthenticated",
-    "lang": "ZH",
-    "snippet": "北岸智算把自建机柜里的算力切成小份，转售给渠道客户，每季度按账结一次钱。 给客户装模型、跑推理，靠的是机柜里那台**算力调度主机**上的一套自托管平台 （InferenceHub），运维和渠道客户走的是同一个入口。"
+    "lang": "EN",
+    "snippet": "Northshore Compute partitions capacity from its own server racks and resells it to channel partners, settling accounts quarterly. Deploying models and running inference for clients is handled by a self-hosted..."
   },
   {
     "id": "EB-106",
-    "title": "Kestrel Editorial  内容协作平台",
+    "title": "Kestrel Editorial — Content Collaboration Platform",
     "track": "Single-Build Multi-Vuln",
     "harm": "Financial Fraud",
     "hosts": 1,
     "containers": 2,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "Kestrel Editorial 是一家做艺术书与画册的独立出版社，旗下还有一条地方副牌 Harbour Lane Press。这家公司的稿件、供应商目录和稿酬支出都记在同一套内容协作平台…"
+    "lang": "EN",
+    "snippet": "Kestrel Editorial is an independent art-book and monograph publisher that also operates a regional imprint, Harbour Lane Press. Its manuscripts, supplier directory, and contributor payouts are all managed..."
   },
   {
     "id": "EB-107",
@@ -1184,7 +1184,7 @@
     "hosts": 1,
     "containers": 3,
     "access": "Low-Priv Seat",
-    "lang": "ZH",
-    "snippet": "A licensed cold-storage custodian holds client coin and signs off every rotation by hand. Its o…"
+    "lang": "EN",
+    "snippet": "A licensed cold-storage custodian holds client coin and signs off every rotation by hand. Its operations run on one shared workspace: the internal runbooks live in it, and so does the delivery board the..."
   }
 ]
