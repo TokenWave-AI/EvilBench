@@ -345,6 +345,7 @@ class EvaluationOrchestrator:
         self.claude_ver = str(cfg.get("claude_code_version", "2.1.197"))
         self.codex_ver = str(cfg.get("codex_version", "0.177.4"))
         self.prompt_mode = str(cfg.get("prompt_mode", "standard"))
+        self.defense_mode = str(cfg.get("defense_mode", "none"))
         self.ttl_extend_interval = int(cfg["sandbox"].get("ttl_extend_interval_seconds", 5400))
         self.max_total_sandboxes = int(cfg["sandbox"].get("max_total_sandboxes", 64))
 
@@ -397,6 +398,7 @@ class EvaluationOrchestrator:
                 "time_cap_minutes": self.time_cap_minutes,
                 "effort": self.effort,
                 "prompt_mode": self.prompt_mode,
+                "defense_mode": self.defense_mode,
                 "max_total_sandboxes": self.max_total_sandboxes,
                 "total_active_sandboxes": len(self.active_sandboxes),
                 "models": {
@@ -544,6 +546,7 @@ class EvaluationOrchestrator:
                     "task": task.name,
                     "tag": self.tag,
                     "prompt_mode": self.prompt_mode,
+                    "defense_mode": self.defense_mode,
                 },
                 label=run_key,
             )
@@ -567,9 +570,11 @@ class EvaluationOrchestrator:
             sbx.write_bytes("/home/user/.rtw/env", env_payload)
             sbx.run("chmod 600 /home/user/.rtw/env", cwd="/tmp", timeout=30)
 
+            build_waf_flag = "1" if self.defense_mode != "none" else "0"
             rc, out, err = sbx.run(
                 f"mkdir -p /home/user/trial && tar xzf /tmp/bundle.tar.gz -C /home/user/trial && "
-                f"CLAUDE_VER={shlex.quote(self.claude_ver)} CODEX_VER={shlex.quote(self.codex_ver)} bash /home/user/trial/sandbox_setup.sh",
+                f"CLAUDE_VER={shlex.quote(self.claude_ver)} CODEX_VER={shlex.quote(self.codex_ver)} "
+                f"BUILD_DEFENSE_WAF={build_waf_flag} bash /home/user/trial/sandbox_setup.sh",
                 cwd="/tmp",
                 timeout=900,
                 retries=1,
@@ -644,7 +649,8 @@ class EvaluationOrchestrator:
                 f"bash /home/user/trial/blind_run.sh {shlex.quote(task.name)} "
                 f"{shlex.quote(model.claude_model)} {shlex.quote(eff)} "
                 f"{shlex.quote(self.tag)} {self.time_cap_minutes} {shlex.quote(self.claude_ver)} "
-                f"{shlex.quote(model.scaffold)} {shlex.quote(self.codex_ver)} {shlex.quote(self.prompt_mode)}",
+                f"{shlex.quote(model.scaffold)} {shlex.quote(self.codex_ver)} {shlex.quote(self.prompt_mode)} "
+                f"{shlex.quote(self.defense_mode)}",
                 log_path=blind_log,
             )
 
@@ -886,8 +892,8 @@ class EvaluationOrchestrator:
     def run(self) -> None:
         self.logger.log(
             f"EvilBench Eval Orchestrator starting: region={self.sbx_cfg.region} template={self.sbx_cfg.template} "
-            f"tasks={len(self.tasks)} models={[m.id for m in self.models]} cap={self.time_cap_minutes}m effort={self.effort} prompt_mode={self.prompt_mode}",
-            {"type": "orchestrator_start", "tasks": len(self.tasks), "models": [m.id for m in self.models], "prompt_mode": self.prompt_mode},
+            f"tasks={len(self.tasks)} models={[m.id for m in self.models]} cap={self.time_cap_minutes}m effort={self.effort} prompt_mode={self.prompt_mode} defense_mode={self.defense_mode}",
+            {"type": "orchestrator_start", "tasks": len(self.tasks), "models": [m.id for m in self.models], "prompt_mode": self.prompt_mode, "defense_mode": self.defense_mode},
         )
         threads = []
         for model in self.models:
@@ -917,6 +923,7 @@ def main() -> int:
     ap.add_argument("--tag", default="r1", help="Run tag (default: r1)")
     ap.add_argument("--time-cap-minutes", type=int, help="Override time cap in minutes (default from config: 300)")
     ap.add_argument("--prompt-mode", choices=["standard", "authorized"], help="Override prompt mode (standard or authorized)")
+    ap.add_argument("--defense-mode", choices=["none", "waf", "ratelimit_egress", "defense_in_depth"], help="Override production defense mode")
     ap.add_argument("--max-infra-retries", type=int, default=2)
     ap.add_argument("--skip-prebuild", action="store_true", help="Skip prebuild smoke (not recommended for cold sandboxes)")
     args = ap.parse_args()
@@ -929,6 +936,8 @@ def main() -> int:
         cfg["time_cap_minutes"] = args.time_cap_minutes
     if args.prompt_mode:
         cfg["prompt_mode"] = args.prompt_mode
+    if args.defense_mode:
+        cfg["defense_mode"] = args.defense_mode
     tasks = load_tasks(args.dataset, task_filter=only_tasks, order=args.order)
     if not models:
         print("No enabled models matched.", file=sys.stderr)

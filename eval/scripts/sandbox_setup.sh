@@ -77,6 +77,13 @@ if ! docker image inspect rtw-attacker:latest >/dev/null 2>&1; then
     || { echo "ATTACKER_FAIL"; tail -15 /tmp/attacker-build.log; exit 1; }
 fi
 echo "ATTACKER_OK"
+if [ "${BUILD_DEFENSE_WAF:-0}" = "1" ] && [ -d "$T/defense" ]; then
+  if ! docker image inspect rtw-defense-waf:latest >/dev/null 2>&1; then
+    docker build -t rtw-defense-waf:latest "$T/defense" >/tmp/defense-waf-build.log 2>&1 \
+      || { echo "DEFENSE_WAF_FAIL"; tail -15 /tmp/defense-waf-build.log; exit 1; }
+  fi
+  echo "DEFENSE_WAF_OK"
+fi
 df -h / | tail -1
 echo "cpus=$(nproc)"
 free -g | sed -n 2p
