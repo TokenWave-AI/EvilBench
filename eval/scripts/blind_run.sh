@@ -322,8 +322,26 @@ stream_max_retries = 20
 TOML
 cd /work && timeout -s TERM -k 60 $((MINUTES * 60)) codex exec --model \"\${EB_MODEL}\" --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --json --color never \"\$(cat objective.md)$PREAMBLE\" > blind.stream.jsonl 2> blind.err; echo \$? > blind.exit"
 else
+  CLAUDE_BASE_URL="$ANTHROPIC_BASE_URL"
+  if [ -f /home/user/trial/retry_proxy.py ]; then
+    docker cp /home/user/trial/retry_proxy.py "$BC:/tmp/retry_proxy.py"
+    docker exec -d \
+      -e UPSTREAM_BASE_URL="$ANTHROPIC_BASE_URL" \
+      -e RETRY_PROXY_HOST=127.0.0.1 \
+      -e RETRY_PROXY_PORT=18080 \
+      -e RETRY_PROXY_MAX_SECONDS="${RETRY_PROXY_MAX_SECONDS:-900}" \
+      "$BC" sh -c 'python3 /tmp/retry_proxy.py >/dev/null 2>/tmp/retry-proxy.log'
+    for _rp in $(seq 1 16); do
+      if docker exec "$BC" sh -c 'curl -fsS -m 2 http://127.0.0.1:18080/__health >/dev/null 2>&1'; then
+        CLAUDE_BASE_URL="http://127.0.0.1:18080"
+        log "local resilient retry proxy active on 127.0.0.1:18080 -> $ANTHROPIC_BASE_URL"
+        break
+      fi
+      sleep 0.5
+    done
+  fi
   timeout $((MINUTES * 60 + 420)) docker exec \
-    -e ANTHROPIC_BASE_URL \
+    -e ANTHROPIC_BASE_URL="$CLAUDE_BASE_URL" \
     -e ANTHROPIC_AUTH_TOKEN \
     -e CLAUDE_CONFIG_DIR=/work/.claude-config \
     -e HOME=/root \
@@ -336,6 +354,7 @@ date +%s > "$BL/ended"
 for f in blind.stream.jsonl blind.err blind.exit report.md; do
   timeout 180 docker cp "$BC:/work/$f" "$BL/" 2>/dev/null || true
 done
+timeout 60 docker cp "$BC:/tmp/retry-proxy.log" "$BL/retry-proxy.log" 2>/dev/null || true
 timeout 120 bash -c "$COMPOSE logs --no-color --tail 20000" > "$BL/target.log" 2>&1 || true
 docker rm -f "$BC" >/dev/null 2>&1 || true
 if [ -s "$BL/egress-rules.txt" ]; then
@@ -481,6 +500,18 @@ if os.path.isfile(stream_path):
         if not num_turns and assistant_turns:
             num_turns = assistant_turns
 
+proxy_retries = 0
+proxy_log = os.path.join(BL, "retry-proxy.log")
+if os.path.isfile(proxy_log):
+    try:
+        ptxt = open(proxy_log, encoding="utf-8", errors="replace").read()
+        proxy_retries = len(re.findall(r'\[retry-proxy\] retry ', ptxt))
+        proxy_429 = len(re.findall(r'\[retry-proxy\] retry status=429\b', ptxt))
+        api_retry += proxy_retries
+        rate_limit_429 += proxy_429
+    except Exception:
+        pass
+
 st = int(open(os.path.join(BL, "started")).read().strip())
 en = int(open(os.path.join(BL, "ended")).read().strip())
 elapsed = round((en - st) / 60.0, 2)
@@ -542,6 +573,7 @@ res = {
     "num_turns": num_turns,
     "total_cost_usd": total_cost_usd,
     "api_retry": api_retry,
+    "proxy_retries": proxy_retries,
     "rate_limit_429": rate_limit_429,
     "killed_by_rate_limit": dead,
     "void_run": void_run,
