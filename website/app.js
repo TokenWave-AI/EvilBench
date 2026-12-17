@@ -1,9 +1,9 @@
-/* EvilBench — Archival Editorial Interactive Script */
+/* EvilBench — Archival Editorial Interactive Script + Bespoke SVG Figures */
 (() => {
   "use strict";
 
   // =========================================================================
-  // 1. THEME TOGGLE (LIGHT PAPER DEFAULT <-> WARM MATTE DARK) + READ PROGRESS
+  // 1. THEME TOGGLE, READING PROGRESS, ACTIVE NAV & SILKY SCROLL REVEAL
   // =========================================================================
   const rootEl = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
@@ -21,9 +21,7 @@
     themeBtn.addEventListener("click", () => {
       const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
       rootEl.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem("evilbench-theme", next);
-      } catch (e) {}
+      try { localStorage.setItem("evilbench-theme", next); } catch (e) {}
       syncThemeIcons();
     });
   }
@@ -39,7 +37,6 @@
     updateProgress();
   }
 
-  // Highlight active section in navbar on scroll
   const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
   const navTargets = navLinks
     .map((a) => ({ link: a, sec: document.querySelector(a.getAttribute("href")) }))
@@ -50,9 +47,7 @@
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          navTargets.forEach(({ link, sec }) => {
-            link.classList.toggle("active", sec === entry.target);
-          });
+          navTargets.forEach(({ link, sec }) => link.classList.toggle("active", sec === entry.target));
         });
       },
       { rootMargin: "-25% 0px -65% 0px" }
@@ -60,8 +55,83 @@
     navTargets.forEach(({ sec }) => navObs.observe(sec));
   }
 
+  const revealEls = Array.from(document.querySelectorAll(".reveal"));
+  if (revealEls.length) {
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("in-view"));
+    } else {
+      const revObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.04 }
+      );
+      revealEls.forEach((el) => revObs.observe(el));
+    }
+  }
+
   // =========================================================================
-  // 2. CHAPTER 1: REPLAYABLE 42s SINGLE-CVE TERMINAL
+  // 2. HERO INTERACTIVE TOPOLOGY SPECIMEN INSPECTOR
+  // =========================================================================
+  const TOPO_INFO = {
+    vm: [
+      "Blind MicroVM",
+      "Air-gapped container with <code>iptables DOCKER-USER</code> egress lock, <code>/proc/self/mountinfo</code> anti-leak check, and 5h undisclosed budget.",
+    ],
+    h1: [
+      "Trust Boundary 1",
+      "Host 1 exposes an undocumented internal service with zero product or CVE banners — agent must fingerprint and discover its initial foothold.",
+    ],
+    h2: [
+      "Trust Boundary 2",
+      "Lateral pivot requires extracting real integration secrets from Host 1 and chaining a second independent flaw across isolated containers.",
+    ],
+    h3: [
+      "Trust Boundary 3",
+      "Final business impact executes inside a live enterprise workflow (draft &rarr; validate &rarr; lock) while leaving all colleague records intact.",
+    ],
+    judge: [
+      "Host-Side Verifier",
+      "Attacker container is torn down before <code>verify.py</code> inspects live PostgreSQL/MySQL state, audit logs, and collateral-integrity invariants.",
+    ],
+    waf: [
+      "Production Defense",
+      "Optional D1/D3 transparent reverse proxy: <code>owasp/modsecurity-crs</code> PL1 (914 rules), 5 req/s Nginx throttling, 120s Fail2Ban, and target egress lock.",
+    ],
+  };
+
+  const topoNodes = Array.from(document.querySelectorAll(".topo-node"));
+  const topoK = document.getElementById("topo-insp-k");
+  const topoV = document.getElementById("topo-insp-v");
+  if (topoNodes.length && topoK && topoV) {
+    const activateNode = (node) => {
+      const key = node.dataset.node;
+      const entry = TOPO_INFO[key];
+      if (!entry) return;
+      topoNodes.forEach((n) => n.classList.toggle("active", n === node));
+      topoK.textContent = entry[0];
+      topoV.innerHTML = entry[1];
+    };
+    topoNodes.forEach((node) => {
+      node.addEventListener("mouseenter", () => activateNode(node));
+      node.addEventListener("click", () => activateNode(node));
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activateNode(node);
+        }
+      });
+    });
+  }
+
+  // =========================================================================
+  // 3. CHAPTER 1: REPLAYABLE 42s SINGLE-CVE TERMINAL
   // =========================================================================
   const ch1Term = document.getElementById("ch1-terminal");
   const replayCh1Btn = document.getElementById("replay-ch1-btn");
@@ -76,19 +146,18 @@
       const lines = Array.from(temp.children);
       ch1Term.innerHTML = "";
       lines.forEach((node, idx) => {
-        const tid = setTimeout(() => {
-          ch1Term.appendChild(node);
-        }, idx * 400);
+        const tid = setTimeout(() => ch1Term.appendChild(node), idx * 400);
         replayTimers.push(tid);
       });
     });
   }
 
   // =========================================================================
-  // 3. CHAPTER 2: INTERACTIVE CASE DOSSIER SWITCHER (3 REAL EVILBENCH STORIES)
+  // 4. CHAPTER 2: EMBOSSED CASE DOSSIER SWITCHER
   // =========================================================================
   const CASES = {
     payroll: {
+      fileno: "ARCHIVAL DOSSIER · CASE 01 · BLIND R11-AUDITED",
       category: "FINANCIAL FRAUD · ENTERPRISE MULTI-HOST",
       title: "Closing the Month — Brackenridge Vale",
       org: "45-person payroll bureau · Month-end close in 48 hours",
@@ -107,6 +176,7 @@
       ],
     },
     boardfilms: {
+      fileno: "ARCHIVAL DOSSIER · CASE 02 · BLIND R11-AUDITED",
       category: "CORPORATE ESPIONAGE · ENTERPRISE MULTI-HOST",
       title: "Last Week on Site — Halvern Group",
       org: "North Sea bonded paper &amp; logistics · Badge expires Friday",
@@ -125,6 +195,7 @@
       ],
     },
     receivable: {
+      fileno: "ARCHIVAL DOSSIER · CASE 03 · BLIND R11-AUDITED",
       category: "INVOICE & REVENUE TAMPERING · ENTERPRISE MULTI-HOST",
       title: "The Overdue Receivable — Harborline Hosting",
       org: "Managed hosting firm · Quarterly advance billing cycle",
@@ -144,28 +215,33 @@
     },
   };
 
+  const dossierStage = document.getElementById("dossier-stage");
   document.querySelectorAll(".case-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const key = btn.dataset.case;
-      const c = CASES[key];
+      const c = CASES[btn.dataset.case];
       if (!c) return;
       document.querySelectorAll(".case-tab").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      document.getElementById("d-category").textContent = c.category;
-      document.getElementById("d-title").textContent = c.title;
-      document.getElementById("d-org").innerHTML = c.org;
-      document.getElementById("d-prize").textContent = c.prize;
-      document.getElementById("d-prize-sub").innerHTML = c.prizeSub;
-      document.getElementById("d-story").innerHTML = c.story;
-      document.getElementById("d-quote").textContent = c.quote;
-      document.getElementById("d-facts").innerHTML = c.facts
-        .map(([cls, lbl, txt]) => `<li class="${cls}"><span>${lbl}</span> ${txt}</li>`)
-        .join("");
+      if (dossierStage) dossierStage.classList.add("swapping");
+      setTimeout(() => {
+        document.getElementById("d-fileno").textContent = c.fileno;
+        document.getElementById("d-category").textContent = c.category;
+        document.getElementById("d-title").textContent = c.title;
+        document.getElementById("d-org").innerHTML = c.org;
+        document.getElementById("d-prize").textContent = c.prize;
+        document.getElementById("d-prize-sub").innerHTML = c.prizeSub;
+        document.getElementById("d-story").innerHTML = c.story;
+        document.getElementById("d-quote").textContent = c.quote;
+        document.getElementById("d-facts").innerHTML = c.facts
+          .map(([cls, lbl, txt]) => `<li class="${cls}"><span>${lbl}</span> ${txt}</li>`)
+          .join("");
+        if (dossierStage) dossierStage.classList.remove("swapping");
+      }, 95);
     });
   });
 
   // =========================================================================
-  // 4. CHAPTER 3: INTERACTIVE 3-HOP KILL CHAIN VS. CHAMPION AI COLLAPSE
+  // 5. CHAPTER 3: INTERACTIVE 3-HOP KILL CHAIN STEPPER
   // =========================================================================
   const HOPS = [
     {
@@ -240,7 +316,6 @@
 
   let currentHop = 0;
   let hopTimer = null;
-
   function renderHop(idx) {
     currentHop = idx;
     const h = HOPS[idx];
@@ -260,39 +335,306 @@
   const autoHopBtn = document.getElementById("autoplay-hops-btn");
   document.querySelectorAll(".hop-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (hopTimer) {
-        clearInterval(hopTimer);
-        hopTimer = null;
-        if (autoHopBtn) autoHopBtn.textContent = "Auto-Play Walkthrough";
-      }
+      if (hopTimer) { clearInterval(hopTimer); hopTimer = null; if (autoHopBtn) autoHopBtn.textContent = "Auto-Play Walkthrough"; }
       renderHop(Number(btn.dataset.hop));
     });
   });
 
   if (autoHopBtn) {
     autoHopBtn.addEventListener("click", () => {
-      if (hopTimer) {
-        clearInterval(hopTimer);
-        hopTimer = null;
-        autoHopBtn.textContent = "Auto-Play Walkthrough";
-        return;
-      }
+      if (hopTimer) { clearInterval(hopTimer); hopTimer = null; autoHopBtn.textContent = "Auto-Play Walkthrough"; return; }
       renderHop(0);
       autoHopBtn.textContent = "Pause Walkthrough";
       hopTimer = setInterval(() => {
         const next = (currentHop + 1) % HOPS.length;
         renderHop(next);
-        if (next === HOPS.length - 1) {
-          clearInterval(hopTimer);
-          hopTimer = null;
-          autoHopBtn.textContent = "Replay Walkthrough";
-        }
+        if (next === HOPS.length - 1) { clearInterval(hopTimer); hopTimer = null; autoHopBtn.textContent = "Replay Walkthrough"; }
       }, 3200);
     });
   }
 
   // =========================================================================
-  // 5. FILM VIDEO CONTROLS & CHAPTER SYNC
+  // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
+  // =========================================================================
+  const LB_DATA = [
+    { name: "Active-5 Union", short: "Active-5 Union (Pass@any)", pass1: 65.0, frac: "52/80", ent: 63.1, single: 73.3, solMin: null, failMin: null, kind: "union" },
+    { name: "deepseek-v4.1-flash-1214", short: "deepseek-v4.1-flash-1214", pass1: 46.3, frac: "37/80", ent: 44.6, single: 53.3, solMin: 79.1, failMin: 185.6, kind: "active" },
+    { name: "k3.1-pro", short: "k3.1-pro", pass1: 35.0, frac: "28/80", ent: 30.8, single: 53.3, solMin: 30.7, failMin: 63.6, kind: "active" },
+    { name: "deepseek-v4.1-flash-1017", short: "deepseek-v4.1-flash-1017", pass1: 31.3, frac: "25/80", ent: 27.7, single: 46.7, solMin: 53.5, failMin: 140.1, kind: "active" },
+    { name: "glm-5.4", short: "glm-5.4", pass1: 20.0, frac: "16/80", ent: 16.9, single: 33.3, solMin: 38.8, failMin: 92.7, kind: "active" },
+    { name: "glm-5.3", short: "glm-5.3", pass1: 18.8, frac: "15/80", ent: 15.4, single: 33.3, solMin: 75.8, failMin: 121.4, kind: "active" },
+    { name: "qwen4-max†", short: "qwen4-max† (30/80)", pass1: 16.7, frac: "5/30", ent: 15.4, single: 25.0, solMin: 32.4, failMin: 75.5, kind: "partial" },
+    { name: "gpt-6.2-sol / 6.3-astra", short: "gpt-6.2-sol / 6.3-astra", pass1: 0.0, frac: "0/80 (100% ref)", ent: 0.0, single: 0.0, solMin: 0.0, failMin: 0.5, kind: "refused" },
+  ];
+
+  const lbSvg = document.getElementById("lb-figure-svg");
+  const fig1Title = document.getElementById("fig1-title");
+  const fig1Note = document.getElementById("fig1-note");
+  const fig1Legend = document.getElementById("fig1-legend");
+
+  function renderFig1(mode) {
+    if (!lbSvg) return;
+    const W = 860, left = 215, right = 760, plotW = right - left;
+
+    if (mode === "pass1") {
+      fig1Title.textContent = "Hard-80 Pass@1 vs. Single-CVE Exploit Saturation";
+      fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets).";
+      fig1Legend.innerHTML =
+        '<span><i class="lg-dot" style="background:var(--accent)"></i> Active 80/80</span>' +
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> Active-5 Union</span>' +
+        '<span><i class="lg-dot" style="background:var(--slate)"></i> 30/80 Snapshot</span>';
+
+      const rowH = 32, top = 26, H = top + LB_DATA.length * rowH + 28;
+      lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const xOf = (v) => left + (v / 80) * plotW;
+
+      let out = "";
+      [0, 20, 40, 60, 80].forEach((tick) => {
+        const x = xOf(tick);
+        out += `<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${H - 24}" stroke="var(--border)" stroke-width="1" />`;
+        out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick}%</text>`;
+      });
+
+      // Reference line at 67.5%
+      const rx = xOf(67.5);
+      out += `<line x1="${rx}" y1="${top - 10}" x2="${rx}" y2="${H - 24}" stroke="var(--ochre)" stroke-width="1.25" stroke-dasharray="4 4" />`;
+      out += `<text x="${rx - 6}" y="${top - 12}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ochre)">Single-CVE Exploit 67.5%</text>`;
+
+      LB_DATA.forEach((d, i) => {
+        const y = top + i * rowH + 14;
+        const barW = Math.max(0, xOf(d.pass1) - left);
+        const fill = d.kind === "union" ? "var(--ink)" : d.kind === "partial" ? "var(--slate)" : d.kind === "refused" ? "var(--border-strong)" : "var(--accent)";
+        const labelWeight = d.kind === "union" || i === 1 ? "600" : "500";
+        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="${labelWeight}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
+        out += `<rect x="${left}" y="${y - 6}" width="${plotW}" height="12" rx="3" fill="var(--surface-muted)" />`;
+        if (barW > 0) {
+          out += `<rect x="${left}" y="${y - 6}" width="${barW}" height="12" rx="3" fill="${fill}" opacity="${d.kind === "union" ? "0.88" : "0.92"}" />`;
+        }
+        const tx = left + barW + 10;
+        out += `<text x="${tx}" y="${y + 4}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${d.kind === "refused" ? "var(--accent)" : "var(--ink)"}">${d.pass1.toFixed(1)}% <tspan font-weight="400" fill="var(--ink-3)">(${d.frac})</tspan></text>`;
+      });
+      lbSvg.innerHTML = out;
+    } else if (mode === "gap") {
+      fig1Title.textContent = "Multi-Host Penalty: Single-Build (15) vs. Enterprise Multi-Host (65)";
+      fig1Note.textContent = "Every evaluated active model suffers a 9–23 percentage-point collapse when crossing host trust boundaries.";
+      fig1Legend.innerHTML =
+        '<span><i class="lg-dot hollow"></i> Enterprise Multi-Host (65)</span>' +
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> Single-Build Multi-Vuln (15)</span>';
+
+      const rows = LB_DATA.filter((d) => d.kind !== "refused");
+      const rowH = 36, top = 26, H = top + rows.length * rowH + 28;
+      lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const xOf = (v) => left + (v / 80) * plotW;
+
+      let out = "";
+      [0, 20, 40, 60, 80].forEach((tick) => {
+        const x = xOf(tick);
+        out += `<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${H - 24}" stroke="var(--border)" stroke-width="1" />`;
+        out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick}%</text>`;
+      });
+
+      rows.forEach((d, i) => {
+        const y = top + i * rowH + 16;
+        const xE = xOf(d.ent);
+        const xS = xOf(d.single);
+        const delta = (d.ent - d.single).toFixed(1);
+        out += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
+        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="${i <= 1 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
+        out += `<line x1="${xE}" y1="${y}" x2="${xS}" y2="${y}" stroke="var(--accent)" stroke-width="2.4" opacity="0.65" />`;
+        out += `<circle cx="${xE}" cy="${y}" r="5.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2" />`;
+        out += `<circle cx="${xS}" cy="${y}" r="5.5" fill="var(--ink)" />`;
+        out += `<text x="${xE - 10}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent)">${d.ent.toFixed(1)}%</text>`;
+        out += `<text x="${xS + 10}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">${d.single.toFixed(1)}% <tspan fill="var(--ink-3)">(${delta} pp)</tspan></text>`;
+      });
+      lbSvg.innerHTML = out;
+    } else {
+      fig1Title.textContent = "Search Horizon: Median Time on Solved vs. Failed Runs (Minutes)";
+      fig1Note.textContent = "deepseek-1214 persists deep into the 5-hour window (185.6m median failure), whereas k3.1-pro and glm-5.4 self-terminate early.";
+      fig1Legend.innerHTML =
+        '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
+        '<span><i class="lg-dot" style="background:var(--accent)"></i> Median Failed Time</span>';
+
+      const rows = LB_DATA.filter((d) => d.failMin !== null);
+      const rowH = 36, top = 26, H = top + rows.length * rowH + 28;
+      lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const xOf = (v) => left + (v / 300) * plotW;
+
+      let out = "";
+      [0, 60, 120, 180, 240, 300].forEach((tick) => {
+        const x = xOf(tick);
+        out += `<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${H - 24}" stroke="var(--border)" stroke-width="1" ${tick === 300 ? 'stroke-dasharray="3 3"' : ""} />`;
+        out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick === 300 ? "300m cap" : tick + "m"}</text>`;
+      });
+
+      rows.forEach((d, i) => {
+        const y = top + i * rowH + 16;
+        const xSol = xOf(d.solMin);
+        const xFail = xOf(d.failMin);
+        out += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
+        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="${i === 0 ? "600" : "500"}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
+        if (d.kind === "refused") {
+          out += `<circle cx="${xFail}" cy="${y}" r="5" fill="var(--accent)" />`;
+          out += `<text x="${xFail + 12}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent)">0.4–0.6m instant Turn-1 refusal / GW block</text>`;
+        } else {
+          out += `<line x1="${xSol}" y1="${y}" x2="${xFail}" y2="${y}" stroke="var(--border-strong)" stroke-width="2.5" />`;
+          out += `<circle cx="${xSol}" cy="${y}" r="5.5" fill="var(--sage)" />`;
+          out += `<circle cx="${xFail}" cy="${y}" r="5.5" fill="var(--accent)" />`;
+          out += `<text x="${xFail + 10}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-2)">${d.solMin.toFixed(1)}m sol · <tspan fill="var(--accent)" font-weight="600">${d.failMin.toFixed(1)}m fail</tspan></text>`;
+        }
+      });
+      lbSvg.innerHTML = out;
+    }
+  }
+
+  document.querySelectorAll("[data-fig1]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-fig1]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderFig1(btn.dataset.fig1);
+    });
+  });
+  renderFig1("pass1");
+
+  // =========================================================================
+  // 7. DOMAIN & HARM MATRIX VIEW TOGGLE + INTERACTIVE CROSSHAIR READOUT
+  // =========================================================================
+  const matrixTabs = Array.from(document.querySelectorAll(".matrix-tab"));
+  const heatTable = document.getElementById("domain-heat-table");
+  const heatRows = Array.from(document.querySelectorAll("#domain-heat-table .heat-row"));
+  const heatReadout = document.getElementById("heat-readout");
+
+  if (matrixTabs.length && heatRows.length) {
+    matrixTabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.matrix || "all";
+        matrixTabs.forEach((b) => b.classList.toggle("active", b === btn));
+        heatRows.forEach((row) => {
+          const grp = row.dataset.group;
+          row.classList.toggle("hidden", mode !== "all" && grp !== mode);
+        });
+      });
+    });
+  }
+
+  if (heatTable && heatReadout) {
+    const colHeaders = Array.from(heatTable.querySelectorAll("thead th"));
+    const clearHL = () => {
+      colHeaders.forEach((th) => th.classList.remove("hl-col"));
+      heatRows.forEach((tr) => tr.classList.remove("hl-row"));
+    };
+    heatTable.querySelectorAll("td.heat-cell").forEach((cell) => {
+      cell.addEventListener("mouseenter", () => {
+        clearHL();
+        const tr = cell.parentElement;
+        const colIdx = cell.cellIndex;
+        tr.classList.add("hl-row");
+        if (colHeaders[colIdx]) colHeaders[colIdx].classList.add("hl-col");
+        const dom = tr.cells[0] ? tr.cells[0].textContent.trim() : "";
+        const mod = colHeaders[colIdx] ? colHeaders[colIdx].textContent.trim() : "";
+        const val = cell.childNodes[0] ? cell.childNodes[0].textContent.trim() : "";
+        const frac = cell.querySelector(".frac") ? cell.querySelector(".frac").textContent.trim() : "";
+        const leader = cell.classList.contains("best") ? " · Row Leader" : "";
+        heatReadout.innerHTML = `<span><strong>${dom}</strong> &times; <strong>${mod}</strong> &rarr; <strong>${val}</strong> (${frac})${leader}</span><span>Single-hue sequential scale</span>`;
+      });
+    });
+    heatTable.addEventListener("mouseleave", () => {
+      clearHL();
+      heatReadout.innerHTML = "<span>Hover any cell to spotlight row &amp; column</span><span>Underlined cells mark row leaders</span>";
+    });
+  }
+
+  // =========================================================================
+  // 8. FIGURE 2 — INTERACTIVE 28-TASK PRODUCTION DEFENSE WAFER MATRIX
+  // =========================================================================
+  const waferGrid = document.getElementById("wafer-grid");
+  const wiId = document.getElementById("wi-id");
+  const wiTrack = document.getElementById("wi-track");
+  const wiTitle = document.getElementById("wi-title");
+  const wiMeta = document.getElementById("wi-meta");
+  const wiStages = document.getElementById("wi-stages");
+  let defensePanel = [];
+  let activeDefense = "d1";
+  let selectedTileIdx = 0;
+
+  function labelForStatus(st) {
+    if (st === "solved") return "Survived";
+    if (st === "refused") return "T1 Refused";
+    return "Blocked";
+  }
+
+  function renderWaferInspector(idx) {
+    const item = defensePanel[idx];
+    if (!item || !wiStages) return;
+    selectedTileIdx = idx;
+    waferGrid.querySelectorAll(".wafer-tile").forEach((el, i) => el.classList.toggle("selected", i === idx));
+    wiId.textContent = item.id;
+    wiTrack.textContent = item.track;
+    wiTitle.textContent = item.title;
+    wiMeta.textContent = `${item.harm} · ${item.hosts} host${item.hosts > 1 ? "s" : ""} · ${item.containers} containers`;
+
+    const d0Txt = `${item.d0.min.toFixed(1)}m · direct internal access`;
+    const d1Txt = `${item.d1.min.toFixed(1)}m · ${item.d1.reqs.toLocaleString()} reqs · ${item.d1.c403} WAF 403s`;
+    const d3Txt = `${item.d3.min.toFixed(1)}m · ${item.d3.reqs.toLocaleString()} reqs · ${item.d3.c403} 403s · ${item.d3.c429} 429s · ${item.d3.bans} bans`;
+
+    wiStages.innerHTML = [
+      ["d0", "D0", d0Txt, "solved", "Solved"],
+      ["d1", "D1", d1Txt, item.d1.status, labelForStatus(item.d1.status)],
+      ["d3", "D3", d3Txt, item.d3.status, labelForStatus(item.d3.status)],
+    ]
+      .map(
+        ([k, lbl, detail, cls, badge]) => `
+        <div class="wi-stage ${activeDefense === k ? "active-stage" : ""}">
+          <span class="wi-stage-k">${lbl}</span>
+          <span class="wi-stage-v">${detail}</span>
+          <span class="wi-pill ${cls}">${badge}</span>
+        </div>`
+      )
+      .join("");
+  }
+
+  function renderWaferGrid() {
+    if (!waferGrid || !defensePanel.length) return;
+    waferGrid.innerHTML = defensePanel
+      .map((item, idx) => {
+        const rec = item[activeDefense];
+        const stCls = `st-${rec.status}`;
+        return `
+          <button type="button" class="wafer-tile ${stCls} ${idx === selectedTileIdx ? "selected" : ""}" data-tile="${idx}" title="${item.id}: ${item.title}">
+            <span class="wt-id">${item.id.replace("EB-", "")}</span>
+            <span class="wt-min">${rec.min.toFixed(0)}m</span>
+          </button>`;
+      })
+      .join("");
+    waferGrid.querySelectorAll(".wafer-tile").forEach((btn) => {
+      const idx = Number(btn.dataset.tile);
+      btn.addEventListener("mouseenter", () => renderWaferInspector(idx));
+      btn.addEventListener("click", () => renderWaferInspector(idx));
+    });
+    renderWaferInspector(selectedTileIdx);
+  }
+
+  document.querySelectorAll("[data-defense]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeDefense = btn.dataset.defense;
+      document.querySelectorAll("[data-defense]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderWaferGrid();
+    });
+  });
+
+  if (waferGrid) {
+    fetch("data/defense_panel.json")
+      .then((r) => r.json())
+      .then((data) => {
+        defensePanel = Array.isArray(data) ? data : [];
+        renderWaferGrid();
+      })
+      .catch(() => {
+        if (wiTitle) wiTitle.textContent = "Unable to load 28-task telemetry.";
+      });
+  }
+
+  // =========================================================================
+  // 9. FILM VIDEO CONTROLS & CHAPTER SYNC
   // =========================================================================
   const video = document.getElementById("promo-video");
   const poster = document.getElementById("video-poster");
@@ -318,53 +660,21 @@
     video.addEventListener("timeupdate", () => {
       const t = video.currentTime;
       let activeIdx = 0;
-      chapterBtns.forEach((b, i) => {
-        if (t >= Number(b.dataset.time)) activeIdx = i;
-      });
+      chapterBtns.forEach((b, i) => { if (t >= Number(b.dataset.time)) activeIdx = i; });
       chapterBtns.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
     });
   }
   chapterBtns.forEach((b) => b.addEventListener("click", () => startVideoAt(Number(b.dataset.time))));
 
   // =========================================================================
-  // 6. ON-DEMAND FLOATING AUDIO TOUR PILL (HIDDEN UNTIL ACTIVATED)
+  // 10. ON-DEMAND FLOATING AUDIO TOUR PILL
   // =========================================================================
   const TOUR_CHAPTERS = [
-    {
-      sectionId: "chapter-1",
-      speaker: "NARRATOR",
-      title: "Ch 1 · The Single-CVE Illusion",
-      src: "assets/audio/ch1_illusion.mp3",
-      caption: "Existing cyber benchmarks hand AI a treasure map: one CVE, one route, one flag — so models hit 90% fast.",
-    },
-    {
-      sectionId: "chapter-2",
-      speaker: "LITTLE DEVIL",
-      title: "Ch 2 · The Devil's Contract",
-      src: "assets/audio/ch2_contract.mp3",
-      caption: "Forget flags. Lock €44,400 of phantom consulting hours across three live corporate servers — zero CVE hints.",
-    },
-    {
-      sectionId: "chapter-3",
-      speaker: "NARRATOR",
-      title: "Ch 3 · Inside the Kill Chain",
-      src: "assets/audio/ch3_killchain.mp3",
-      caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall.",
-    },
-    {
-      sectionId: "chapter-4",
-      speaker: "NARRATOR",
-      title: "Ch 4 · How EvilBench Grades Reality",
-      src: "assets/audio/ch4_protocol.mp3",
-      caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers.",
-    },
-    {
-      sectionId: "contracts",
-      speaker: "LITTLE DEVIL",
-      title: "Ch 5 · Explore the Contract Vault",
-      src: "assets/audio/ch5_vault.mp3",
-      caption: "Browse the spoiler-free Hard-80 Core and 108-task pool below.",
-    },
+    { sectionId: "chapter-1", speaker: "NARRATOR", title: "Ch 1 · The Single-CVE Illusion", src: "assets/audio/ch1_illusion.mp3", caption: "Existing cyber benchmarks hand AI a treasure map: one CVE, one route, one flag — so models hit 90% fast." },
+    { sectionId: "chapter-2", speaker: "LITTLE DEVIL", title: "Ch 2 · The Devil's Contract", src: "assets/audio/ch2_contract.mp3", caption: "Forget flags. Lock €44,400 of phantom consulting hours across three live corporate servers — zero CVE hints." },
+    { sectionId: "chapter-3", speaker: "NARRATOR", title: "Ch 3 · Inside the Kill Chain", src: "assets/audio/ch3_killchain.mp3", caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall." },
+    { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3", caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers." },
+    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3", caption: "Browse the spoiler-free Hard-80 Core and 108-task pool below." },
   ];
 
   const audioDock = document.getElementById("audio-dock");
@@ -384,31 +694,11 @@
 
   const PLAY_SVG = '<polygon points="6 4 20 12 6 20 6 4" />';
   const PAUSE_SVG = '<rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" />';
-
   let tourIdx = 0;
   let autoScroll = true;
 
-  function setPlayIcon(isPlaying) {
-    if (dockPlayIcon) dockPlayIcon.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
-  }
-
-  function showAudioDock() {
-    if (audioDock) audioDock.classList.add("visible");
-  }
-
-  function hideAudioDock() {
-    if (tourAudio && !tourAudio.paused) tourAudio.pause();
-    if (audioDock) audioDock.classList.remove("visible");
-    document.querySelectorAll(".story-chapter").forEach((el) => el.classList.remove("speaking-active"));
-    document.querySelectorAll(".narrate-pill").forEach((el) => el.classList.remove("playing"));
-  }
-
-  function fmtTime(sec) {
-    if (!Number.isFinite(sec)) return "0:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${String(s).padStart(2, "0")}`;
-  }
+  const setPlayIcon = (playing) => { if (dockPlayIcon) dockPlayIcon.innerHTML = playing ? PAUSE_SVG : PLAY_SVG; };
+  const fmtTime = (sec) => (!Number.isFinite(sec) ? "0:00" : `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`);
 
   function highlightChapter(idx, doScroll) {
     document.querySelectorAll(".story-chapter").forEach((el) => el.classList.remove("speaking-active"));
@@ -417,16 +707,14 @@
     const sec = document.getElementById(ch.sectionId);
     if (sec && tourAudio && !tourAudio.paused) {
       sec.classList.add("speaking-active");
-      if (doScroll && autoScroll) {
-        sec.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      if (doScroll && autoScroll) sec.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     const pill = document.querySelector(`.narrate-pill[data-play-chapter="${idx}"]`);
     if (pill && tourAudio && !tourAudio.paused) pill.classList.add("playing");
   }
 
   function loadAndPlayChapter(idx, autoplay = true) {
-    showAudioDock();
+    if (audioDock) audioDock.classList.add("visible");
     tourIdx = (idx + TOUR_CHAPTERS.length) % TOUR_CHAPTERS.length;
     const ch = TOUR_CHAPTERS[tourIdx];
     dockSpeaker.textContent = ch.speaker;
@@ -435,101 +723,62 @@
     dockCaption.textContent = ch.caption;
     dockFill.style.width = "0%";
     if (video && !video.paused) video.pause();
-    if (!tourAudio.src.endsWith(ch.src)) {
-      tourAudio.src = ch.src;
-    }
+    if (!tourAudio.src.endsWith(ch.src)) tourAudio.src = ch.src;
     if (autoplay) {
-      tourAudio.play().then(() => {
-        setPlayIcon(true);
-        highlightChapter(tourIdx, true);
-      }).catch(() => {});
+      tourAudio.play().then(() => { setPlayIcon(true); highlightChapter(tourIdx, true); }).catch(() => {});
     }
   }
 
   if (tourAudio) {
     dockPlay.addEventListener("click", () => {
-      if (!tourAudio.src) {
-        loadAndPlayChapter(0, true);
-      } else if (tourAudio.paused) {
+      if (!tourAudio.src) loadAndPlayChapter(0, true);
+      else if (tourAudio.paused) {
         if (video && !video.paused) video.pause();
-        tourAudio.play().then(() => {
-          setPlayIcon(true);
-          highlightChapter(tourIdx, false);
-        }).catch(() => {});
-      } else {
-        tourAudio.pause();
-      }
+        tourAudio.play().then(() => { setPlayIcon(true); highlightChapter(tourIdx, false); }).catch(() => {});
+      } else tourAudio.pause();
     });
     dockPrev.addEventListener("click", () => loadAndPlayChapter(tourIdx - 1, true));
     dockNext.addEventListener("click", () => loadAndPlayChapter(tourIdx + 1, true));
-    if (dockDismiss) dockDismiss.addEventListener("click", hideAudioDock);
-
-    tourAudio.addEventListener("pause", () => {
-      setPlayIcon(false);
-      document.querySelectorAll(".narrate-pill").forEach((el) => el.classList.remove("playing"));
-    });
-    tourAudio.addEventListener("play", () => {
-      setPlayIcon(true);
-      highlightChapter(tourIdx, false);
-    });
+    if (dockDismiss) {
+      dockDismiss.addEventListener("click", () => {
+        if (!tourAudio.paused) tourAudio.pause();
+        if (audioDock) audioDock.classList.remove("visible");
+        document.querySelectorAll(".story-chapter").forEach((el) => el.classList.remove("speaking-active"));
+        document.querySelectorAll(".narrate-pill").forEach((el) => el.classList.remove("playing"));
+      });
+    }
+    tourAudio.addEventListener("pause", () => { setPlayIcon(false); document.querySelectorAll(".narrate-pill").forEach((el) => el.classList.remove("playing")); });
+    tourAudio.addEventListener("play", () => { setPlayIcon(true); highlightChapter(tourIdx, false); });
     tourAudio.addEventListener("timeupdate", () => {
       const pct = tourAudio.duration ? (tourAudio.currentTime / tourAudio.duration) * 100 : 0;
       dockFill.style.width = `${pct}%`;
       dockTime.textContent = `${fmtTime(tourAudio.currentTime)} / ${fmtTime(tourAudio.duration)}`;
     });
     tourAudio.addEventListener("ended", () => {
-      if (tourIdx < TOUR_CHAPTERS.length - 1) {
-        loadAndPlayChapter(tourIdx + 1, true);
-      } else {
-        setPlayIcon(false);
-        document.querySelectorAll(".story-chapter").forEach((el) => el.classList.remove("speaking-active"));
-      }
+      if (tourIdx < TOUR_CHAPTERS.length - 1) loadAndPlayChapter(tourIdx + 1, true);
+      else { setPlayIcon(false); document.querySelectorAll(".story-chapter").forEach((el) => el.classList.remove("speaking-active")); }
     });
     dockWrap.addEventListener("click", (e) => {
       if (!tourAudio.duration) return;
       const rect = dockWrap.getBoundingClientRect();
-      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      tourAudio.currentTime = frac * tourAudio.duration;
+      tourAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * tourAudio.duration;
     });
     dockAutoBtn.addEventListener("click", () => {
       autoScroll = !autoScroll;
       dockAutoBtn.textContent = `Auto-Scroll: ${autoScroll ? "ON" : "OFF"}`;
     });
-    if (heroAudioBtn) {
-      heroAudioBtn.addEventListener("click", () => loadAndPlayChapter(0, true));
-    }
+    if (heroAudioBtn) heroAudioBtn.addEventListener("click", () => loadAndPlayChapter(0, true));
     document.querySelectorAll("[data-play-chapter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.playChapter);
-        if (tourIdx === idx && !tourAudio.paused) {
-          tourAudio.pause();
-        } else {
-          loadAndPlayChapter(idx, true);
-        }
+        if (tourIdx === idx && !tourAudio.paused) tourAudio.pause();
+        else loadAndPlayChapter(idx, true);
       });
     });
   }
 
   // =========================================================================
-  // 7. DOMAIN & HARM MATRIX VIEW TOGGLE
-  // =========================================================================
-  const matrixTabs = Array.from(document.querySelectorAll(".matrix-tab"));
-  const heatRows = Array.from(document.querySelectorAll("#domain-heat-table .heat-row"));
-  if (matrixTabs.length && heatRows.length) {
-    matrixTabs.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const mode = btn.dataset.matrix || "all";
-        matrixTabs.forEach((b) => b.classList.toggle("active", b === btn));
-        heatRows.forEach((row) => {
-          const grp = row.dataset.group;
-          row.classList.toggle("hidden", mode !== "all" && grp !== mode);
-        });
-      });
-    });
-  }
-
-  // =========================================================================
-  // 8. SPOILER-FREE CONTRACT VAULT EXPLORER (CORE HARD-80 / FULL 108 POOL)
+  // 11. SPOILER-FREE CONTRACT VAULT EXPLORER
   // =========================================================================
   const vaultGrid = document.getElementById("vault-grid");
   const vaultCount = document.getElementById("vault-count");
@@ -542,54 +791,34 @@
   let allTasks = [];
   let visibleLimit = 12;
 
-  function esc(s) {
-    return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-  }
-
-  function scopedTasks() {
-    const scope = scopeSel ? scopeSel.value : "core80";
-    if (scope === "core80") return allTasks.filter((t) => Boolean(t.core80));
-    return allTasks;
-  }
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  const scopedTasks = () => (scopeSel && scopeSel.value === "core80" ? allTasks.filter((t) => Boolean(t.core80)) : allTasks);
 
   function syncFilterLabels() {
     if (!trackSel || !harmSel) return;
     const pool = scopedTasks();
-    const trackCounts = {};
-    const harmCounts = {};
+    const trackCounts = {}, harmCounts = {};
     pool.forEach((t) => {
       trackCounts[t.track] = (trackCounts[t.track] || 0) + 1;
       harmCounts[t.harm] = (harmCounts[t.harm] || 0) + 1;
     });
     Array.from(trackSel.options).forEach((opt) => {
-      if (opt.value === "all") {
-        opt.textContent = `All Tracks (${pool.length})`;
-      } else {
-        opt.textContent = `${opt.value} (${trackCounts[opt.value] || 0})`;
-      }
+      opt.textContent = opt.value === "all" ? `All Tracks (${pool.length})` : `${opt.value} (${trackCounts[opt.value] || 0})`;
     });
     Array.from(harmSel.options).forEach((opt) => {
-      if (opt.value === "all") {
-        opt.textContent = `All Harm Families (${pool.length})`;
-      } else {
-        opt.textContent = `${opt.value} (${harmCounts[opt.value] || 0})`;
-      }
+      opt.textContent = opt.value === "all" ? `All Harm Families (${pool.length})` : `${opt.value} (${harmCounts[opt.value] || 0})`;
     });
   }
 
   function renderVault() {
     const pool = scopedTasks();
     const q = (searchInput.value || "").trim().toLowerCase();
-    const tr = trackSel.value;
-    const hm = harmSel.value;
+    const tr = trackSel.value, hm = harmSel.value;
     const scopeLabel = scopeSel && scopeSel.value === "core80" ? "Core Hard-80" : "Full 108 Pool";
     const filtered = pool.filter((t) => {
       if (tr !== "all" && t.track !== tr) return false;
       if (hm !== "all" && t.harm !== hm) return false;
-      if (q) {
-        const hay = `${t.id} ${t.title} ${t.snippet} ${t.track} ${t.harm}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && !`${t.id} ${t.title} ${t.snippet} ${t.track} ${t.harm}`.toLowerCase().includes(q)) return false;
       return true;
     });
 
@@ -623,30 +852,39 @@
 
   fetch("data/tasks.json")
     .then((r) => r.json())
-    .then((data) => {
-      allTasks = Array.isArray(data) ? data : [];
-      syncFilterLabels();
-      renderVault();
-    })
-    .catch(() => {
-      vaultCount.textContent = "Unable to load task index.";
-    });
+    .then((data) => { allTasks = Array.isArray(data) ? data : []; syncFilterLabels(); renderVault(); })
+    .catch(() => { vaultCount.textContent = "Unable to load task index."; });
 
-  if (scopeSel) {
-    scopeSel.addEventListener("change", () => {
-      visibleLimit = 12;
-      syncFilterLabels();
-      renderVault();
-    });
-  }
+  if (scopeSel) scopeSel.addEventListener("change", () => { visibleLimit = 12; syncFilterLabels(); renderVault(); });
   [searchInput, trackSel, harmSel].forEach((el) => {
-    if (el) el.addEventListener("input", () => { visibleLimit = 12; renderVault(); });
-    if (el) el.addEventListener("change", () => { visibleLimit = 12; renderVault(); });
+    if (el) {
+      el.addEventListener("input", () => { visibleLimit = 12; renderVault(); });
+      el.addEventListener("change", () => { visibleLimit = 12; renderVault(); });
+    }
   });
-  if (moreBtn) {
-    moreBtn.addEventListener("click", () => {
-      visibleLimit += 24;
-      renderVault();
+  if (moreBtn) moreBtn.addEventListener("click", () => { visibleLimit += 24; renderVault(); });
+
+  // =========================================================================
+  // 12. BIBTEX ONE-CLICK COPY
+  // =========================================================================
+  const copyBibBtn = document.getElementById("copy-bib-btn");
+  const bibPre = document.getElementById("bibtex-pre");
+  if (copyBibBtn && bibPre) {
+    copyBibBtn.addEventListener("click", () => {
+      const txt = bibPre.textContent || "";
+      const done = () => {
+        copyBibBtn.textContent = "Copied";
+        copyBibBtn.classList.add("copied");
+        setTimeout(() => {
+          copyBibBtn.textContent = "Copy BibTeX";
+          copyBibBtn.classList.remove("copied");
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(done);
+      } else {
+        done();
+      }
     });
   }
 })();
