@@ -382,6 +382,30 @@ select:focus-visible {
   gap: 0.5rem;
 }
 
+.replay-intro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  height: 34px;
+  padding: 0 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.replay-intro-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
 .theme-toggle {
   width: 34px;
   height: 34px;
@@ -434,7 +458,242 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Hero — Studio Velvet Crimson Lighting + Precision Specimen Plate
+   Cinematic 4-Act Pre-Roll Intro Curtain
+   ========================================================================== */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #070b12;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+.intro-curtain.dissolving {
+  opacity: 0;
+  transform: scale(1.018);
+  pointer-events: none;
+}
+
+.intro-curtain.dismissed {
+  display: none;
+}
+
+.intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.intro-topbar,
+.intro-footer {
+  position: relative;
+  z-index: 4;
+  width: min(1140px, calc(100% - clamp(1.8rem, 4.5vw, 4rem)));
+  margin: 0 auto;
+}
+
+.intro-topbar {
+  padding-top: clamp(1.1rem, 2.6vw, 1.8rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.intro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 232, 0.72);
+  padding: 0.36rem 0.76rem;
+  border-radius: 999px;
+  background: rgba(12, 14, 18, 0.52);
+  border: 1px solid rgba(244, 240, 232, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.4s ease, color 0.4s ease;
+}
+
+.intro-curtain.phase-crimson .intro-badge {
+  border-color: rgba(226, 76, 78, 0.42);
+  color: #f4f0e8;
+}
+
+.intro-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #63ad8a;
+  transition: background-color 0.35s ease;
+}
+
+.intro-curtain.phase-crimson .intro-dot {
+  background: #e24c4e;
+}
+
+.intro-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.intro-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 232, 0.16);
+  background: rgba(12, 12, 14, 0.6);
+  color: rgba(244, 240, 232, 0.88);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.intro-ctrl-btn:hover {
+  border-color: rgba(226, 76, 78, 0.55);
+  background: rgba(190, 41, 45, 0.24);
+  color: #ffffff;
+}
+
+.intro-ctrl-btn.sound-live {
+  border-color: rgba(99, 173, 138, 0.45);
+  color: #9ed9bc;
+}
+
+.intro-kbd {
+  font-size: 0.6rem;
+  padding: 0.08rem 0.34rem;
+  border-radius: 4px;
+  background: rgba(244, 240, 232, 0.09);
+  color: rgba(244, 240, 232, 0.65);
+}
+
+.intro-title-card {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 0 1.5rem;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.intro-title-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.intro-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 232, 0.58);
+  margin-bottom: 0.75rem;
+}
+
+.intro-wordmark {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 8.2vw, 6.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  color: #f4f0e8;
+}
+
+.intro-wordmark span {
+  color: #e24c4e;
+  font-style: italic;
+}
+
+.intro-tagline {
+  margin-top: 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 232, 0.68);
+}
+
+.intro-footer {
+  padding-bottom: clamp(1.3rem, 3vw, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.62rem;
+  text-align: center;
+}
+
+.intro-status {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(194, 212, 230, 0.78);
+  transition: color 0.38s ease;
+}
+
+.intro-curtain.phase-crimson .intro-status {
+  color: #ea6c6e;
+}
+
+.intro-sound-hint {
+  font-family: var(--mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 232, 0.62);
+  padding: 0.28rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 232, 0.14);
+  background: rgba(15, 13, 13, 0.55);
+  transition: opacity 0.3s ease;
+}
+
+.intro-sound-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-timeline {
+  width: min(320px, 72vw);
+  height: 2px;
+  border-radius: 99px;
+  background: rgba(244, 240, 232, 0.14);
+  overflow: hidden;
+}
+
+.intro-timeline span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #6fa3c7, #e24c4e);
+  transition: width 0.06s linear;
+}
+
+/* ==========================================================================
+   Hero — Volcanic Obsidian Caldera Backdrop + Precision Specimen Plate
    ========================================================================== */
 .hero {
   position: relative;
@@ -447,11 +706,44 @@ select:focus-visible {
     var(--bg);
 }
 
+/* Bespoke Volcanic Obsidian Caldera Matte Layer (Dark Mode) */
+.hero-volcano-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, rgba(9, 8, 8, 0.84) 0%, rgba(9, 8, 8, 0.46) 46%, rgba(9, 8, 8, 0.22) 100%),
+    linear-gradient(180deg, rgba(9, 8, 8, 0.42) 0%, rgba(9, 8, 8, 0.06) 45%, rgba(9, 8, 8, 0.96) 100%),
+    url("assets/img/volcanic_backdrop.webp?v=20261217e");
+  background-size: cover, cover, cover;
+  background-position: center, center, 68% 72%;
+  opacity: 0.92;
+  transition: opacity 0.35s ease;
+}
+
+[data-theme="light"] .hero-volcano-bg,
+[data-theme="light"] .hero-ember-canvas {
+  opacity: 0;
+}
+
+.hero-ember-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.78;
+  transition: opacity 0.35s ease;
+}
+
 /* Fine Architectural Grid Masked Softly Into Studio Darkness */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -2049,6 +2341,8 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   .topo-flow { animation: none; }
   html { scroll-behavior: auto; }
+  .intro-curtain { display: none !important; }
+  .hero-ember-canvas { display: none !important; }
 }
 
 /* ==========================================================================

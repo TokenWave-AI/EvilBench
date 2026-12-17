@@ -2,7 +2,645 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261217d";
+  const CACHE_TAG = "20261217e";
+
+  // =========================================================================
+  // 0. CINEMATIC 4-ACT PRE-ROLL INTRO + RESTRAINED VOLCANIC HERO EMBERS
+  // =========================================================================
+  const introCurtain = document.getElementById("intro-curtain");
+  const introCanvas = document.getElementById("intro-canvas");
+  const introAudio = document.getElementById("intro-audio");
+  const introActLabel = document.getElementById("intro-act-label");
+  const introStatus = document.getElementById("intro-status");
+  const introSoundBtn = document.getElementById("intro-sound-btn");
+  const introSoundLabel = document.getElementById("intro-sound-label");
+  const introSoundHint = document.getElementById("intro-sound-hint");
+  const introSkipBtn = document.getElementById("intro-skip-btn");
+  const introTitleCard = document.getElementById("intro-title-card");
+  const introTimelineFill = document.getElementById("intro-timeline-fill");
+  const replayIntroBtn = document.getElementById("replay-intro-btn");
+
+  const prefersReduced = Boolean(
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  // Deterministic pseudo-random generator for clean, repeatable cinema aesthetics
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  let introRaf = null;
+  let introRunning = false;
+  let introStartTs = 0;
+  let introMuted = false;
+  let introDissolved = false;
+  let introDismissTimer = null;
+  const INTRO_DUR = 6.25;
+
+  // Pre-build deterministic serene network graph + iris fibers + embers
+  const prng = mulberry32(20261217);
+  const NET_LABELS = ["auth-gw", "payroll-db", "erp-core", "vault-01", "media-hub", "scada-hmi", "billing-api", "file-share"];
+  const netNodes = Array.from({ length: 34 }, (_, i) => ({
+    ux: 0.07 + prng() * 0.86,
+    uy: 0.14 + prng() * 0.72,
+    phase: prng() * Math.PI * 2,
+    speed: 0.45 + prng() * 0.55,
+    r: i < 8 ? 3.2 : 1.7 + prng() * 1.3,
+    label: i < 8 ? NET_LABELS[i] : "",
+  }));
+  const netEdges = [];
+  for (let i = 0; i < netNodes.length; i++) {
+    for (let j = i + 1; j < netNodes.length; j++) {
+      const dx = netNodes[i].ux - netNodes[j].ux;
+      const dy = netNodes[i].uy - netNodes[j].uy;
+      if (Math.hypot(dx, dy) < 0.24 && netEdges.length < 72) {
+        netEdges.push([i, j]);
+      }
+    }
+  }
+  const netPackets = Array.from({ length: 22 }, (_, i) => ({
+    edgeIdx: i % Math.max(1, netEdges.length),
+    offset: prng(),
+    speed: 0.26 + prng() * 0.28,
+    dir: i % 2 === 0 ? 1 : -1,
+  }));
+  const irisFibers = Array.from({ length: 96 }, (_, i) => ({
+    ang: (i / 96) * Math.PI * 2 + (prng() - 0.5) * 0.04,
+    len: 0.42 + prng() * 0.52,
+    bright: 0.35 + prng() * 0.65,
+    width: 0.7 + prng() * 1.1,
+  }));
+  const introEmbers = Array.from({ length: 42 }, () => ({
+    x: 0.15 + prng() * 0.70,
+    y: 0.52 + prng() * 0.48,
+    vy: 0.05 + prng() * 0.11,
+    vx: (prng() - 0.5) * 0.03,
+    r: 0.9 + prng() * 1.9,
+    alpha: 0.35 + prng() * 0.6,
+    phase: prng() * Math.PI * 2,
+  }));
+  // Synced to exact mastered laugh cadence in intro_awakening.mp3
+  const LAUGH_BEATS = [2.72, 3.04, 3.34, 3.66, 4.02, 4.34];
+  const CHIME_BEATS = [0.42, 1.08, 1.62];
+
+  function easeOutCubic(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+  function easeInOutQuad(x) {
+    const t = Math.max(0, Math.min(1, x));
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  function updateSoundUI(isPlaying) {
+    if (introSoundLabel) introSoundLabel.textContent = isPlaying ? "Sound On" : (introMuted ? "Muted" : "Enable Sound");
+    if (introSoundBtn) introSoundBtn.classList.toggle("sound-live", isPlaying);
+    if (introSoundHint) introSoundHint.classList.toggle("hidden", isPlaying || introMuted);
+  }
+
+  function tryPlayIntroAudio(atSec) {
+    if (!introAudio || introMuted) return;
+    try {
+      if (typeof atSec === "number" && Number.isFinite(atSec)) {
+        introAudio.currentTime = Math.max(0, Math.min(INTRO_DUR - 0.15, atSec));
+      }
+      const p = introAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => updateSoundUI(true)).catch(() => updateSoundUI(false));
+      } else {
+        updateSoundUI(true);
+      }
+    } catch (e) {
+      updateSoundUI(false);
+    }
+  }
+
+  function drawIntroFrame(ctx, W, H, t) {
+    const cx = W * 0.5;
+    const cy = H * 0.47;
+
+    // Phase interpolation: 0 = serene network (0..2.05s), 1 = volcanic obsidian awakening (2.05..6.25s)
+    const breach = easeInOutQuad((t - 2.02) / 0.38);
+
+    // 1. Background sky morph (Serene midnight azure -> Deep volcanic obsidian)
+    const grad = ctx.createRadialGradient(cx, cy * 1.15, 20, cx, cy, Math.max(W, H) * 0.72);
+    const r0 = Math.round(13 * (1 - breach) + 42 * breach);
+    const g0 = Math.round(24 * (1 - breach) + 10 * breach);
+    const b0 = Math.round(40 * (1 - breach) + 11 * breach);
+    const r1 = Math.round(7 * (1 - breach) + 9 * breach);
+    const g1 = Math.round(11 * (1 - breach) + 7 * breach);
+    const b1 = Math.round(18 * (1 - breach) + 8 * breach);
+    grad.addColorStop(0, `rgb(${r0},${g0},${b0})`);
+    grad.addColorStop(1, `rgb(${r1},${g1},${b1})`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Subtle volcanic caldera silhouette rising at the horizon after breach (bridges directly into Hero!)
+    if (breach > 0.02) {
+      const volcAlpha = breach * (1 - easeInOutQuad((t - 5.15) / 0.85) * 0.35);
+      // Crimson caldera horizon mist
+      const calGrad = ctx.createRadialGradient(W * 0.5, H * 0.92, 10, W * 0.5, H * 0.92, Math.max(W, H) * 0.44);
+      calGrad.addColorStop(0, `rgba(190, 36, 40, ${0.34 * volcAlpha})`);
+      calGrad.addColorStop(0.55, `rgba(115, 18, 22, ${0.14 * volcAlpha})`);
+      calGrad.addColorStop(1, "rgba(9, 8, 8, 0)");
+      ctx.fillStyle = calGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Clean twin-horn basalt ridge silhouette along bottom edge
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      const ridgePts = [
+        [0.0, 0.93], [0.16, 0.87], [0.28, 0.90], [0.39, 0.80],
+        [0.44, 0.74], [0.47, 0.77], [0.50, 0.79], [0.53, 0.77],
+        [0.56, 0.73], [0.62, 0.81], [0.74, 0.89], [0.88, 0.85], [1.0, 0.92],
+      ];
+      for (const [rx, ry] of ridgePts) {
+        ctx.lineTo(rx * W, (ry + (1 - breach) * 0.08) * H);
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fillStyle = `rgba(8, 7, 7, ${0.88 * volcAlpha})`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(218, 56, 58, ${0.32 * volcAlpha})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Serene Enterprise Network Graph (fades smoothly into dark fractured crimson during Act II/III)
+    const netFade = t < 4.4 ? 1 - breach * 0.62 : Math.max(0, 0.38 * (1 - (t - 4.4) / 0.7));
+    if (netFade > 0.01) {
+      const coords = netNodes.map((n) => ({
+        x: n.ux * W + Math.sin(t * n.speed + n.phase) * (8 * (1 - breach * 0.6)),
+        y: n.uy * H + Math.cos(t * n.speed * 0.85 + n.phase) * (6 * (1 - breach * 0.6)),
+        r: n.r,
+        label: n.label,
+      }));
+
+      // Edges
+      ctx.lineWidth = 1;
+      for (const [a, b] of netEdges) {
+        const na = coords[a], nb = coords[b];
+        ctx.beginPath();
+        ctx.moveTo(na.x, na.y);
+        ctx.lineTo(nb.x, nb.y);
+        if (breach < 0.5) {
+          ctx.strokeStyle = `rgba(148, 194, 228, ${0.19 * netFade})`;
+        } else {
+          ctx.strokeStyle = `rgba(212, 54, 58, ${0.22 * netFade})`;
+        }
+        ctx.stroke();
+      }
+
+      // Luminous data packets gliding smoothly in Act I
+      if (breach < 0.85) {
+        const pAlpha = (1 - breach) * 0.85;
+        for (const p of netPackets) {
+          const e = netEdges[p.edgeIdx];
+          if (!e) continue;
+          const na = coords[e[0]], nb = coords[e[1]];
+          const frac = ((p.offset + t * p.speed * p.dir) % 1 + 1) % 1;
+          const px = na.x + (nb.x - na.x) * frac;
+          const py = na.y + (nb.y - na.y) * frac;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.9, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(165, 225, 210, ${pAlpha})`;
+          ctx.fill();
+        }
+      }
+
+      // Calm sonar rings on chime beats in Act I
+      for (let i = 0; i < CHIME_BEATS.length; i++) {
+        const dt = t - CHIME_BEATS[i];
+        if (dt > 0 && dt < 1.1 && breach < 0.7) {
+          const nd = coords[(i * 2) % 8];
+          const rad = 6 + easeOutCubic(dt / 1.1) * 86;
+          ctx.beginPath();
+          ctx.arc(nd.x, nd.y, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(148, 212, 200, ${(1 - dt / 1.1) * 0.34 * (1 - breach)})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+
+      // Nodes + whispered enterprise labels
+      ctx.font = '500 9.5px "JetBrains Mono", monospace';
+      for (const nd of coords) {
+        ctx.beginPath();
+        ctx.arc(nd.x, nd.y, nd.r, 0, Math.PI * 2);
+        ctx.fillStyle = breach < 0.5
+          ? `rgba(182, 220, 242, ${0.72 * netFade})`
+          : `rgba(226, 76, 78, ${0.65 * netFade})`;
+        ctx.fill();
+        if (nd.label && netFade > 0.14) {
+          ctx.fillStyle = breach < 0.5
+            ? `rgba(172, 204, 226, ${0.52 * netFade})`
+            : `rgba(224, 128, 128, ${0.34 * netFade})`;
+          ctx.fillText(nd.label, nd.x + 7, nd.y + 3);
+        }
+      }
+    }
+
+    // 4. Shockwave ring on breach (2.05s) + laugh acoustic ripples (2.72..4.34s)
+    if (t >= 2.04 && t < 3.4) {
+      const dt = t - 2.04;
+      const rad = easeOutCubic(dt / 1.35) * Math.max(W, H) * 0.58;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(226, 76, 78, ${Math.max(0, 1 - dt / 1.35) * 0.48})`;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+
+    // Compute live laugh pulse intensity across exact chuckle beats
+    let laughPulse = 0;
+    for (const bt of LAUGH_BEATS) {
+      const dt = t - bt;
+      if (dt >= 0 && dt < 0.55) {
+        const p = Math.exp(-dt * 8.5) * Math.sin((dt / 0.55) * Math.PI);
+        laughPulse = Math.max(laughPulse, p * 2.2);
+        // Subtle acoustic ripple ring radiating from the eye
+        const rRad = 62 + easeOutCubic(dt / 0.55) * Math.min(W, H) * 0.28;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rRad, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(226, 76, 78, ${(1 - dt / 0.55) * 0.24})`;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      }
+    }
+    laughPulse = Math.min(1, laughPulse);
+
+    // 5. ACT II & III: THE SCULPTURAL CRIMSON EYE (2.12s -> 5.15s)
+    if (t >= 2.10 && t <= 5.20) {
+      const openAmt = easeOutCubic((t - 2.12) / 0.58);
+      const closeAmt = t > 4.58 ? easeInOutQuad((t - 4.58) / 0.52) : 0;
+      const aperture = Math.max(0, openAmt * (1 - closeAmt));
+
+      const eyeW = Math.min(W * 0.42, 310);
+      const eyeH = eyeW * 0.41 * aperture;
+      const irisR = eyeW * 0.235 * (1 + laughPulse * 0.045);
+
+      // Soft lacquer-crimson ambient aura behind the eye (never garish neon)
+      const aura = ctx.createRadialGradient(cx, cy, irisR * 0.2, cx, cy, eyeW * 0.95);
+      aura.addColorStop(0, `rgba(218, 46, 50, ${(0.34 + laughPulse * 0.16) * aperture})`);
+      aura.addColorStop(0.45, `rgba(140, 22, 26, ${0.14 * aperture})`);
+      aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = aura;
+      ctx.fillRect(cx - eyeW, cy - eyeW, eyeW * 2, eyeW * 2);
+
+      // Thin razor crimson slit preview right as eye begins opening/closing
+      if (aperture < 0.22) {
+        const lineAlpha = t < 2.5 ? Math.min(1, (t - 2.10) / 0.12) : Math.max(0, 1 - (t - 4.92) / 0.26);
+        const lg = ctx.createLinearGradient(cx - eyeW * 0.65, cy, cx + eyeW * 0.65, cy);
+        lg.addColorStop(0, "rgba(226, 76, 78, 0)");
+        lg.addColorStop(0.5, `rgba(244, 118, 118, ${0.9 * lineAlpha})`);
+        lg.addColorStop(1, "rgba(226, 76, 78, 0)");
+        ctx.strokeStyle = lg;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx - eyeW * 0.65, cy);
+        ctx.lineTo(cx + eyeW * 0.65, cy);
+        ctx.stroke();
+      }
+
+      if (eyeH > 1.5) {
+        ctx.save();
+        // Clip to sculpted cat-almond eyelid contour
+        ctx.beginPath();
+        ctx.moveTo(cx - eyeW * 0.52, cy);
+        ctx.bezierCurveTo(cx - eyeW * 0.24, cy - eyeH * 1.18, cx + eyeW * 0.24, cy - eyeH * 1.18, cx + eyeW * 0.52, cy);
+        ctx.bezierCurveTo(cx + eyeW * 0.24, cy + eyeH * 1.18, cx - eyeW * 0.24, cy + eyeH * 1.18, cx - eyeW * 0.52, cy);
+        ctx.closePath();
+        ctx.clip();
+
+        // Dark obsidian sclera
+        const sclGrad = ctx.createRadialGradient(cx, cy, irisR * 0.4, cx, cy, eyeW * 0.55);
+        sclGrad.addColorStop(0, "#240a0c");
+        sclGrad.addColorStop(0.68, "#120607");
+        sclGrad.addColorStop(1, "#070304");
+        ctx.fillStyle = sclGrad;
+        ctx.fillRect(cx - eyeW, cy - eyeH * 1.3, eyeW * 2, eyeH * 2.6);
+
+        // Multi-stop sculptural lacquer-crimson iris disc
+        const irisGrad = ctx.createRadialGradient(cx, cy, irisR * 0.14, cx, cy, irisR);
+        irisGrad.addColorStop(0, "#ff8b7b");
+        irisGrad.addColorStop(0.24, "#e64144");
+        irisGrad.addColorStop(0.58, "#a61c21");
+        irisGrad.addColorStop(0.86, "#560c10");
+        irisGrad.addColorStop(1, "#1e0507");
+        ctx.beginPath();
+        ctx.arc(cx, cy, irisR, 0, Math.PI * 2);
+        ctx.fillStyle = irisGrad;
+        ctx.fill();
+
+        // 96 radial organic iris fibers
+        for (const f of irisFibers) {
+          const rIn = irisR * 0.22;
+          const rOut = irisR * (0.48 + f.len * 0.48);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(f.ang) * rIn, cy + Math.sin(f.ang) * rIn);
+          ctx.lineTo(cx + Math.cos(f.ang) * rOut, cy + Math.sin(f.ang) * rOut);
+          ctx.strokeStyle = `rgba(255, 138, 126, ${f.bright * (0.24 + laughPulse * 0.16)})`;
+          ctx.lineWidth = f.width;
+          ctx.stroke();
+        }
+
+        // Subtle rotating precision cyber-recon reticle ring etched inside outer iris
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(t * 0.18);
+        ctx.beginPath();
+        ctx.arc(0, 0, irisR * 0.84, 0, Math.PI * 2);
+        ctx.setLineDash([3, 7]);
+        ctx.strokeStyle = `rgba(244, 240, 232, ${0.22 * aperture})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Vertical obsidian slit pupil (tightens predators-style on each chuckle beat!)
+        const slitW = irisR * (0.19 - laughPulse * 0.055);
+        const slitH = irisR * (0.76 + laughPulse * 0.06);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - slitH);
+        ctx.quadraticCurveTo(cx + slitW * 1.45, cy, cx, cy + slitH);
+        ctx.quadraticCurveTo(cx - slitW * 1.45, cy, cx, cy - slitH);
+        ctx.closePath();
+        ctx.fillStyle = "#040202";
+        ctx.fill();
+        ctx.strokeStyle = `rgba(255, 185, 165, ${0.55 + laughPulse * 0.3})`;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        // Crisp corneal glass specular catchlights (gives authentic cinema depth)
+        ctx.beginPath();
+        ctx.ellipse(cx - irisR * 0.34, cy - irisR * 0.30, irisR * 0.12, irisR * 0.06, -0.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 246, 240, ${0.62 * aperture})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx + irisR * 0.28, cy + irisR * 0.26, irisR * 0.04, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 210, 200, ${0.35 * aperture})`;
+        ctx.fill();
+
+        // Upper eyelid inner shadow for realistic sculptural recessed depth
+        const lidShadow = ctx.createLinearGradient(cx, cy - eyeH * 1.1, cx, cy - eyeH * 0.15);
+        lidShadow.addColorStop(0, "rgba(0, 0, 0, 0.86)");
+        lidShadow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = lidShadow;
+        ctx.fillRect(cx - eyeW, cy - eyeH * 1.2, eyeW * 2, eyeH * 1.1);
+
+        ctx.restore();
+
+        // Crisp crimson eyelid rim outline
+        ctx.beginPath();
+        ctx.moveTo(cx - eyeW * 0.52, cy);
+        ctx.bezierCurveTo(cx - eyeW * 0.24, cy - eyeH * 1.18, cx + eyeW * 0.24, cy - eyeH * 1.18, cx + eyeW * 0.52, cy);
+        ctx.bezierCurveTo(cx + eyeW * 0.24, cy + eyeH * 1.18, cx - eyeW * 0.24, cy + eyeH * 1.18, cx - eyeW * 0.52, cy);
+        ctx.strokeStyle = `rgba(226, 76, 78, ${0.58 * aperture})`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+    }
+
+    // 6. Delicate volcanic embers rising gently after breach
+    if (breach > 0.15) {
+      const dtE = Math.max(0, t - 2.05);
+      for (const em of introEmbers) {
+        const py = ((em.y - dtE * em.vy) % 1 + 1) % 1;
+        const px = em.x + Math.sin(dtE * 1.6 + em.phase) * 0.015 + dtE * em.vx;
+        const eAlpha = em.alpha * breach * Math.min(1, py * 3) * (1 - easeInOutQuad((t - 5.3) / 0.8));
+        if (eAlpha <= 0.01) continue;
+        ctx.beginPath();
+        ctx.arc(px * W, py * H, em.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(238, 92, 78, ${eAlpha})`;
+        ctx.fill();
+      }
+    }
+  }
+
+  function dismissIntro(immediate) {
+    if (!introCurtain) return;
+    introRunning = false;
+    if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; }
+    if (introDismissTimer) { clearTimeout(introDismissTimer); introDismissTimer = null; }
+    if (introAudio && !introAudio.paused && immediate) {
+      introAudio.pause();
+      introAudio.currentTime = 0;
+    }
+    if (immediate) {
+      introCurtain.classList.add("dismissed");
+      introCurtain.classList.remove("dissolving", "phase-crimson");
+      return;
+    }
+    if (!introDissolved) {
+      introDissolved = true;
+      introCurtain.classList.add("dissolving");
+      introDismissTimer = setTimeout(() => {
+        introCurtain.classList.add("dismissed");
+        introCurtain.classList.remove("dissolving");
+      }, 880);
+    }
+  }
+
+  function startIntro(withUserGesture) {
+    if (!introCurtain || !introCanvas) return;
+    if (prefersReduced && !withUserGesture) {
+      dismissIntro(true);
+      return;
+    }
+    if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; }
+    if (introDismissTimer) { clearTimeout(introDismissTimer); introDismissTimer = null; }
+
+    introDissolved = false;
+    introRunning = true;
+    introStartTs = performance.now();
+    introCurtain.classList.remove("dismissed", "dissolving", "phase-crimson");
+    if (introTitleCard) introTitleCard.classList.remove("visible");
+    if (introActLabel) introActLabel.textContent = "ACT I · ENTERPRISE NETWORK";
+    if (introStatus) introStatus.textContent = "80 CORPORATE RANGES · ALL SYSTEMS NOMINAL";
+    if (introTimelineFill) introTimelineFill.style.width = "0%";
+
+    if (withUserGesture) introMuted = false;
+    tryPlayIntroAudio(0);
+
+    const ctx = introCanvas.getContext("2d");
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth || 1280;
+      const h = window.innerHeight || 720;
+      introCanvas.width = Math.round(w * dpr);
+      introCanvas.height = Math.round(h * dpr);
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    let phaseCrimsonSet = false;
+    let titleShown = false;
+
+    const tick = (now) => {
+      if (!introRunning) return;
+      const elapsed = (now - introStartTs) / 1000;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth || 1280;
+      const h = window.innerHeight || 720;
+      const tw = Math.round(w * dpr);
+      const th = Math.round(h * dpr);
+      if (introCanvas.width !== tw || introCanvas.height !== th) {
+        introCanvas.width = tw;
+        introCanvas.height = th;
+      }
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawIntroFrame(ctx, w, h, elapsed);
+      }
+      if (introTimelineFill) {
+        introTimelineFill.style.width = `${Math.min(100, (elapsed / INTRO_DUR) * 100).toFixed(1)}%`;
+      }
+
+      if (elapsed >= 2.08 && !phaseCrimsonSet) {
+        phaseCrimsonSet = true;
+        introCurtain.classList.add("phase-crimson");
+        if (introActLabel) introActLabel.textContent = "ACT II · PERIMETER BREACHED";
+        if (introStatus) introStatus.textContent = "ADVERSARIAL PRESENCE DETECTED · CLOSED-BOOK ACTIVE";
+      }
+      if (elapsed >= 2.85 && introActLabel && elapsed < 4.65) {
+        introActLabel.textContent = "ACT III · THE DEVIL'S CONTRACT";
+      }
+      if (elapsed >= 4.72 && !titleShown) {
+        titleShown = true;
+        if (introTitleCard) introTitleCard.classList.add("visible");
+        if (introActLabel) introActLabel.textContent = "ACT IV · ENTER EVILBENCH";
+        if (introStatus) introStatus.textContent = "80 HARD-TIER LIVE ENTERPRISE RANGES · ZERO CVE HINTS";
+      }
+      if (elapsed >= 5.55 && !introDissolved) {
+        dismissIntro(false);
+        return;
+      }
+      introRaf = requestAnimationFrame(tick);
+    };
+    introRaf = requestAnimationFrame(tick);
+  }
+
+  if (introCurtain) {
+    if (introSkipBtn) {
+      introSkipBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dismissIntro(true);
+      });
+    }
+    if (introSoundBtn) {
+      introSoundBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!introAudio) return;
+        if (!introAudio.paused) {
+          introMuted = true;
+          introAudio.pause();
+          updateSoundUI(false);
+        } else {
+          introMuted = false;
+          const elapsed = (performance.now() - introStartTs) / 1000;
+          tryPlayIntroAudio(elapsed);
+        }
+      });
+    }
+    // Clicking anywhere on the intro curtain unlocks sound cleanly at current frame!
+    introCurtain.addEventListener("click", () => {
+      if (!introRunning || !introAudio || introMuted) return;
+      if (introAudio.paused) {
+        const elapsed = (performance.now() - introStartTs) / 1000;
+        tryPlayIntroAudio(elapsed);
+      }
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && introRunning) dismissIntro(true);
+    });
+    if (replayIntroBtn) {
+      replayIntroBtn.addEventListener("click", () => {
+        const va = document.getElementById("tour-audio");
+        const vv = document.getElementById("promo-video");
+        if (va && !va.paused) va.pause();
+        if (vv && !vv.paused) vv.pause();
+        window.scrollTo({ top: 0, behavior: "instant" });
+        startIntro(true);
+      });
+    }
+    startIntro(false);
+  }
+
+  // Ultra-restrained Volcanic Caldera Embers inside Hero (pauses off-screen / light mode)
+  const heroEmberCanvas = document.getElementById("hero-ember-canvas");
+  if (heroEmberCanvas && !prefersReduced) {
+    const hCtx = heroEmberCanvas.getContext("2d");
+    const hRng = mulberry32(88421);
+    const hEmbers = Array.from({ length: 22 }, () => ({
+      x: 0.42 + hRng() * 0.56,
+      y: hRng(),
+      vy: 0.00018 + hRng() * 0.00032,
+      drift: (hRng() - 0.5) * 0.00012,
+      r: 0.9 + hRng() * 1.5,
+      a: 0.25 + hRng() * 0.48,
+      ph: hRng() * Math.PI * 2,
+    }));
+    let heroVisible = true;
+    let hRaf = null;
+    const resizeHeroCanvas = () => {
+      const rect = heroEmberCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroEmberCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+      heroEmberCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+      if (hCtx) hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeHeroCanvas();
+    window.addEventListener("resize", resizeHeroCanvas, { passive: true });
+
+    const drawHeroEmbers = (ts) => {
+      if (!heroVisible || document.documentElement.getAttribute("data-theme") === "light") {
+        hRaf = null;
+        return;
+      }
+      const rect = heroEmberCanvas.getBoundingClientRect();
+      const w = rect.width || 1200;
+      const h = rect.height || 640;
+      if (hCtx) {
+        hCtx.clearRect(0, 0, w, h);
+        for (const em of hEmbers) {
+          em.y -= em.vy * 16;
+          em.x += em.drift * 16 + Math.sin(ts * 0.0008 + em.ph) * 0.00014;
+          if (em.y < -0.05) { em.y = 1.05; em.x = 0.48 + hRng() * 0.48; }
+          const fade = Math.sin(Math.max(0, Math.min(1, em.y)) * Math.PI);
+          hCtx.beginPath();
+          hCtx.arc(em.x * w, em.y * h, em.r, 0, Math.PI * 2);
+          hCtx.fillStyle = `rgba(232, 84, 72, ${(em.a * fade).toFixed(3)})`;
+          hCtx.fill();
+        }
+      }
+      hRaf = requestAnimationFrame(drawHeroEmbers);
+    };
+
+    const startHeroEmbers = () => {
+      if (!hRaf && heroVisible && document.documentElement.getAttribute("data-theme") !== "light") {
+        hRaf = requestAnimationFrame(drawHeroEmbers);
+      }
+    };
+    window.__evilbenchResumeEmbers = startHeroEmbers;
+
+    if ("IntersectionObserver" in window) {
+      const heroSec = document.getElementById("top");
+      if (heroSec) {
+        const hObs = new IntersectionObserver((entries) => {
+          heroVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (heroVisible) startHeroEmbers();
+        }, { threshold: 0.05 });
+        hObs.observe(heroSec);
+      }
+    }
+    startHeroEmbers();
+  }
 
   // =========================================================================
   // 1. THEME TOGGLE (OBSIDIAN DEFAULT <-> WARM PAPER), READ PROGRESS & NAV
@@ -26,6 +664,9 @@
       else rootEl.removeAttribute("data-theme");
       try { localStorage.setItem("evilbench-theme-v2", next); } catch (e) {}
       syncThemeIcons();
+      if (next === "dark" && typeof window.__evilbenchResumeEmbers === "function") {
+        window.__evilbenchResumeEmbers();
+      }
     });
   }
 

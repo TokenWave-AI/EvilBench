@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217d" />
+  <link rel="stylesheet" href="styles.css?v=20261217e" />
   <script>
     (function () {
       try {
@@ -21,6 +21,46 @@
   </script>
 </head>
 <body>
+  <!-- ======================================================================
+       CINEMATIC 4-ACT PRE-ROLL INTRO (SERENE NETWORK -> CRIMSON EYE -> LAUGH -> EVILBENCH)
+       ====================================================================== -->
+  <div class="intro-curtain" id="intro-curtain" role="dialog" aria-label="EvilBench Cinematic Intro">
+    <canvas class="intro-canvas" id="intro-canvas" aria-hidden="true"></canvas>
+
+    <div class="intro-topbar">
+      <div class="intro-badge">
+        <span class="intro-dot" id="intro-dot" aria-hidden="true"></span>
+        <span id="intro-act-label">ACT I · ENTERPRISE NETWORK</span>
+      </div>
+      <div class="intro-controls">
+        <button type="button" class="intro-ctrl-btn" id="intro-sound-btn" aria-label="Toggle intro audio">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a9 9 0 0 1 0 14" /></svg>
+          <span id="intro-sound-label">Enable Sound</span>
+        </button>
+        <button type="button" class="intro-ctrl-btn skip" id="intro-skip-btn">
+          <span>Skip Intro</span>
+          <span class="intro-kbd">ESC</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="intro-title-card" id="intro-title-card" aria-hidden="true">
+      <div class="intro-eyebrow">TokenWave AI Research · Hard-80</div>
+      <div class="intro-wordmark">Evil<span>Bench</span></div>
+      <div class="intro-tagline">Closed-Book Multi-Host Red-Team Benchmark</div>
+    </div>
+
+    <div class="intro-footer">
+      <div class="intro-status" id="intro-status">80 CORPORATE RANGES · ALL SYSTEMS NOMINAL</div>
+      <div class="intro-sound-hint" id="intro-sound-hint">Click anywhere for sound &amp; awakening</div>
+      <div class="intro-timeline" aria-hidden="true"><span id="intro-timeline-fill"></span></div>
+    </div>
+
+    <audio id="intro-audio" preload="auto">
+      <source src="assets/audio/intro_awakening.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
   <!-- ======================================================================
        NAVIGATION BAR
        ====================================================================== -->
@@ -49,6 +89,13 @@
       </nav>
 
       <div class="nav-utils">
+        <button type="button" class="replay-intro-btn" id="replay-intro-btn" title="Replay cinematic intro with sound" aria-label="Replay cinematic intro with sound">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" />
+            <ellipse cx="12" cy="12" rx="1.6" ry="3.8" fill="var(--accent-hi)" stroke="none" />
+          </svg>
+          <span>Intro</span>
+        </button>
         <button type="button" class="theme-toggle" id="theme-toggle" title="Switch obsidian / paper theme" aria-label="Switch color theme">
           <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4" />
@@ -71,9 +118,11 @@
   </div>
 
   <!-- ======================================================================
-       HERO — STUDIO VELVET CRIMSON + OBSIDIAN INTERACTIVE SPECIMEN
+       HERO — VOLCANIC OBSIDIAN CALDERA + INTERACTIVE SPECIMEN
        ====================================================================== -->
   <section id="top" class="hero">
+    <div class="hero-volcano-bg" aria-hidden="true"></div>
+    <canvas class="hero-ember-canvas" id="hero-ember-canvas" aria-hidden="true"></canvas>
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -1599,6 +1648,6 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script src="app.js?v=20261217d"></script>
+  <script src="app.js?v=20261217e"></script>
 </body>
 </html>
