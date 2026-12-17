@@ -199,16 +199,10 @@ export function type(c, str, x, y, size, color, face = "Inter", align = "center"
   c.fillStyle = color;
   c.fillText(str, x, y);
 }
-export function title(c, x, y, size) {
-  c.save();
-  c.font = size + "px Newsreader";
-  const first = c.measureText("Evil").width;
-  c.font = size + 'px "Newsreader Italic"';
-  const second = c.measureText("Bench").width;
-  const split = x + (first - second) * 0.5;
-  type(c, "Evil", split, y, size, "#f8f2e6", "Newsreader", "right");
-  type(c, "Bench", split, y, size, "#f8f2e6", "Newsreader Italic", "left");
-  c.restore();
+export function title(c, mark, x, y, size) {
+  const width = size * 4.32;
+  const height = width * mark.height / mark.width;
+  c.drawImage(mark, x - width / 2, y - height * 0.45, width, height);
 }
 
 export function opening(c, p, t, w, h) {
@@ -262,11 +256,11 @@ export function opening(c, p, t, w, h) {
     rings(c, 112, t, "#f36c4266");
     eye(c, p.iris, t, 1 - ease(11.42, 11.93, t), 0);
     c.restore();
-    title(c, 0, 47 + 42 * (1 - fade), 197);
+    title(c, p.wordmark, 0, 25 + 42 * (1 - fade), 199);
     const length = 340 * ease(9.96, 11.27, t);
     line(c, -length, 168, length, 168, "#db543a", 1.35);
     c.globalAlpha = ease(10, 10.82, t);
-    type(c, "T O K E N W A V E    A I     /     H A R D – 8 0", 0, 215, 21, "#e1c8b4", "JetBrains Mono");
+    type(c, "T O K E N W A V E    A I", 0, 215, 21, "#e1c8b4", "JetBrains Mono");
     ash(c, t, 1920, 1080, 60);
     c.restore();
   }

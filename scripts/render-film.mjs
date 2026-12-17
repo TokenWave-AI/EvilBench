@@ -1,5 +1,5 @@
 import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
@@ -20,7 +20,9 @@ for (const [face, name] of Object.entries({
   const font = GlobalFonts.registerFromPath(base + name + (process.env.FONT_DIR ? ".ttf" : ".woff2"), face);
   if (!font) throw Error("Cannot load " + name);
 }
-const art = {};
+// Use the same SVG as the website with the dark edition's foreground colour.
+const mark = readFileSync(root + "img/wordmark.svg", "utf8").replace("currentColor", "#f8f2e6");
+const art = { wordmark: await loadImage(Buffer.from(mark)) };
 await Promise.all(
   plates.map(async (name) => {
     art[name] = await loadImage(fileURLToPath(new URL("./art/" + name + ".webp", import.meta.url)));
@@ -66,9 +68,9 @@ if (frames.length) {
     "-c:v",
     "libx264",
     "-preset",
-    "veryfast",
+    intro ? "medium" : "veryfast",
     "-crf",
-    "18",
+    intro ? "20" : "18",
     "-maxrate",
     "6500k",
     "-bufsize",

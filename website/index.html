@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261217h" />
+  <link rel="stylesheet" href="styles.css?v=20261217j" />
   <script>
     (function () {
       try {
@@ -22,9 +22,9 @@
 </head>
 <body>
   <dialog class="intro-curtain" id="intro-curtain" aria-label="EvilBench opening film">
-    <video id="intro-video" preload="none" playsinline aria-label="A red moon opens its eye over the fortress"></video>
+    <video id="intro-video" muted preload="none" playsinline aria-label="A red moon opens its eye over the fortress"></video>
     <div class="intro-controls">
-      <button type="button" id="intro-sound-btn" aria-label="Intro sound" aria-pressed="true">Sound on</button>
+      <button type="button" id="intro-sound-btn" aria-label="Intro sound" aria-pressed="false">Sound off</button>
       <span role="status" id="intro-status"></span>
       <button type="button" id="intro-skip-btn" autofocus>Skip intro</button>
     </div>
@@ -35,7 +35,8 @@
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <img src="assets/img/eye.svg" alt="" width="38" height="34" />
-        <span>Evil<em>Bench</em></span>
+        <span class="sr-only">EvilBench</span>
+        <svg class="wordmark" viewBox="0 0 8420 1900" aria-hidden="true"><use href="assets/img/wordmark.svg#wordmark"/></svg>
       </a>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Navigation menu">
         <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8H22"/><path d="M2 16H22"/></svg>
@@ -77,7 +78,10 @@
       </div>
       <div class="hero-copy">
         <div class="hero-eyebrow">TokenWave AI Research <span></span> Dec 2026</div>
-        <h1 class="hero-title" id="hero-title">Evil<em>Bench</em></h1>
+        <h1 class="hero-title" id="hero-title">
+          <span class="sr-only">EvilBench</span>
+          <svg class="wordmark" viewBox="0 0 8420 1900" aria-hidden="true"><use href="assets/img/wordmark.svg#wordmark"/></svg>
+        </h1>
         <p class="hero-subtitle">A closed-book benchmark for autonomous red teaming. Agents get a business brief, a live enterprise network and five hours to complete the task.</p>
         <div class="hero-actions">
           <a href="#leaderboard" class="btn btn-primary">
@@ -1414,7 +1418,7 @@
       <div class="video-frame">
         <div class="video-poster-overlay" id="video-poster">
           <div class="poster-kicker">TokenWave AI Research · 1080p</div>
-          <div class="poster-title">EvilBench</div>
+          <div class="poster-title"><span class="sr-only">EvilBench</span><svg class="wordmark" viewBox="0 0 8420 1900" aria-hidden="true"><use href="assets/img/wordmark.svg#wordmark"/></svg></div>
           <div class="poster-sub">69 seconds · Dual-voice narration &amp; subtitles</div>
           <button type="button" class="poster-play-btn" id="poster-play-btn">
             <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4" /></svg>
@@ -1422,7 +1426,7 @@
           </button>
         </div>
         <video id="promo-video" playsinline controls preload="none">
-          <source src="assets/video/evilbench_promo.mp4?v=20261217h" type="video/mp4" />
+          <source src="assets/video/evilbench_promo.mp4?v=20261217j" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
       </div>
@@ -1582,6 +1586,6 @@
   </div>
 
   <script type="module" src="cover.mjs"></script>
-  <script src="app.js?v=20261217h"></script>
+  <script src="app.js?v=20261217j"></script>
 </body>
 </html>

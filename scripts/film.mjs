@@ -221,7 +221,7 @@ function fortress(c, p, t, final = false) {
   ash(c, t, 1920, 1080, 70);
   if (!final) {
     fade(c, ease(15.5, 16.5, t), () => {
-      title(c, 524, 394 + (1 - revealShot) * 26, 171);
+      title(c, p.wordmark, 524, 394 + (1 - revealShot) * 26, 171);
       legend(c, t, 15.54, "02   /   THE CHALLENGE", 145, 211);
       line(c, 146, 524, 146 + 721 * ease(16.05, 17.23, t), 524, "#f9d0ac8d", 1.5);
       ["No CVE hints", "No flags", "Live enterprise networks"].forEach((v, i) => {
@@ -248,7 +248,7 @@ function fortress(c, p, t, final = false) {
     });
     fade(c, change, () => {
       legend(c, t, 62.66, "TOKENWAVE AI RESEARCH", 142, 215);
-      title(c, 561, 420 + 45 * (1 - change), 193);
+      title(c, p.wordmark, 561, 420 + 45 * (1 - change), 193);
       reveal(c, "Explore the leaderboard", 147, 592, 57, italic, t - 63.3);
       line(c, 148, 663, 148 + 753 * ease(63.45, 64.67, t), 663, "#e74a2a", 2);
       reveal(c, "tokenwave-ai.github.io/EvilBench/", 147, 716, 34, mono, t - 63.88, gold);
