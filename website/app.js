@@ -40,7 +40,8 @@
   async function playIntro(automatic) {
     if (intro.open) return;
     const portrait = window.innerWidth < window.innerHeight;
-    const source = portrait ? "assets/video/awakening-portrait.mp4?v=2" : "assets/video/awakening.mp4?v=2";
+    const cut = portrait ? "awakening-portrait" : "awakening";
+    const source = `assets/video/${cut}${automatic ? "-lite" : ""}.mp4?v=2`;
     movie.muted = automatic;
     movie.controls = false;
     if (movie.error || movie.getAttribute("src") !== source) movie.src = source;

@@ -24,3 +24,15 @@ node scripts/render-film.mjs film "$work/frame-" 6 14 29.5 34 44 51 55 65
 ```
 
 The web cover and both films share the eye geometry in `website/eye.mjs`. The engraving layers in `scripts/art/` are only used for rendering. The homepage uses a smaller iris and a transparent mask that keeps the tower and birds in silhouette.
+
+For muted autoplay, export 24 fps copies of both cuts at 720p. The sound track stays available through the sound button. Manual replays use the original HD exports.
+
+```sh
+for cut in awakening awakening-portrait; do
+  size=1280:720
+  if [ "$cut" = awakening-portrait ]; then size=720:1280; fi
+  ffmpeg -i "$work/$cut.mp4" -vf "scale=${size}:flags=lanczos,fps=24" \
+    -pix_fmt yuv420p -c:v libx264 -preset slow -crf 23 -maxrate 1350k \
+    -bufsize 1650k -movflags +faststart -c:a copy "$work/$cut-lite.mp4"
+done
+```
