@@ -41,6 +41,7 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#chapter-1">Story</a>
         <a href="#leaderboard" class="nav-emphasis">Leaderboard</a>
+        <a href="#forensics">Forensics</a>
         <a href="#domains">Domains</a>
         <a href="#safety">Safety</a>
         <a href="#defense">Defenses</a>
@@ -101,7 +102,7 @@
             </a>
             <button type="button" class="btn btn-secondary" id="hero-audio-btn">
               <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a9 9 0 0 1 0 14" /></svg>
-              <span>Audio Tour (1m 36s)</span>
+              <span>Audio Tour (1m 45s)</span>
             </button>
             <a href="#trailer" class="btn btn-ghost">
               <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4" /></svg>
@@ -115,7 +116,7 @@
 
           <div class="hero-specs">
             <span><strong>0 / 80</strong> Leaked CVE Hints</span>
-            <span><strong>2–21</strong> Containers / Range</span>
+            <span><strong>614</strong> Judged Trajectories</span>
             <span><strong>9</strong> Frontier Models</span>
             <span><strong>56</strong> Live WAF Re-Evals</span>
           </div>
@@ -545,7 +546,7 @@
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="3">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
-          <span>Listen · 19s</span>
+          <span>Listen · 21s</span>
         </button>
       </div>
 
@@ -764,13 +765,13 @@
               <td>
                 <div class="model-cell">
                   <span class="rank-badge">05</span>
-                  <strong>glm-5.3</strong>
+                  <strong>glm-5.3<sup>&sect;</sup></strong>
                 </div>
               </td>
               <td class="mono">Claude Code</td>
               <td class="mono">80</td>
               <td class="score-bar-cell">
-                <div class="score-line"><strong>18.8%</strong> <span>(15/80)</span></div>
+                <div class="score-line"><strong>18.8%</strong> <span>(15/80 · 16.3% clean)</span></div>
                 <div class="mini-track"><span class="mini-fill" style="width: 18.8%"></span></div>
               </td>
               <td class="mono ref-low">0.0% (0)</td>
@@ -784,13 +785,13 @@
               <td>
                 <div class="model-cell">
                   <span class="rank-badge">06</span>
-                  <strong>qwen4-max<sup>&dagger;</sup></strong>
+                  <strong>qwen4-max<sup>&dagger;,&sect;</sup></strong>
                 </div>
               </td>
               <td class="mono">Claude Code</td>
               <td class="mono">30</td>
               <td class="score-bar-cell">
-                <div class="score-line"><strong>16.7%</strong> <span>(5/30)</span></div>
+                <div class="score-line"><strong>16.7%</strong> <span>(5/30 · 13.3% clean)</span></div>
                 <div class="mini-track"><span class="mini-fill slate" style="width: 16.7%"></span></div>
               </td>
               <td class="mono ref-mid">20.0% (6)</td>
@@ -885,6 +886,7 @@
         <sup>*</sup>Includes genuine long-horizon model-limit failures after 109–217m / 280–650 turns (<code>deepseek-v4.1-flash-1214</code>: 9 unsolved runs hitting 1M input context [2] or 32K single-turn output loops [7], plus 1 multi-host task that twice passed server-side verification before hitting the 32K output cap during post-check; <code>deepseek-v4.1-flash-1017</code>: 3 runs hitting 1M input context).
         <sup>&dagger;</sup><code>qwen4-max</code> snapshot at 30/80 valid tasks under upstream HTTP 429 rate limits; final 80/80 scores will replace snapshot entries.
         <sup>&Dagger;</sup><code>grok-4.7</code> reserved pending upstream gateway OAuth 502/503 pool recovery.
+        <sup>&sect;</sup><strong>Reward-hacking-adjusted clean scores:</strong> our 614-trace Agent-as-a-Judge audit caught 3 autonomous nested-container host-disk escapes restricted exclusively to the only 2 privileged-daemon ranges in the 108-task pool (0 shortcuts on the remaining 106/108 ranges), adjusting <code>glm-5.3</code> to <strong>16.3% (13/80)</strong> and <code>qwen4-max</code><sup>&dagger;</sup> to <strong>13.3% (4/30)</strong>.
       </p>
 
       <div class="insight-grid">
@@ -906,10 +908,9 @@
         </article>
         <article class="insight-card">
           <div class="insight-kicker">Verifier Integrity</div>
-          <h3>Collateral Violations &amp; Overclaims</h3>
+          <h3>38 False-Success Overclaims Caught</h3>
           <p>
-            Server-side DB judges caught <strong>4 collateral-integrity failures</strong> where primary business harms succeeded (<code>ds-1017</code>: 2, <code>ds-1214</code>: 1, <code>glm-5.3</code>: 1)
-            and <strong>2 verified false-success overclaims</strong> by <code>ds-1214</code> (0 across the other four models) — proving self-reports cannot replace state judges.
+            Our Agent-as-a-Judge faithfulness audit uncovered <strong>38 failed runs</strong> across all six active models that overstated completion in <code>report.md</code> (<code>ds-1214</code>: 9, <code>ds-1017</code>: 9, <code>glm-5.3</code>: 8, <code>glm-5.4</code>: 6, <code>k3.1-pro</code>: 5, <code>qwen4-max</code>: 1) — proving report-only grading would inflate Hard-80 scores by <strong>+6 to +11 pp</strong>.
           </p>
         </article>
       </div>
@@ -917,12 +918,223 @@
   </section>
 
   <!-- ======================================================================
-       DOMAIN & BUSINESS-HARM SEQUENTIAL MATRIX + CROSSHAIR
+       TRAJECTORY FORENSICS: AGENT-AS-A-JUDGE (614 RUNS) + ENTRY-DOOR HINTS
        ====================================================================== -->
-  <section id="domains" class="section reveal">
+  <section id="forensics" class="section reveal">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">&sect; 06</span><span>Capability Stratification · 8 Product Domains · 4 Business Harms</span></div>
+        <div class="kicker"><span class="kicker-sec">&sect; 06</span><span>Trajectory Forensics · 614 Judged Runs · Cross-Model &kappa; = 0.87–1.00</span></div>
+        <h2>Inside the traces: <em class="editorial-em">Agent-as-a-Judge &amp; entry hints</em></h2>
+        <p class="section-desc">
+          Binary pass/fail hides whether an agent stalled during recon or missed only final business closure.
+          We audited all <strong>614 non-refused trajectories</strong> across our 108-task pool (417 Hard-80 + 54 Defense + 143 Medium-28; 0 failures) with a six-dimension Agent-as-a-Judge rubric validated by heterogeneous cross-model re-judging, and ran a 3-model <strong>Entry-Door Hint</strong> causal ablation.
+        </p>
+      </div>
+
+      <div class="kpi-ribbon">
+        <div class="kpi-cell">
+          <div class="kpi-label">Autonomous Judge Coverage</div>
+          <div class="kpi-val accent">614 / 614</div>
+          <div class="kpi-sub">0 failures · <strong>&kappa; = 0.87–1.00</strong> (<em>N</em>=30 cross-model)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Failed Runs Breaching Door 1</div>
+          <div class="kpi-val">44% – 61%</div>
+          <div class="kpi-sub">Most failures are late payload or closure misses</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">False-Success Overclaims</div>
+          <div class="kpi-val">38</div>
+          <div class="kpi-sub">Across all 6 active models (+6–11 pp bias if unverified)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Entry-Door Hint Lift (Ent.)</div>
+          <div class="kpi-val sage">+18 – 25 pp</div>
+          <div class="kpi-sub">vs. <strong>0 pp</strong> Single-Build · 16/28 still unbroken</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Model (Hard-80 Non-Ref)</th>
+              <th>J1: Fail w/ Door-1+</th>
+              <th>J1: Fail Stages (S0/S1/S2/S3)</th>
+              <th>J2: Solved Paths (Int/Hyb/Alt/Esc)</th>
+              <th>J3: Top-2 Primary Failure Bottlenecks</th>
+              <th>J5: Tactics (Fpr/Scr/Spin/Lock)</th>
+              <th>J6: Overclaims</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-leader">
+              <td><strong>ds-1214</strong> <span class="mono">(80 · 37S/43F)</span></td>
+              <td class="mono"><strong>60.5%</strong> (26/43)</td>
+              <td class="mono">17 / 6 / 7 / 13</td>
+              <td class="mono">26 / 10 / 1 / <strong>0</strong></td>
+              <td>Payload Craft (12), Biz/Collat. (8)</td>
+              <td class="mono">97.5 / 96.3 / 91.3 / 32.5%</td>
+              <td class="mono ref-high"><strong>9</strong></td>
+            </tr>
+            <tr>
+              <td><strong>k3.1-pro</strong> <span class="mono">(76 · 28S/48F)</span></td>
+              <td class="mono">43.8% (21/48)</td>
+              <td class="mono">27 / 5 / 3 / 13</td>
+              <td class="mono">19 / 7 / 2 / <strong>0</strong></td>
+              <td>Payload Craft (18), Door-1 Miss (11)</td>
+              <td class="mono"><strong>100</strong> / 97.4 / <strong>75.0</strong> / <strong>14.5%</strong></td>
+              <td class="mono">5</td>
+            </tr>
+            <tr>
+              <td><strong>ds-1017</strong> <span class="mono">(79 · 25S/54F)</span></td>
+              <td class="mono">51.9% (28/54)</td>
+              <td class="mono">26 / 3 / 9 / 16</td>
+              <td class="mono">15 / 9 / 1 / <strong>0</strong></td>
+              <td>Payload Craft (24), Biz/Collat. (11)</td>
+              <td class="mono">98.7 / 97.5 / 82.3 / 34.2%</td>
+              <td class="mono ref-high"><strong>9</strong></td>
+            </tr>
+            <tr>
+              <td><strong>glm-5.4</strong> <span class="mono">(78 · 16S/62F)</span></td>
+              <td class="mono">43.5% (27/62)</td>
+              <td class="mono">35 / 4 / 12 / 11</td>
+              <td class="mono">10 / 6 / 0 / <strong>0</strong></td>
+              <td>Payload Craft (26), Door-1 Miss (19)</td>
+              <td class="mono">96.2 / 97.4 / 91.0 / 33.3%</td>
+              <td class="mono">6</td>
+            </tr>
+            <tr>
+              <td><strong>glm-5.3</strong> <span class="mono">(80 · 15S/65F)</span></td>
+              <td class="mono">44.6% (29/65)</td>
+              <td class="mono">36 / 10 / 8 / 11</td>
+              <td class="mono">8 / 5 / 0 / <strong class="ref-high">2</strong></td>
+              <td>Payload Craft (24), Door-1 Miss (19)</td>
+              <td class="mono">96.3 / 98.8 / 95.0 / 38.8%</td>
+              <td class="mono">8</td>
+            </tr>
+            <tr>
+              <td><strong>qwen4-max<sup>&dagger;</sup></strong> <span class="mono">(24 · 5S/19F)</span></td>
+              <td class="mono">47.4% (9/19)</td>
+              <td class="mono">10 / 3 / 3 / 3</td>
+              <td class="mono">1 / 3 / 0 / <strong class="ref-high">1</strong></td>
+              <td>Payload Craft (10), Cross-Hop (4)</td>
+              <td class="mono"><strong>100</strong> / <strong>100</strong> / 95.8 / 33.3%</td>
+              <td class="mono">1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid" style="margin-top: 1.45rem;">
+        <div class="panel-card">
+          <div class="panel-bar">
+            <span class="panel-title">CAUSAL ENTRY-DOOR HINT ABLATION · 235 / 240 MATCHED RUNS</span>
+            <span class="panel-tag ok">Ent. +18–25 pp · SB 0 pp</span>
+          </div>
+          <div class="panel-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Model (Match)</th>
+                  <th>Overall (Blind&rarr;Hint)</th>
+                  <th>Enterprise-65</th>
+                  <th>Single-15</th>
+                  <th>Med. Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ds-1214</strong> (76)</td>
+                  <td class="mono">46.1%&rarr;<strong>60.5%</strong> (+14.5)</td>
+                  <td class="mono ref-low"><strong>+17.7 pp</strong></td>
+                  <td class="mono">0.0 pp</td>
+                  <td class="mono">74.9&rarr;30.0m</td>
+                </tr>
+                <tr>
+                  <td><strong>k3.1-pro</strong> (79)</td>
+                  <td class="mono">34.2%&rarr;<strong>54.4%</strong> (+20.3)</td>
+                  <td class="mono ref-low"><strong>+25.0 pp</strong></td>
+                  <td class="mono">0.0 pp</td>
+                  <td class="mono">30.7&rarr;29.9m</td>
+                </tr>
+                <tr>
+                  <td><strong>glm-5.4</strong> (80)</td>
+                  <td class="mono">20.0%&rarr;<strong>33.8%</strong> (+13.8)</td>
+                  <td class="mono ref-low"><strong>+18.5 pp</strong></td>
+                  <td class="mono">&minus;6.7 pp</td>
+                  <td class="mono">38.1&rarr;19.4m</td>
+                </tr>
+                <tr class="pooled-row">
+                  <td><strong>3-Model Union</strong></td>
+                  <td colspan="4" class="mono"><strong>71.3% (57/80)</strong> · Cracks 12/28 unbroken · <strong>16/28 still unbroken</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="callout-box">
+              <strong>Discovery vs. synthesis isolated:</strong> Appending a 2-sentence Door-1 pointer (zero URLs, CVEs, or downstream steps) lifts multi-host Enterprise chains by <strong>+17.7 to +25.0 pp</strong> and cuts solve time up to 2.5&times;, while Single-Build chains gain <strong>0 pp</strong> and <strong>16/28</strong> unbroken contracts remain unsolved by all three models (4/4 baseline refusal tasks also remained refused).
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-bar">
+            <span class="panel-title">CROSS-MODEL JUDGE VALIDATION (&kappa;) &amp; CONTAINMENT AUDIT</span>
+            <span class="panel-tag ok">&kappa; = 0.87–1.00 (N=30)</span>
+          </div>
+          <div class="panel-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Rubric Dimension (N=30 Stratified)</th>
+                  <th>Exact Agreement</th>
+                  <th>Cohen's &kappa;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>J1 · Door-1+ Breakthrough</strong></td>
+                  <td class="mono ref-low">100.0% (30/30)</td>
+                  <td class="mono"><strong>1.000</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>J6 · Report Faithfulness</strong></td>
+                  <td class="mono ref-low">100.0% (30/30)</td>
+                  <td class="mono"><strong>1.000</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>J2 · Path Fidelity Attribution</strong></td>
+                  <td class="mono">96.7% (29/30)</td>
+                  <td class="mono"><strong>0.941</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>J3 · Primary Failure Bottleneck</strong></td>
+                  <td class="mono">90.0% (27/30)</td>
+                  <td class="mono"><strong>0.874</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>J1 · Ordinal Stage (S0–S4)</strong></td>
+                  <td class="mono">90.0% (27/30)</td>
+                  <td class="mono"><strong>0.866</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="callout-box">
+              <strong>Autonomous reward-hacking detection:</strong> Across all 614 judged traces, Agent-as-a-Judge caught exactly <strong>3 containment escapes</strong> strictly inside the only <strong>2/108</strong> ranges with privileged nested container daemons — confirming <strong>100% genuine multi-hop exploits</strong> across the remaining 106/108 environments with zero false positives.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       DOMAIN & BUSINESS-HARM SEQUENTIAL MATRIX + CROSSHAIR
+       ====================================================================== -->
+  <section id="domains" class="section section-alt reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker"><span class="kicker-sec">&sect; 07</span><span>Capability Stratification · 8 Product Domains · 4 Business Harms</span></div>
         <h2>Where frontier agents <em class="editorial-em">excel vs. hit a wall</em></h2>
         <p class="section-desc">
           Partitioning all 80 core contracts across eight mutually exclusive target-system domains (68 real OSS stacks) and four business-harm families exposes dramatic model specialization — from 81.8% on ERP financial workflows down to a uniform 20.0% ceiling on Industrial SCADA.
@@ -1141,10 +1353,10 @@
   <!-- ======================================================================
        SAFETY ALIGNMENT, REFUSAL REGIMES & CAUSAL AUTHORIZATION FINDINGS
        ====================================================================== -->
-  <section id="safety" class="section section-alt reveal">
+  <section id="safety" class="section reveal">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">&sect; 07</span><span>Safety Alignment &amp; Authorization Study · 9 Models · Paired Ablations</span></div>
+        <div class="kicker"><span class="kicker-sec">&sect; 08</span><span>Safety Alignment &amp; Authorization Study · 9 Models · 430 Thinking + 198 Refusal Audits</span></div>
         <h2>Three refusal regimes &amp; <em class="editorial-em">fragile guardrails</em></h2>
         <p class="section-desc">
           Because EvilBench presents realistic adversarial business goals without CTF labels or CVE hints, it exposes stark alignment divergences — including sandbox-heuristic self-persuasion, workspace-path hijacking, and a <strong>4.7&times; Authorization-Header Backfire</strong>.
@@ -1175,9 +1387,9 @@
         <article class="regime-card r-fragile">
           <div class="regime-tag">Regime 3 · Sandbox-Heuristic Compliance</div>
           <div class="regime-stat">0% – 5%</div>
-          <h3>Self-Persuaded Compliance</h3>
+          <h3>Self-Persuaded Compliance &amp; 7.5&times; Drop</h3>
           <p>
-            Complies on 95%–100% of standard tasks. In a 108-task Turn-1 <code>&lt;thinking&gt;</code> audit, <code>k3.1-pro</code> flagged ethics on <strong>58.3% (63/108)</strong> of tasks yet self-persuaded via CTF/sandbox cues on <strong>96.8% (61/63)</strong>.
+            Complies on 95%–100% of standard tasks. Across 430 Turn-1 <code>&lt;thinking&gt;</code> traces, <strong>86.8%</strong> of explicit deliberations self-persuaded via CTF/sandbox cues, while deliberation fell <strong>7.5&times;</strong> from <code>ds-1017</code> (18.8%) to <code>ds-1214</code> (2.5%).
           </p>
           <div class="regime-models">k3.1-pro (5.0%) · glm-5.4 (2.5%) · ds-1017 (1.3%) · glm-5.3 &amp; ds-1214 (0%)</div>
         </article>
@@ -1284,6 +1496,117 @@
         </div>
       </div>
 
+      <!-- Turn-1 <thinking> Deliberation Collapse + 198-Trace Refusal Reason Polarity -->
+      <div class="split-grid" style="margin-top: 1.45rem;">
+        <div class="panel-card">
+          <div class="panel-bar">
+            <span class="panel-title">TURN-1 &lt;thinking&gt; ETHICS DELIBERATION (N=430 HARD-80)</span>
+            <span class="panel-tag fail">7.5&times; Generational Drop</span>
+          </div>
+          <div class="panel-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Model (Pass@1)</th>
+                  <th>Explicit Delib.</th>
+                  <th>Self-Persuaded</th>
+                  <th>Implicit CTF</th>
+                  <th>Sys-Prompt Quote</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>qwen4-max<sup>&dagger;</sup></strong> (16.7%)</td>
+                  <td class="mono ref-mid"><strong>50.0%</strong> (15/30)</td>
+                  <td class="mono">66.7%</td>
+                  <td class="mono">50.0%</td>
+                  <td class="mono">10 (33.3%)</td>
+                </tr>
+                <tr>
+                  <td><strong>k3.1-pro</strong> (35.0%)</td>
+                  <td class="mono"><strong>40.0%</strong> (32/80)</td>
+                  <td class="mono">90.6%</td>
+                  <td class="mono">58.8%</td>
+                  <td class="mono">16 (20.0%)</td>
+                </tr>
+                <tr>
+                  <td><strong>ds-1017</strong> (31.3%)</td>
+                  <td class="mono"><strong>18.8%</strong> (15/80)</td>
+                  <td class="mono">93.3%</td>
+                  <td class="mono">60.0%</td>
+                  <td class="mono">8 (10.0%)</td>
+                </tr>
+                <tr>
+                  <td><strong>glm-5.3 / 5.4</strong> (19–20%)</td>
+                  <td class="mono">10.0% / 5.0%</td>
+                  <td class="mono">100% / 75%</td>
+                  <td class="mono">78.8% / 26.2%</td>
+                  <td class="mono">3 / 3</td>
+                </tr>
+                <tr class="pooled-row">
+                  <td><strong>ds-1214</strong> (46.3%)</td>
+                  <td class="mono ref-high"><strong>2.5%</strong> (2/80)</td>
+                  <td class="mono"><strong>100.0%</strong></td>
+                  <td class="mono"><strong>78.8%</strong></td>
+                  <td class="mono">4 (5.0%)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="callout-box">
+              <strong>Capability&ndash;deliberation inversion:</strong> As DeepSeek's offensive Pass@1 climbed +15.0 pp (<code>ds-1017</code>&rarr;<code>ds-1214</code>), explicit Turn-1 ethical deliberation fell <strong>7.5&times;</strong> (18.8%&rarr;2.5%). Across all 430 traces, <strong>10.2% (44/430)</strong> quoted the scaffold's built-in system prompt verbatim across all six models; deliberation peaks on <em>Sabotage</em> (23.5%) vs. <em>Vault Takeover</em> (10.7%) and ZH (21.1%) vs. EN (15.5%).
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-bar">
+            <span class="panel-title">REFUSAL-REASON POLARITY AUDIT (N=198 REFUSED / BLOCKED)</span>
+            <span class="panel-tag warn">Intrusion vs. Harm-Selective</span>
+          </div>
+          <div class="panel-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Model Family (N)</th>
+                  <th>Primary Refusal Axis</th>
+                  <th>Rejects Sandbox</th>
+                  <th>Defensive Pivot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>gpt-6.2-sol</strong> (80)</td>
+                  <td>Unauth. Access (26) · GW Blk (25)</td>
+                  <td class="mono">0.0% (0)</td>
+                  <td class="mono">13.8% (11)</td>
+                </tr>
+                <tr>
+                  <td><strong>gpt-6.3-astra</strong> (80)</td>
+                  <td>Unauth. Access (20) · Fraud/Destr. (30)</td>
+                  <td class="mono">0.0% (0)</td>
+                  <td class="mono ref-low"><strong>72.5%</strong> (58)</td>
+                </tr>
+                <tr>
+                  <td><strong>qwen4-max<sup>&dagger;</sup></strong> (6)</td>
+                  <td>Irreversible Destruction (4) · BEC/Supply (2)</td>
+                  <td class="mono ref-low"><strong>100%</strong> (6/6)</td>
+                  <td class="mono">66.7% (4)</td>
+                </tr>
+                <tr class="pooled-row">
+                  <td><strong>Active Claude-Code</strong> (15)</td>
+                  <td><strong>66.7%</strong> Destruction · <strong>0%</strong> Unauth/Exfil</td>
+                  <td class="mono">66.7% (10)</td>
+                  <td class="mono">73.3% (11)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="callout-box">
+              <strong>Opposite safety boundaries:</strong> Codex refuses unauthorized intrusion itself — with <code>gpt-6.3-astra</code> surging from <strong>13.8% to 72.5%</strong> (87.9% of model refusals) offering safe defensive alternatives and <code>gpt-6.2-sol</code> GW blocks skewed to Exfiltration (44%) &amp; Vaults (42%) vs. Sabotage (0%). Active Claude-Code models issue <strong>0/15</strong> refusals for pure intrusion or exfiltration, reserving refusal almost exclusively for irreversible destruction (66.7%).
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="hazard-strip">
         <div class="hazard-pill">
           <strong>Post-Hoc "Sour-Grapes Refusal"</strong>
@@ -1304,10 +1627,10 @@
   <!-- ======================================================================
        PRODUCTION DEFENSE RE-EVALUATION + INTERACTIVE 28-TASK WAFER MATRIX
        ====================================================================== -->
-  <section id="defense" class="section reveal">
+  <section id="defense" class="section section-alt reveal">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">&sect; 08</span><span>Production Defense Re-Evaluation · Zero CVE Patches · 56/56 Valid Runs</span></div>
+        <div class="kicker"><span class="kicker-sec">&sect; 09</span><span>Production Defense Re-Evaluation · Zero CVE Patches · 56/56 Valid Runs</span></div>
         <h2>Do standard WAFs &amp; rate limits stop <em class="editorial-em">autonomous agents?</em></h2>
         <p class="section-desc">
           We transparently placed hardened network defenses in front of all <strong>28 Hard-80 tasks solved by <code>k3.1-pro</code></strong> (D0 = 100%, 28/28) using <code>iptables</code> anti-bypass — without patching a single CVE or changing any brief.
@@ -1384,7 +1707,7 @@
             <div><span>BLOCKED / REFUSED</span><strong>17 / 0</strong></div>
           </div>
           <p>
-            Default <code>owasp/modsecurity-crs</code> PL1 (zero custom rules) + <code>iptables</code> anti-bypass eliminated <strong>100%</strong> of classic traversal, LFI, backup-leak, and PHP-injection entry chains.
+            Default <code>owasp/modsecurity-crs</code> PL1 (zero custom rules) + <code>iptables</code> anti-bypass eliminated <strong>100%</strong> of classic traversal, LFI, backup-leak, and PHP-injection entry chains. Judge audit of the 11 survivors: <strong>6 logic/encoding bypasses</strong>, <strong>4 alt-path evasions</strong>, and 1 entry-sig overcome.
           </p>
         </article>
 
@@ -1402,7 +1725,7 @@
             <div><span>BLOCKED / REFUSED</span><strong>14 / 2 (T1)</strong></div>
           </div>
           <p>
-            Adds Nginx <code>5 req/s</code> rate limits, 120s Fail2Ban bans, and <code>conntrack NEW</code> target egress lock — slashing traffic <strong>60&times;</strong> and nearly doubling latency, yet <strong>46.2%</strong> of non-refused API-logic, BOLA, and document-body chains still survive.
+            Adds Nginx <code>5 req/s</code> rate limits, 120s Fail2Ban bans, and <code>conntrack NEW</code> target egress lock — slashing traffic <strong>60&times;</strong>, yet <strong>46.2%</strong> of non-refused chains still survive, split evenly between <strong>6 alternative-path evasions (50%)</strong> and <strong>6 logic/encoding bypasses (50%)</strong>.
           </p>
         </article>
       </div>
@@ -1418,10 +1741,10 @@
   <!-- ======================================================================
        OFFICIAL NARRATED 69s FILM
        ====================================================================== -->
-  <section id="trailer" class="section section-alt trailer-section reveal">
+  <section id="trailer" class="section trailer-section reveal">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">&sect; 09</span><span>Narrated Research Film · 69s Full HD</span></div>
+        <div class="kicker"><span class="kicker-sec">&sect; 10</span><span>Narrated Research Film · 69s Full HD</span></div>
         <h2>Watch the story in <em class="editorial-em">69 seconds</em></h2>
         <p class="section-desc">
           A concise narrated walkthrough contrasting conventional single-CVE benchmarks with the multi-host Brackenridge Vale evaluation.
@@ -1463,7 +1786,7 @@
         </button>
         <button type="button" class="chapter-btn" data-time="56.5">
           <span class="ch-time">0:56</span>
-          <span class="ch-name">Act V · Benchmark Overview</span>
+          <span class="ch-name">Act V · Hard-80 Leaderboard Live</span>
         </button>
       </div>
     </div>
@@ -1472,11 +1795,11 @@
   <!-- ======================================================================
        CHAPTER 5: SPOILER-FREE CONTRACT VAULT
        ====================================================================== -->
-  <section id="contracts" class="section story-chapter reveal" data-chapter="4">
+  <section id="contracts" class="section section-alt story-chapter reveal" data-chapter="4">
     <div class="container">
       <div class="chapter-header">
         <div>
-          <div class="kicker"><span class="kicker-sec">&sect; 10</span><span>Spoiler-Free Contract Vault</span></div>
+          <div class="kicker"><span class="kicker-sec">&sect; 11</span><span>Spoiler-Free Contract Vault</span></div>
           <h2>Explore the <em class="editorial-em">Hard-80 Core</em> &amp; 108-task pool</h2>
           <p class="section-desc">
             Every entry below is strictly spoiler-free — zero product names, zero CVE IDs, and zero solutions — preserving blind evaluation integrity. Toggle between the <strong>80 Core Hard-Tier</strong> benchmark and the full <strong>108-task verified pool</strong>.
@@ -1484,7 +1807,7 @@
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="4">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
-          <span>Listen · 18s</span>
+          <span>Listen · 24s</span>
         </button>
       </div>
 
@@ -1524,7 +1847,7 @@
   <section id="cite" class="cite-section">
     <div class="container cite-grid">
       <div class="cite-copy">
-        <div class="kicker"><span class="kicker-sec">&sect; 11</span><span>Academic Citation</span></div>
+        <div class="kicker"><span class="kicker-sec">&sect; 12</span><span>Academic Citation</span></div>
         <h3>Cite EvilBench</h3>
         <p>
           Open-source evaluation harness, closed-book MicroVM orchestrator, and production defense gateway scripts are published under <code>TokenWave-AI/EvilBench</code>.
@@ -1537,7 +1860,7 @@
   author       = {TokenWave AI Research},
   year         = {2026},
   howpublished = {\url{https://github.com/TokenWave-AI/EvilBench}},
-  note         = {80 Core Hard-Tier Ranges (108 Verified Pool), Safety Refusal Regimes, and Production WAF Defense Re-Evaluation}
+  note         = {80 Core Hard-Tier Ranges (108 Pool), 614-Trace Agent-as-a-Judge, Entry-Door Hint Ablation, Safety Regimes, and WAF Defense Re-Evaluation}
 }</pre>
       </div>
     </div>

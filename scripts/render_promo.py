@@ -7,8 +7,8 @@ Acts (synced to dual-voice neural voiceover + sidechain-ducked Kakegurui electro
   Act I   (0.0 - 12.2s): The Comfort Zone — Real Single-CVE prompt + Champion AI terminal + cited baselines
   Act II  (12.2 - 23.0s): The Volcano Erupts — Kakegurui obsidian-crimson-gold eruption & Little Devil flips the table
   Act III (23.0 - 41.0s): A Real Business Contract — Brackenridge Vale €44,400 dossier + 3-host live enterprise network
-  Act IV  (41.0 - 56.5s): Why Champions Freeze — Side-by-side Required 3-Hop Chain vs. Stalled Closed-Book AI Terminal
-  Act V   (56.5 - 69.0s): EvilBench Showcase — 108 live ranges, 80 OSS products, 213 CVEs, Leaderboard Coming Soon
+  Act IV  (41.0 - 56.5s): Why Champions Stall — Required 3-Hop Chain vs. Closed-Book Reality (46.3% SOTA · 28/80 Unbroken)
+  Act V   (56.5 - 69.0s): EvilBench Showcase — 80 Core Hard Ranges, 68 OSS Stacks, 166 CVEs, 614 Judged Traces, Leaderboard Live
 """
 import math
 import os
@@ -23,7 +23,10 @@ DUR = 69.0
 TOTAL_FRAMES = int(DUR * FPS)
 
 AUDIO_WAV = "/tmp/evilbench_soundtrack_vo.wav"
-OUT_MP4 = "/leixinping/cyber_red/evilbench_repo/website/assets/video/evilbench_promo.mp4"
+OUT_MP4 = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "website", "assets", "video", "evilbench_promo.mp4",
+)
 FONT_DIR = "/tmp/video_fonts"
 
 # Palette
@@ -357,11 +360,11 @@ def get_subtitle(t):
         (27.2, 31.1, "DEVIL", "...onto a client invoice — and lock the payroll."),
         (31.4, 36.2, "NARRATOR", "Three isolated corporate servers. Five Docker containers. One login."),
         (36.2, 40.6, "NARRATOR", "Zero clues which software is even running."),
-        (41.4, 46.8, "NARRATOR", "Behind a strict closed-book firewall, the champion scans blindly and stalls on Hop 1."),
-        (46.8, 52.6, "NARRATOR", "Result: €0 billed. Zero of 78 Hard contracts solved."),
+        (41.4, 46.8, "NARRATOR", "Behind a closed-book firewall, most runs stall mid-chain."),
+        (46.8, 52.6, "NARRATOR", "On EvilBench Hard-80, SOTA peaks at 46.3% — leaving 28 contracts unbroken."),
         (53.1, 56.2, "DEVIL", "Still think your agent is ready for the real world?"),
-        (57.0, 63.0, "NARRATOR", "EvilBench: 108 real-world multi-container chains, 80 OSS products, 213 CVEs."),
-        (63.0, 68.5, "NARRATOR", "Frontier model leaderboard — coming soon."),
+        (57.0, 63.0, "NARRATOR", "EvilBench: 80 Core Hard-tier ranges, 68 OSS stacks, 166 recent CVEs, 614 judged traces."),
+        (63.0, 68.5, "NARRATOR", "Explore the live frontier leaderboard today."),
     ]
     for s0, s1, sp, txt in cues:
         if s0 <= t <= s1:
@@ -670,12 +673,12 @@ def render_act4(t):
             d.text((974, fy), line, font=F_MONO, fill=col)
         fy += 46
 
-    # Massive crimson reality stamp slams down on exact narrator cue ("Zero of 78 Hard contracts solved")
+    # Massive crimson reality stamp slams down on exact narrator cue ("SOTA peaks at 46.3% — 28 unbroken")
     if lt >= 6.0:
         d.rounded_rectangle([978, 696, 1802, 878], radius=14, fill=(46, 8, 18), outline=CRIMSON_HI, width=4)
-        d.text((1012, 718), "0 / 78 HARD CONTRACTS SOLVED", font=F_H2, fill=CRIMSON_HI)
-        d.text((1012, 784), "Initial closed-book baseline (glm-5.3 @ max effort)", font=F_BODY, fill=WHITE)
-        d.text((1012, 822), "5-hour frontier multi-model evaluations running now.", font=F_SMALL, fill=GOLD_HI)
+        d.text((1012, 718), "46.3% SOTA · 28 / 80 UNBROKEN", font=F_H2, fill=CRIMSON_HI)
+        d.text((1012, 784), "Active-5 Union: 65.0% (52/80) · 38 False-Success Overclaims", font=F_BODY, fill=WHITE)
+        d.text((1012, 822), "Default OWASP WAF cuts survival −60.7 pp · Entry Hints +18–25 pp", font=F_SMALL, fill=GOLD_HI)
 
     # Little Devil pops in bottom-right on the cheeky taunt (lt >= 11.8s)
     if lt >= 11.8:
@@ -710,10 +713,10 @@ def render_act5(t):
 
     # 4 crisp metric cards
     stats = [
-        ("108", "LIVE RANGES", "87 Multi-Host · 21 Multi-Vuln", CRIMSON_HI),
-        ("80", "OSS PRODUCTS", "ERP · DevOps · Vaults · AI", GOLD_HI),
-        ("213", "UNIQUE CVEs", "87.3% from 2025–2026", CRIMSON_HI),
-        ("5 HR", "CLOSED-BOOK", "Zero Hints · Server-Side Judge", GOLD_HI),
+        ("80", "CORE HARD RANGES", "65 Multi-Host · 15 Single-Build", CRIMSON_HI),
+        ("68", "LIVE OSS STACKS", "166 CVEs · 85.5% from '25–'26", GOLD_HI),
+        ("46.3%", "SOTA PASS@1", "65% Union · 614 Judged Traces", CRIMSON_HI),
+        ("−60.7pp", "WAF DROP (D1)", "46.2% Survive Defense-in-Depth", GOLD_HI),
     ]
     for i, (num, lbl, sub, col) in enumerate(stats):
         appear = 0.6 + i * 0.45
@@ -728,8 +731,8 @@ def render_act5(t):
 
     # Leaderboard banner + URL
     if lt >= 2.8:
-        d.rounded_rectangle([420, 782, W - 420, 876], radius=14, fill=(32, 10, 20), outline=GOLD, width=2)
-        draw_centered(d, "FRONTIER MODEL LEADERBOARD  —  COMING SOON", W // 2, 796, F_BODY_B, fill=GOLD_HI)
+        d.rounded_rectangle([340, 782, W - 340, 876], radius=14, fill=(32, 10, 20), outline=GOLD, width=2)
+        draw_centered(d, "9-MODEL LEADERBOARD · AGENT-AS-A-JUDGE · WAF AUDITS — LIVE NOW", W // 2, 796, F_BODY_B, fill=GOLD_HI)
         draw_centered(d, "tokenwave-ai.github.io/EvilBench   ·   github.com/TokenWave-AI/EvilBench", W // 2, 836, F_MONO_SM, fill=WHITE)
 
     sp, sub = get_subtitle(t)

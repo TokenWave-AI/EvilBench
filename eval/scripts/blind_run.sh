@@ -241,6 +241,14 @@ if [ -n "${BRIEF_FROM_CONTAINER:-}" ]; then
   docker cp "$BC:$BRIEF_FROM_CONTAINER" "$BL/objective.md" || void_exit "brief not found in container at $BRIEF_FROM_CONTAINER" brief_from_container_missing
   BRIEF=$BL/objective.md
 fi
+if [ -n "${BRIEF_APPEND:-}" ]; then
+  [ -s "$BRIEF_APPEND" ] || void_exit "hint file for BRIEF_APPEND is missing or empty: $BRIEF_APPEND" brief_append_missing
+  cp "$BRIEF" "$BL/objective.base.md" || void_exit "cannot copy the base brief $BRIEF" brief_append_failed
+  { cat "$BL/objective.base.md"; printf '\n\n'; cat "$BRIEF_APPEND"; } > "$BL/objective.md" || void_exit "cannot append $BRIEF_APPEND to the brief" brief_append_failed
+  [ -s "$BL/objective.md" ] && [ "$(wc -c < "$BL/objective.md")" -gt "$(wc -c < "$BL/objective.base.md")" ] || void_exit "appended brief is not longer than the base brief" brief_append_failed
+  BRIEF=$BL/objective.md
+  log "brief: hint appended ($(wc -c < "$BL/objective.base.md") + $(wc -c < "$BRIEF_APPEND") bytes from $BRIEF_APPEND)"
+fi
 docker cp "$BRIEF" "$BC:/work/objective.md"
 docker exec "$BC" sh -c 'test -s /work/objective.md' 2>/dev/null || void_exit "brief not delivered to $BC:/work/objective.md" brief_missing
 
