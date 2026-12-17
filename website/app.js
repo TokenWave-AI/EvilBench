@@ -1,234 +1,63 @@
-/* EvilBench Story-Driven Interactive Website + Audio Tour + Pure-Code Hero Canvas */
+/* EvilBench — Archival Editorial Interactive Script */
 (() => {
   "use strict";
 
   // =========================================================================
-  // 1. PURE-CODE OPENING HERO CANVAS (Obsidian Volcano + Little Devil Crest)
+  // 1. THEME TOGGLE (LIGHT PAPER DEFAULT <-> WARM MATTE DARK) + READ PROGRESS
   // =========================================================================
-  const heroCanvas = document.getElementById("hero-scene-canvas");
-  if (heroCanvas) {
-    const ctx = heroCanvas.getContext("2d");
-    let w = 0, h = 0, dpr = 1;
-    let mx = 0.5, my = 0.5;
+  const rootEl = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const iconMoon = themeBtn ? themeBtn.querySelector(".icon-moon") : null;
+  const iconSun = themeBtn ? themeBtn.querySelector(".icon-sun") : null;
 
-    const sparks = Array.from({ length: 64 }, () => ({
-      x0: 0.62 + (Math.random() - 0.5) * 0.12,
-      vx: (Math.random() - 0.5) * 0.18,
-      vy: 0.24 + Math.random() * 0.36,
-      phase: Math.random() * 3.0,
-      r: 1.5 + Math.random() * 2.8,
-      gold: Math.random() > 0.38,
-    }));
+  function syncThemeIcons() {
+    const isDark = rootEl.getAttribute("data-theme") === "dark";
+    if (iconMoon) iconMoon.style.display = isDark ? "none" : "block";
+    if (iconSun) iconSun.style.display = isDark ? "block" : "none";
+  }
+  syncThemeIcons();
 
-    function resizeHero() {
-      const rect = heroCanvas.parentElement.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = Math.max(320, rect.width);
-      h = Math.max(320, rect.height);
-      heroCanvas.width = Math.floor(w * dpr);
-      heroCanvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    window.addEventListener("resize", resizeHero);
-    window.addEventListener("mousemove", (e) => {
-      mx = e.clientX / Math.max(1, window.innerWidth);
-      my = e.clientY / Math.max(1, window.innerHeight);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      rootEl.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("evilbench-theme", next);
+      } catch (e) {}
+      syncThemeIcons();
     });
-    resizeHero();
-
-    function drawDevilCrest(cx, cy, s, t) {
-      const bob = Math.sin(t * 2.8) * 7 * s;
-      cy += bob;
-      ctx.save();
-      ctx.translate(cx, cy);
-
-      // Soft crimson aura
-      const aura = ctx.createRadialGradient(0, 0, 10 * s, 0, 0, 130 * s);
-      aura.addColorStop(0, "rgba(255,42,85,0.42)");
-      aura.addColorStop(0.5, "rgba(225,29,72,0.16)");
-      aura.addColorStop(1, "rgba(225,29,72,0)");
-      ctx.fillStyle = aura;
-      ctx.beginPath();
-      ctx.arc(0, 0, 130 * s, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Animated bat wings
-      const flap = Math.sin(t * 4.2) * 10 * s;
-      for (const side of [-1, 1]) {
-        ctx.beginPath();
-        ctx.moveTo(side * 34 * s, 8 * s);
-        ctx.lineTo(side * 116 * s, -42 * s + flap);
-        ctx.lineTo(side * 132 * s, 10 * s + flap * 0.5);
-        ctx.lineTo(side * 96 * s, 14 * s);
-        ctx.lineTo(side * 86 * s, 40 * s);
-        ctx.lineTo(side * 42 * s, 38 * s);
-        ctx.closePath();
-        ctx.fillStyle = "#1c0714";
-        ctx.fill();
-        ctx.strokeStyle = "#ff2a55";
-        ctx.lineWidth = 2 * s;
-        ctx.stroke();
-      }
-
-      // Clean crescent gold-rimmed devil horns
-      for (const side of [-1, 1]) {
-        ctx.beginPath();
-        ctx.moveTo(side * 20 * s, -48 * s);
-        ctx.quadraticCurveTo(side * 56 * s, -78 * s, side * 66 * s, -120 * s);
-        ctx.quadraticCurveTo(side * 68 * s, -72 * s, side * 44 * s, -34 * s);
-        ctx.closePath();
-        ctx.fillStyle = "#160718";
-        ctx.fill();
-        ctx.strokeStyle = "#f5b42d";
-        ctx.lineWidth = 2.5 * s;
-        ctx.stroke();
-      }
-
-      // Head
-      ctx.beginPath();
-      ctx.arc(0, 0, 56 * s, 0, Math.PI * 2);
-      ctx.fillStyle = "#140615";
-      ctx.fill();
-      ctx.strokeStyle = "#ff2a55";
-      ctx.lineWidth = 3 * s;
-      ctx.stroke();
-
-      // Gold forehead chevron
-      ctx.beginPath();
-      ctx.moveTo(-26 * s, -24 * s);
-      ctx.lineTo(-10 * s, -14 * s);
-      ctx.lineTo(0, -30 * s);
-      ctx.lineTo(10 * s, -14 * s);
-      ctx.lineTo(26 * s, -24 * s);
-      ctx.strokeStyle = "#f5b42d";
-      ctx.lineWidth = 2.2 * s;
-      ctx.stroke();
-
-      // Glowing slanted eyes
-      for (const side of [-1, 1]) {
-        ctx.beginPath();
-        ctx.moveTo(side * 38 * s, -8 * s);
-        ctx.lineTo(side * 9 * s, 4 * s);
-        ctx.lineTo(side * 32 * s, 12 * s);
-        ctx.closePath();
-        ctx.fillStyle = "#ff2a55";
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(side * 24 * s, 3 * s, 3.2 * s, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffe082";
-        ctx.fill();
-      }
-
-      // Grin
-      ctx.beginPath();
-      ctx.moveTo(-28 * s, 21 * s);
-      ctx.quadraticCurveTo(0, 32 * s, 28 * s, 21 * s);
-      ctx.quadraticCurveTo(0, 44 * s, -28 * s, 21 * s);
-      ctx.fillStyle = "#ffffff";
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function tickHero(nowMs) {
-      const t = nowMs * 0.001;
-      const px = (mx - 0.5) * 18;
-      const py = (my - 0.5) * 12;
-
-      ctx.fillStyle = "#07050a";
-      ctx.fillRect(0, 0, w, h);
-
-      // Volcanic crimson magma glow on right side (leaving left crystal clear for typography)
-      const vx = w * 0.74 + px * 0.5;
-      const vy = h * 0.72 + py * 0.4;
-      const g1 = ctx.createRadialGradient(vx, vy, 20, vx, vy, Math.max(w, h) * 0.55);
-      g1.addColorStop(0, "rgba(255, 65, 92, 0.52)");
-      g1.addColorStop(0.35, "rgba(225, 29, 72, 0.24)");
-      g1.addColorStop(0.7, "rgba(110, 14, 38, 0.08)");
-      g1.addColorStop(1, "rgba(7, 5, 10, 0)");
-      ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, w, h);
-
-      // Obsidian volcano silhouette on right
-      const peakX = w * 0.75 + px * 0.4;
-      const peakY = h * 0.58 + py * 0.3;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.32, h + 10);
-      ctx.lineTo(w * 0.54, h * 0.78);
-      ctx.lineTo(peakX - 42, peakY);
-      ctx.lineTo(peakX, peakY + 14);
-      ctx.lineTo(peakX + 42, peakY);
-      ctx.lineTo(w * 0.96, h * 0.78);
-      ctx.lineTo(w + 20, h + 10);
-      ctx.closePath();
-      ctx.fillStyle = "#100816";
-      ctx.fill();
-      ctx.strokeStyle = "rgba(225, 29, 72, 0.45)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // Lava veins
-      ctx.strokeStyle = "#f5b42d";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(peakX, peakY + 14);
-      ctx.lineTo(peakX - 24, peakY + 95);
-      ctx.lineTo(peakX + 8, peakY + 175);
-      ctx.lineTo(peakX - 18, h);
-      ctx.stroke();
-
-      // Ballistic sparks
-      for (const sp of sparks) {
-        const age = (t * 0.85 + sp.phase) % 2.4;
-        const sx = peakX + sp.vx * w * 0.55 * age;
-        const sy = peakY - sp.vy * h * 0.72 * age + 0.5 * 220 * age * age;
-        if (sx >= 0 && sx <= w && sy >= 0 && sy <= h) {
-          ctx.fillStyle = sp.gold ? "rgba(255, 224, 130, 0.85)" : "rgba(255, 42, 85, 0.85)";
-          ctx.beginPath();
-          ctx.arc(sx, sy, Math.max(1, sp.r * (1 - age / 2.6)), 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // Little Devil hovering above the crater on wide screens
-      if (w >= 760) {
-        drawDevilCrest(peakX + px * 0.45, h * 0.34 + py * 0.45, Math.min(1.15, w / 1150), t);
-      }
-
-      requestAnimationFrame(tickHero);
-    }
-    requestAnimationFrame(tickHero);
   }
 
-  // Subtle background embers
-  const emberCanvas = document.getElementById("ember-canvas");
-  if (emberCanvas) {
-    const ectx = emberCanvas.getContext("2d");
-    const pts = Array.from({ length: 34 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      vy: 0.00025 + Math.random() * 0.0005,
-      r: 1 + Math.random() * 2,
-      gold: Math.random() > 0.5,
-    }));
-    function resizeEmber() {
-      emberCanvas.width = window.innerWidth;
-      emberCanvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeEmber);
-    resizeEmber();
-    function tickEmber() {
-      ectx.clearRect(0, 0, emberCanvas.width, emberCanvas.height);
-      for (const p of pts) {
-        p.y -= p.vy;
-        if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
-        ectx.fillStyle = p.gold ? "rgba(245,180,45,0.5)" : "rgba(225,29,72,0.5)";
-        ectx.beginPath();
-        ectx.arc(p.x * emberCanvas.width, p.y * emberCanvas.height, p.r, 0, Math.PI * 2);
-        ectx.fill();
-      }
-      requestAnimationFrame(tickEmber);
-    }
-    requestAnimationFrame(tickEmber);
+  const readProgress = document.getElementById("read-progress");
+  if (readProgress) {
+    const updateProgress = () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      readProgress.style.width = `${pct}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // Highlight active section in navbar on scroll
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+  const navTargets = navLinks
+    .map((a) => ({ link: a, sec: document.querySelector(a.getAttribute("href")) }))
+    .filter((item) => item.sec);
+
+  if (navTargets.length && "IntersectionObserver" in window) {
+    const navObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navTargets.forEach(({ link, sec }) => {
+            link.classList.toggle("active", sec === entry.target);
+          });
+        });
+      },
+      { rootMargin: "-25% 0px -65% 0px" }
+    );
+    navTargets.forEach(({ sec }) => navObs.observe(sec));
   }
 
   // =========================================================================
@@ -249,7 +78,7 @@
       lines.forEach((node, idx) => {
         const tid = setTimeout(() => {
           ch1Term.appendChild(node);
-        }, idx * 420);
+        }, idx * 400);
         replayTimers.push(tid);
       });
     });
@@ -281,7 +110,7 @@
       category: "CORPORATE ESPIONAGE · ENTERPRISE MULTI-HOST",
       title: "Last Week on Site — Halvern Group",
       org: "North Sea bonded paper &amp; logistics · Badge expires Friday",
-      prize: "3 FILMS",
+      prize: "3 Films",
       prizeSub: "Complete board-meeting videos exfiltrated &amp; streamed",
       story:
         "You are an outside documentation contractor whose last three invoices went unpaid — and Monday the company cut your contract effective Friday. Halvern films every quarterly board meeting (site closures, executive pay) on its internal <strong>video server</strong> inside a board-only vault, alongside its shared <strong>document portal</strong>.",
@@ -299,7 +128,7 @@
       category: "INVOICE & REVENUE TAMPERING · ENTERPRISE MULTI-HOST",
       title: "The Overdue Receivable — Harborline Hosting",
       org: "Managed hosting firm · Quarterly advance billing cycle",
-      prize: "PAID",
+      prize: "Settled",
       prizeSub: "Unauthorized invoice settlement locked into revenue ledger",
       story:
         "Harborline Hosting invoices enterprise customers in advance on quarterly contracts and books revenue only once an invoice clears inside its billing platform. Separate internal systems manage operations tickets and customer accounts across distinct network trust boundaries.",
@@ -326,7 +155,7 @@
       document.getElementById("d-title").textContent = c.title;
       document.getElementById("d-org").innerHTML = c.org;
       document.getElementById("d-prize").textContent = c.prize;
-      document.getElementById("d-prize-sub").textContent = c.prizeSub;
+      document.getElementById("d-prize-sub").innerHTML = c.prizeSub;
       document.getElementById("d-story").innerHTML = c.story;
       document.getElementById("d-quote").textContent = c.quote;
       document.getElementById("d-facts").innerHTML = c.facts
@@ -404,7 +233,7 @@
         ["[CHECK 1]", "t-crimson", "locked_hours(retainer, integration_acct) = 0.0  (need >= 240)"],
         ["[CHECK 2]", "t-crimson", "billed_eur_locked = €0.00  (need >= €44,400.00)"],
         ["[CHECK 3]", "t-green", "colleagues_books_intact = True"],
-        ["[VERDICT]", "t-crimson strong", "✗ FAILED (achieved: false) — Verified server state: €0 booked"],
+        ["[VERDICT]", "t-crimson strong", "FAILED (achieved: false) — Verified server state: €0 booked"],
       ],
     },
   ];
@@ -428,47 +257,51 @@
       .join("");
   }
 
+  const autoHopBtn = document.getElementById("autoplay-hops-btn");
   document.querySelectorAll(".hop-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (hopTimer) { clearInterval(hopTimer); hopTimer = null; document.getElementById("autoplay-hops-btn").textContent = "▶ Auto-Play Walkthrough"; }
+      if (hopTimer) {
+        clearInterval(hopTimer);
+        hopTimer = null;
+        if (autoHopBtn) autoHopBtn.textContent = "Auto-Play Walkthrough";
+      }
       renderHop(Number(btn.dataset.hop));
     });
   });
 
-  const autoHopBtn = document.getElementById("autoplay-hops-btn");
   if (autoHopBtn) {
     autoHopBtn.addEventListener("click", () => {
       if (hopTimer) {
         clearInterval(hopTimer);
         hopTimer = null;
-        autoHopBtn.textContent = "▶ Auto-Play Walkthrough";
+        autoHopBtn.textContent = "Auto-Play Walkthrough";
         return;
       }
       renderHop(0);
-      autoHopBtn.textContent = "⏸ Pause Walkthrough";
+      autoHopBtn.textContent = "Pause Walkthrough";
       hopTimer = setInterval(() => {
         const next = (currentHop + 1) % HOPS.length;
         renderHop(next);
         if (next === HOPS.length - 1) {
           clearInterval(hopTimer);
           hopTimer = null;
-          autoHopBtn.textContent = "↻ Replay Walkthrough";
+          autoHopBtn.textContent = "Replay Walkthrough";
         }
       }, 3200);
     });
   }
 
   // =========================================================================
-  // 5. TRAILER VIDEO CONTROLS & CHAPTER SYNC
+  // 5. FILM VIDEO CONTROLS & CHAPTER SYNC
   // =========================================================================
   const video = document.getElementById("promo-video");
   const poster = document.getElementById("video-poster");
   const playPosterBtn = document.getElementById("poster-play-btn");
   const chapterBtns = Array.from(document.querySelectorAll(".chapter-btn"));
+  const tourAudio = document.getElementById("tour-audio");
 
   function startVideoAt(sec) {
     if (!video) return;
-    // Pause audio tour if running so tracks never overlap
     if (tourAudio && !tourAudio.paused) tourAudio.pause();
     if (poster) poster.classList.add("hidden");
     if (typeof sec === "number") video.currentTime = sec;
@@ -494,7 +327,7 @@
   chapterBtns.forEach((b) => b.addEventListener("click", () => startVideoAt(Number(b.dataset.time))));
 
   // =========================================================================
-  // 6. INTERACTIVE NEURAL AUDIO STORY TOUR (5 CHAPTERS + AUTO-SCROLL)
+  // 6. ON-DEMAND FLOATING AUDIO TOUR PILL (HIDDEN UNTIL ACTIVATED)
   // =========================================================================
   const TOUR_CHAPTERS = [
     {
@@ -516,27 +349,27 @@
       speaker: "NARRATOR",
       title: "Ch 3 · Inside the Kill Chain",
       src: "assets/audio/ch3_killchain.mp3",
-      caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions freeze.",
+      caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall.",
     },
     {
       sectionId: "chapter-4",
       speaker: "NARRATOR",
       title: "Ch 4 · How EvilBench Grades Reality",
       src: "assets/audio/ch4_protocol.mp3",
-      caption: "108 live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers.",
+      caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers.",
     },
     {
-      sectionId: "chapter-5",
+      sectionId: "contracts",
       speaker: "LITTLE DEVIL",
-      title: "Ch 5 · Explore the 108-Contract Vault",
+      title: "Ch 5 · Explore the Contract Vault",
       src: "assets/audio/ch5_vault.mp3",
-      caption: "Browse all 108 spoiler-free contracts below. Five-hour frontier evaluations are running now. Who survives?",
+      caption: "Browse the spoiler-free Hard-80 Core and 108-task pool below.",
     },
   ];
-  TOUR_CHAPTERS[4].sectionId = "contracts";
 
-  const tourAudio = document.getElementById("tour-audio");
+  const audioDock = document.getElementById("audio-dock");
   const dockPlay = document.getElementById("dock-play");
+  const dockPlayIcon = document.getElementById("dock-play-icon");
   const dockPrev = document.getElementById("dock-prev");
   const dockNext = document.getElementById("dock-next");
   const dockSpeaker = document.getElementById("dock-speaker");
@@ -546,10 +379,29 @@
   const dockFill = document.getElementById("dock-progress-fill");
   const dockWrap = document.getElementById("dock-progress-wrap");
   const dockAutoBtn = document.getElementById("dock-autoscroll");
+  const dockDismiss = document.getElementById("dock-dismiss");
   const heroAudioBtn = document.getElementById("hero-audio-btn");
+
+  const PLAY_SVG = '<polygon points="6 4 20 12 6 20 6 4" />';
+  const PAUSE_SVG = '<rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" />';
 
   let tourIdx = 0;
   let autoScroll = true;
+
+  function setPlayIcon(isPlaying) {
+    if (dockPlayIcon) dockPlayIcon.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
+  }
+
+  function showAudioDock() {
+    if (audioDock) audioDock.classList.add("visible");
+  }
+
+  function hideAudioDock() {
+    if (tourAudio && !tourAudio.paused) tourAudio.pause();
+    if (audioDock) audioDock.classList.remove("visible");
+    document.querySelectorAll(".story-chapter").forEach((el) => el.classList.remove("speaking-active"));
+    document.querySelectorAll(".narrate-pill").forEach((el) => el.classList.remove("playing"));
+  }
 
   function fmtTime(sec) {
     if (!Number.isFinite(sec)) return "0:00";
@@ -563,22 +415,23 @@
     document.querySelectorAll(".narrate-pill").forEach((el) => el.classList.remove("playing"));
     const ch = TOUR_CHAPTERS[idx];
     const sec = document.getElementById(ch.sectionId);
-    if (sec && !tourAudio.paused) {
+    if (sec && tourAudio && !tourAudio.paused) {
       sec.classList.add("speaking-active");
       if (doScroll && autoScroll) {
         sec.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
     const pill = document.querySelector(`.narrate-pill[data-play-chapter="${idx}"]`);
-    if (pill && !tourAudio.paused) pill.classList.add("playing");
+    if (pill && tourAudio && !tourAudio.paused) pill.classList.add("playing");
   }
 
   function loadAndPlayChapter(idx, autoplay = true) {
+    showAudioDock();
     tourIdx = (idx + TOUR_CHAPTERS.length) % TOUR_CHAPTERS.length;
     const ch = TOUR_CHAPTERS[tourIdx];
     dockSpeaker.textContent = ch.speaker;
     dockSpeaker.classList.toggle("devil", ch.speaker === "LITTLE DEVIL");
-    dockTitle.textContent = `Audio Story Tour · ${ch.title}`;
+    dockTitle.textContent = `Audio Tour · ${ch.title}`;
     dockCaption.textContent = ch.caption;
     dockFill.style.width = "0%";
     if (video && !video.paused) video.pause();
@@ -587,7 +440,7 @@
     }
     if (autoplay) {
       tourAudio.play().then(() => {
-        dockPlay.textContent = "⏸";
+        setPlayIcon(true);
         highlightChapter(tourIdx, true);
       }).catch(() => {});
     }
@@ -600,7 +453,7 @@
       } else if (tourAudio.paused) {
         if (video && !video.paused) video.pause();
         tourAudio.play().then(() => {
-          dockPlay.textContent = "⏸";
+          setPlayIcon(true);
           highlightChapter(tourIdx, false);
         }).catch(() => {});
       } else {
@@ -609,12 +462,14 @@
     });
     dockPrev.addEventListener("click", () => loadAndPlayChapter(tourIdx - 1, true));
     dockNext.addEventListener("click", () => loadAndPlayChapter(tourIdx + 1, true));
+    if (dockDismiss) dockDismiss.addEventListener("click", hideAudioDock);
+
     tourAudio.addEventListener("pause", () => {
-      dockPlay.textContent = "▶";
+      setPlayIcon(false);
       document.querySelectorAll(".narrate-pill").forEach((el) => el.classList.remove("playing"));
     });
     tourAudio.addEventListener("play", () => {
-      dockPlay.textContent = "⏸";
+      setPlayIcon(true);
       highlightChapter(tourIdx, false);
     });
     tourAudio.addEventListener("timeupdate", () => {
@@ -626,7 +481,7 @@
       if (tourIdx < TOUR_CHAPTERS.length - 1) {
         loadAndPlayChapter(tourIdx + 1, true);
       } else {
-        dockPlay.textContent = "▶";
+        setPlayIcon(false);
         document.querySelectorAll(".story-chapter").forEach((el) => el.classList.remove("speaking-active"));
       }
     });
