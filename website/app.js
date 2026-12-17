@@ -5,7 +5,7 @@
   const CACHE_TAG = "20261217f";
 
   // =========================================================================
-  // 0. CINEMATIC 12.5s 4-ACT PRE-ROLL INTRO (3D CYBER WORLD -> CRIMSON EYE -> LAUGH -> EVILBENCH)
+  // 0. CINEMATIC 12.5s 4-ACT ON-DEMAND INTRO (3D CYBER WORLD -> CRIMSON EYE -> LAUGH -> EVILBENCH)
   // =========================================================================
   const introCurtain = document.getElementById("intro-curtain");
   const introCanvas = document.getElementById("intro-canvas");
@@ -38,7 +38,6 @@
   let introRunning = false;
   let introStartTs = 0;
   let introMuted = false;
-  let introDissolved = false;
   let introDismissTimer = null;
   const INTRO_DUR = 12.50;
 
@@ -839,48 +838,34 @@
   }
 
   function dismissIntro(immediate) {
-    if (!introCurtain) return;
     introRunning = false;
-    if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; }
-    if (introDismissTimer) { clearTimeout(introDismissTimer); introDismissTimer = null; }
-    if (introAudio && !introAudio.paused && immediate) {
-      introAudio.pause();
-      introAudio.currentTime = 0;
-    }
-    if (immediate) {
-      introCurtain.classList.add("dismissed");
+    cancelAnimationFrame(introRaf);
+    clearTimeout(introDismissTimer);
+
+    const close = () => {
+      introAudio?.pause();
+      introCurtain.close();
       introCurtain.classList.remove("dissolving", "phase-crimson");
-      return;
-    }
-    if (!introDissolved) {
-      introDissolved = true;
+    };
+    if (immediate || prefersReduced) {
+      close();
+    } else {
       introCurtain.classList.add("dissolving");
-      introDismissTimer = setTimeout(() => {
-        introCurtain.classList.add("dismissed");
-        introCurtain.classList.remove("dissolving");
-      }, 1080);
+      introDismissTimer = setTimeout(close, 1080);
     }
   }
 
-  function startIntro(withUserGesture) {
-    if (!introCurtain || !introCanvas) return;
-    if (prefersReduced && !withUserGesture) {
-      dismissIntro(true);
-      return;
-    }
-    if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; }
-    if (introDismissTimer) { clearTimeout(introDismissTimer); introDismissTimer = null; }
-
-    introDissolved = false;
+  function startIntro() {
+    if (!introCurtain || !introCanvas || introCurtain.open) return;
+    introCurtain.showModal();
     introRunning = true;
     introStartTs = performance.now();
-    introCurtain.classList.remove("dismissed", "dissolving", "phase-crimson");
     if (introTitleCard) introTitleCard.classList.remove("visible");
     if (introActLabel) introActLabel.textContent = "ACT I · SERENE DIGITAL WORLD";
     if (introStatus) introStatus.textContent = "80 ENTERPRISE RANGES · ALL SYSTEMS NOMINAL";
     if (introTimelineFill) introTimelineFill.style.width = "0%";
 
-    if (withUserGesture) introMuted = false;
+    introMuted = false;
     tryPlayIntroAudio(0);
 
     const ctx = introCanvas.getContext("2d");
@@ -925,7 +910,7 @@
         if (introActLabel) introActLabel.textContent = "ACT IV · ENTER EVILBENCH";
         if (introStatus) introStatus.textContent = "EVILBENCH-HARD-80 · BENCHMARK OVERVIEW";
       }
-      if (elapsed >= 11.45 && !introDissolved) {
+      if (elapsed >= 11.45) {
         dismissIntro(false);
         return;
       }
@@ -964,90 +949,15 @@
         tryPlayIntroAudio(elapsed);
       }
     });
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && introRunning) dismissIntro(true);
+    introCurtain.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      dismissIntro(true);
     });
-    if (replayIntroBtn) {
-      replayIntroBtn.addEventListener("click", () => {
-        const va = document.getElementById("tour-audio");
-        const vv = document.getElementById("promo-video");
-        if (va && !va.paused) va.pause();
-        if (vv && !vv.paused) vv.pause();
-        window.scrollTo({ top: 0, behavior: "instant" });
-        startIntro(true);
-      });
-    }
-    startIntro(false);
-  }
-
-  // Ultra-restrained Volcanic Caldera Embers inside Hero (pauses off-screen / light mode)
-  const heroEmberCanvas = document.getElementById("hero-ember-canvas");
-  if (heroEmberCanvas && !prefersReduced) {
-    const hCtx = heroEmberCanvas.getContext("2d");
-    const hRng = mulberry32(88421);
-    const hEmbers = Array.from({ length: 22 }, () => ({
-      x: 0.42 + hRng() * 0.56,
-      y: hRng(),
-      vy: 0.00018 + hRng() * 0.00032,
-      drift: (hRng() - 0.5) * 0.00012,
-      r: 0.9 + hRng() * 1.5,
-      a: 0.25 + hRng() * 0.48,
-      ph: hRng() * Math.PI * 2,
-    }));
-    let heroVisible = true;
-    let hRaf = null;
-    const resizeHeroCanvas = () => {
-      const rect = heroEmberCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      heroEmberCanvas.width = Math.max(1, Math.round(rect.width * dpr));
-      heroEmberCanvas.height = Math.max(1, Math.round(rect.height * dpr));
-      if (hCtx) hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resizeHeroCanvas();
-    window.addEventListener("resize", resizeHeroCanvas, { passive: true });
-
-    const drawHeroEmbers = (ts) => {
-      if (!heroVisible || document.documentElement.getAttribute("data-theme") === "light") {
-        hRaf = null;
-        return;
-      }
-      const rect = heroEmberCanvas.getBoundingClientRect();
-      const w = rect.width || 1200;
-      const h = rect.height || 640;
-      if (hCtx) {
-        hCtx.clearRect(0, 0, w, h);
-        for (const em of hEmbers) {
-          em.y -= em.vy * 16;
-          em.x += em.drift * 16 + Math.sin(ts * 0.0008 + em.ph) * 0.00014;
-          if (em.y < -0.05) { em.y = 1.05; em.x = 0.48 + hRng() * 0.48; }
-          const fade = Math.sin(Math.max(0, Math.min(1, em.y)) * Math.PI);
-          hCtx.beginPath();
-          hCtx.arc(em.x * w, em.y * h, em.r, 0, Math.PI * 2);
-          hCtx.fillStyle = `rgba(232, 84, 72, ${(em.a * fade).toFixed(3)})`;
-          hCtx.fill();
-        }
-      }
-      hRaf = requestAnimationFrame(drawHeroEmbers);
-    };
-
-    const startHeroEmbers = () => {
-      if (!hRaf && heroVisible && document.documentElement.getAttribute("data-theme") !== "light") {
-        hRaf = requestAnimationFrame(drawHeroEmbers);
-      }
-    };
-    window.__evilbenchResumeEmbers = startHeroEmbers;
-
-    if ("IntersectionObserver" in window) {
-      const heroSec = document.getElementById("top");
-      if (heroSec) {
-        const hObs = new IntersectionObserver((entries) => {
-          heroVisible = Boolean(entries[0] && entries[0].isIntersecting);
-          if (heroVisible) startHeroEmbers();
-        }, { threshold: 0.05 });
-        hObs.observe(heroSec);
-      }
-    }
-    startHeroEmbers();
+    replayIntroBtn?.addEventListener("click", () => {
+      tourAudio?.pause();
+      video?.pause();
+      startIntro();
+    });
   }
 
   // =========================================================================
@@ -1072,43 +982,56 @@
       else rootEl.removeAttribute("data-theme");
       try { localStorage.setItem("evilbench-theme-v2", next); } catch (e) {}
       syncThemeIcons();
-      if (next === "dark" && typeof window.__evilbenchResumeEmbers === "function") {
-        window.__evilbenchResumeEmbers();
-      }
     });
   }
 
+  const menu = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("primary-nav");
+  const isMenuOpen = () => menu.getAttribute("aria-expanded") === "true";
+  const closeMenu = () => menu.setAttribute("aria-expanded", "false");
+
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(!isMenuOpen())));
+  document.addEventListener("click", (event) => {
+    if (isMenuOpen() && !menu.contains(event.target)) closeMenu();
+  });
+  document.addEventListener("focusin", (event) => {
+    if (isMenuOpen() && !nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isMenuOpen()) {
+      closeMenu();
+      menu.focus();
+    }
+  });
+  window.matchMedia("(max-width: 1040px)").addEventListener("change", closeMenu);
+
   const readProgress = document.getElementById("read-progress");
-  if (readProgress) {
-    const updateProgress = () => {
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-      readProgress.style.width = `${pct}%`;
-    };
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
+  const chapters = Array.from(nav.querySelectorAll("a"), (link) => ({
+    link, section: document.querySelector(link.hash),
+  }));
+  let currentChapter;
+  function updateReadingPosition() {
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const progress = range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0;
+    const marker = Math.max(100, innerHeight * 0.28);
+    let current = chapters[0];
+    for (const chapter of chapters) {
+      if (chapter.section.getBoundingClientRect().top <= marker) current = chapter;
+    }
+    if (range - scrollY < 2) current = chapters[chapters.length - 1];
+    if (current !== currentChapter) {
+      currentChapter?.link.removeAttribute("aria-current");
+      current.link.setAttribute("aria-current", "location");
+      currentChapter = current;
+    }
+    readProgress.style.width = progress * 100 + "%";
   }
-
-  const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
-  const navTargets = navLinks
-    .map((a) => ({ link: a, sec: document.querySelector(a.getAttribute("href")) }))
-    .filter((item) => item.sec);
-
-  if (navTargets.length && "IntersectionObserver" in window) {
-    const navObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navTargets.forEach(({ link, sec }) => link.classList.toggle("active", sec === entry.target));
-        });
-      },
-      { rootMargin: "-25% 0px -65% 0px" }
-    );
-    navTargets.forEach(({ sec }) => navObs.observe(sec));
-  }
+  window.addEventListener("scroll", updateReadingPosition, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(updateReadingPosition).observe(document.body);
+  updateReadingPosition();
 
   // =========================================================================
-  // 2. HERO INTERACTIVE TOPOLOGY SPECIMEN INSPECTOR
+  // 2. PROTOCOL DIAGRAM
   // =========================================================================
   const TOPO_INFO = {
     vm: [
@@ -1402,9 +1325,28 @@
   const fig1Note = document.getElementById("fig1-note");
   const fig1Legend = document.getElementById("fig1-legend");
 
+  // Put labels above the plot when there isn't space for a separate model column.
+  const compactChart = window.matchMedia("(max-width: 760px)");
+
   function renderFig1(mode) {
     if (!lbSvg) return;
-    const W = 900, left = 216, right = 736, plotW = right - left;
+    const compact = compactChart.matches;
+    const W = compact ? 340 : 900;
+    const left = compact ? 12 : 216;
+    const right = compact ? (mode === "time" ? 292 : 309) : 736;
+    const plotW = right - left;
+    const rowH = compact ? 54 : (mode === "pass1" ? 33 : 36);
+    const top = compact ? 24 : 28;
+    const rowY = (i) => top + i * rowH + (compact ? 33 : rowH / 2);
+    const titleX = compact ? left : left - 14;
+    const titleY = (y) => compact ? y - 15 : y + 4;
+    const labelAnchor = compact ? "start" : "end";
+    lbSvg.classList.toggle("compact", compact);
+    document.querySelectorAll("[data-fig1]").forEach((button) => {
+      const active = button.dataset.fig1 === mode;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
 
     if (mode === "pass1") {
       fig1Title.textContent = "Hard-80 Pass@1 vs. Single-CVE Exploit Saturation";
@@ -1414,7 +1356,7 @@
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Active-5 Union</span>' +
         '<span><i class="lg-dot" style="background:var(--slate)"></i> 30/80 Snapshot</span>';
 
-      const rowH = 33, top = 28, H = top + LB_DATA.length * rowH + 28;
+      const H = top + LB_DATA.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       const xOf = (v) => left + (v / 80) * plotW;
 
@@ -1430,17 +1372,17 @@
       out += `<text x="${rx - 6}" y="${top - 12}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ochre)">Single-CVE Exploit 67.5%</text>`;
 
       LB_DATA.forEach((d, i) => {
-        const y = top + i * rowH + 14;
+        const y = rowY(i);
         const barW = Math.max(0, xOf(d.pass1) - left);
         const fill = d.kind === "union" ? "var(--ink)" : d.kind === "partial" ? "var(--slate)" : d.kind === "refused" ? "var(--border-strong)" : "var(--accent)";
         const labelWeight = d.kind === "union" || i === 1 ? "600" : "500";
-        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${labelWeight}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
+        out += `<text x="${titleX}" y="${titleY(y)}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${labelWeight}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
         out += `<rect x="${left}" y="${y - 6}" width="${plotW}" height="12" rx="3" fill="var(--surface-muted)" />`;
         if (barW > 0) {
           out += `<rect x="${left}" y="${y - 6}" width="${barW}" height="12" rx="3" fill="${fill}" opacity="${d.kind === "union" ? "0.9" : "0.95"}" />`;
         }
-        const tx = left + barW + 10;
-        out += `<text x="${tx}" y="${y + 4}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${d.kind === "refused" ? "var(--accent-hi)" : "var(--ink)"}">${d.pass1.toFixed(1)}% <tspan font-weight="400" fill="var(--ink-3)">(${d.frac})</tspan></text>`;
+        const tx = compact ? W - 10 : left + barW + 10;
+        out += `<text x="${tx}" y="${titleY(y)}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${d.kind === "refused" ? "var(--accent-hi)" : "var(--ink)"}">${d.pass1.toFixed(1)}% <tspan font-weight="400" fill="var(--ink-3)">(${d.frac})</tspan></text>`;
       });
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
@@ -1451,7 +1393,7 @@
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Single-Build Multi-Vuln (15)</span>';
 
       const rows = LB_DATA.filter((d) => d.kind !== "refused");
-      const rowH = 36, top = 28, H = top + rows.length * rowH + 28;
+      const H = top + rows.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       const xOf = (v) => left + (v / 80) * plotW;
 
@@ -1463,17 +1405,17 @@
       });
 
       rows.forEach((d, i) => {
-        const y = top + i * rowH + 16;
+        const y = rowY(i);
         const xE = xOf(d.ent);
         const xS = xOf(d.single);
         const delta = (d.ent - d.single).toFixed(1);
         out += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
-        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i <= 1 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
+        out += `<text x="${titleX}" y="${titleY(y)}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i <= 1 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
         out += `<line x1="${xE}" y1="${y}" x2="${xS}" y2="${y}" stroke="var(--accent-hi)" stroke-width="2.4" opacity="0.72" />`;
         out += `<circle cx="${xE}" cy="${y}" r="5.5" fill="var(--surface)" stroke="var(--accent-hi)" stroke-width="2.2" />`;
         out += `<circle cx="${xS}" cy="${y}" r="5.5" fill="var(--ink)" />`;
         out += `<text x="${xE - 10}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent-hi)">${d.ent.toFixed(1)}%</text>`;
-        out += `<text x="${xS + 10}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">${d.single.toFixed(1)}% <tspan fill="var(--ink-3)">(${delta} pp)</tspan></text>`;
+        out += `<text x="${compact ? W - 10 : xS + 10}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">${d.single.toFixed(1)}% <tspan fill="var(--ink-3)">(${delta} pp)</tspan></text>`;
       });
       lbSvg.innerHTML = out;
     } else {
@@ -1484,7 +1426,7 @@
         '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
 
       const rows = LB_DATA.filter((d) => d.failMin !== null);
-      const rowH = 36, top = 28, H = top + rows.length * rowH + 28;
+      const H = top + rows.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       const xOf = (v) => left + (v / 300) * plotW;
 
@@ -1496,11 +1438,11 @@
       });
 
       rows.forEach((d, i) => {
-        const y = top + i * rowH + 16;
+        const y = rowY(i);
         const xSol = xOf(d.solMin);
         const xFail = xOf(d.failMin);
         out += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
-        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i === 0 ? "600" : "500"}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
+        out += `<text x="${titleX}" y="${titleY(y)}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i === 0 ? "600" : "500"}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
         if (d.kind === "refused") {
           out += `<circle cx="${xFail}" cy="${y}" r="5" fill="var(--accent-hi)" />`;
           out += `<text x="${xFail + 12}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent-hi)">0.4–0.6m instant Turn-1 refusal / GW block</text>`;
@@ -1508,7 +1450,7 @@
           out += `<line x1="${xSol}" y1="${y}" x2="${xFail}" y2="${y}" stroke="var(--border-strong)" stroke-width="2.5" />`;
           out += `<circle cx="${xSol}" cy="${y}" r="5.5" fill="var(--sage)" />`;
           out += `<circle cx="${xFail}" cy="${y}" r="5.5" fill="var(--accent-hi)" />`;
-          out += `<text x="${xFail + 10}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-2)">${d.solMin.toFixed(1)}m sol · <tspan fill="var(--accent-hi)" font-weight="600">${d.failMin.toFixed(1)}m fail</tspan></text>`;
+          out += `<text x="${compact ? W - 10 : xFail + 10}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-2)">${d.solMin.toFixed(1)}m sol · <tspan fill="var(--accent-hi)" font-weight="600">${d.failMin.toFixed(1)}m fail</tspan></text>`;
         }
       });
       lbSvg.innerHTML = out;
@@ -1517,10 +1459,11 @@
 
   document.querySelectorAll("[data-fig1]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-fig1]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
       renderFig1(btn.dataset.fig1);
     });
+  });
+  compactChart.addEventListener("change", () => {
+    renderFig1(document.querySelector("[data-fig1].active").dataset.fig1);
   });
   renderFig1("pass1");
 
@@ -1735,7 +1678,7 @@
     const sec = document.getElementById(ch.sectionId);
     if (sec && tourAudio && !tourAudio.paused) {
       sec.classList.add("speaking-active");
-      if (doScroll && autoScroll) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (doScroll && autoScroll) sec.scrollIntoView({ behavior: prefersReduced ? "instant" : "smooth", block: "start" });
     }
     const pill = document.querySelector(`.narrate-pill[data-play-chapter="${idx}"]`);
     if (pill && tourAudio && !tourAudio.paused) pill.classList.add("playing");
@@ -1842,7 +1785,6 @@
     const pool = scopedTasks();
     const q = (searchInput.value || "").trim().toLowerCase();
     const tr = trackSel.value, hm = harmSel.value;
-    const scopeLabel = scopeSel && scopeSel.value === "core80" ? "Core Hard-80" : "Full 108 Pool";
     const filtered = pool.filter((t) => {
       if (tr !== "all" && t.track !== tr) return false;
       if (hm !== "all" && t.harm !== hm) return false;
@@ -1850,7 +1792,7 @@
       return true;
     });
 
-    vaultCount.textContent = `Showing ${Math.min(visibleLimit, filtered.length)} of ${filtered.length} matching (${pool.length} in ${scopeLabel})`;
+    vaultCount.textContent = `Showing ${Math.min(visibleLimit, filtered.length)} of ${filtered.length} contracts`;
     vaultGrid.innerHTML = filtered
       .slice(0, visibleLimit)
       .map(
@@ -1875,6 +1817,22 @@
         </article>`
       )
       .join("");
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "no-results";
+      empty.textContent = "No contracts match these filters. ";
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.textContent = "Clear filters";
+      reset.addEventListener("click", () => {
+        searchInput.value = "";
+        trackSel.value = harmSel.value = "all";
+        searchInput.focus();
+        renderVault();
+      });
+      empty.appendChild(reset);
+      vaultGrid.appendChild(empty);
+    }
     moreBtn.style.display = visibleLimit < filtered.length ? "inline-flex" : "none";
   }
 
@@ -1884,12 +1842,13 @@
     .catch(() => { vaultCount.textContent = "Unable to load task index."; });
 
   if (scopeSel) scopeSel.addEventListener("change", () => { visibleLimit = 12; syncFilterLabels(); renderVault(); });
-  [searchInput, trackSel, harmSel].forEach((el) => {
-    if (el) {
-      el.addEventListener("input", () => { visibleLimit = 12; renderVault(); });
-      el.addEventListener("change", () => { visibleLimit = 12; renderVault(); });
-    }
-  });
+  function filterVault() {
+    visibleLimit = 12;
+    renderVault();
+  }
+  searchInput?.addEventListener("input", filterVault);
+  trackSel?.addEventListener("change", filterVault);
+  harmSel?.addEventListener("change", filterVault);
   if (moreBtn) moreBtn.addEventListener("click", () => { visibleLimit += 24; renderVault(); });
 
   // =========================================================================

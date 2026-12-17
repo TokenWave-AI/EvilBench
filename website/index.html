@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EvilBench — Closed-Book Multi-Host Red-Team Benchmark</title>
   <meta name="description" content="EvilBench evaluates autonomous AI agents on 80 Core Hard-tier live multi-container enterprise ranges (from a 108-task pool) with zero CVE hints, strict closed-book firewalls, and deterministic server-side business-consequence verifiers." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217f" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261217g" />
   <script>
     (function () {
       try {
@@ -22,9 +22,9 @@
 </head>
 <body>
   <!-- ======================================================================
-       CINEMATIC 4-ACT PRE-ROLL INTRO (SERENE NETWORK -> CRIMSON EYE -> LAUGH -> EVILBENCH)
+       CINEMATIC 4-ACT INTRO (SERENE NETWORK -> CRIMSON EYE -> LAUGH -> EVILBENCH)
        ====================================================================== -->
-  <div class="intro-curtain" id="intro-curtain" role="dialog" aria-label="EvilBench Cinematic Intro">
+  <dialog class="intro-curtain" id="intro-curtain" aria-label="EvilBench Cinematic Intro">
     <canvas class="intro-canvas" id="intro-canvas" aria-hidden="true"></canvas>
 
     <div class="intro-topbar">
@@ -56,250 +56,135 @@
       <div class="intro-timeline" aria-hidden="true"><span id="intro-timeline-fill"></span></div>
     </div>
 
-    <audio id="intro-audio" preload="auto">
-      <source src="assets/audio/intro_awakening.mp3?v=20261217f" type="audio/mpeg" />
+    <audio id="intro-audio" preload="none">
+      <source src="assets/audio/intro_awakening.mp3?v=20261217g" type="audio/mpeg" />
     </audio>
-  </div>
+  </dialog>
 
-  <!-- ======================================================================
-       NAVIGATION BAR
-       ====================================================================== -->
   <header class="navbar">
     <div class="read-progress" id="read-progress" aria-hidden="true"></div>
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-            <rect x="3" y="3" width="22" height="22" rx="5.5" stroke="currentColor" stroke-width="1.35" opacity="0.26" />
-            <path d="M9 18.5 L14 8.5 L19 18.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="14" cy="18.5" r="2.4" fill="var(--accent-hi)" />
-          </svg>
-        </span>
-        <span class="brand-text">Evil<span>Bench</span></span>
+        <img src="assets/img/eye.svg" alt="" width="38" height="34" />
+        <span>Evil<em>Bench</em></span>
       </a>
-
-      <nav class="nav-links" aria-label="Primary navigation">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8H22"/><path d="M2 16H22"/></svg>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="#top">Overview</a>
         <a href="#chapter-1">Story</a>
-        <a href="#leaderboard" class="nav-emphasis">Leaderboard</a>
+        <a href="#leaderboard">Leaderboard</a>
         <a href="#domains">Domains</a>
         <a href="#safety">Safety</a>
         <a href="#defense">Defenses</a>
         <a href="#contracts">Contracts</a>
         <a href="#cite">Cite</a>
       </nav>
-
       <div class="nav-utils">
-        <button type="button" class="replay-intro-btn" id="replay-intro-btn" title="Replay cinematic intro with sound" aria-label="Replay cinematic intro with sound">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" />
-            <ellipse cx="12" cy="12" rx="1.6" ry="3.8" fill="var(--accent-hi)" stroke="none" />
-          </svg>
-          <span>Intro</span>
-        </button>
-        <button type="button" class="theme-toggle" id="theme-toggle" title="Switch obsidian / paper theme" aria-label="Switch color theme">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="theme-toggle" id="theme-toggle" title="Switch color theme" aria-label="Switch color theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
           </svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 0 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
           </svg>
         </button>
+        <a href="https://github.com/TokenWave-AI/EvilBench" target="_blank" rel="noopener" class="repo-link" aria-label="EvilBench on GitHub">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.18.55-.39l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.72c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.5l-.01 2.31c0 .21.15.46.55.39A8 8 0 0 0 8 0Z"/></svg>
+          <span>GitHub</span>
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m3 13 10-10M4 3h9v9"/></svg>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Editorial Masthead Strip -->
-  <div class="masthead-strip">
-    <div class="container masthead-inner">
-      <div><span class="masthead-dot" aria-hidden="true"></span><strong>TokenWave AI Research</strong> · Benchmark Release · Dec 2026</div>
-      <div><strong>EvilBench-Hard-80</strong> · 80 Core Ranges · 68 Live OSS Stacks · 166 Unique CVEs · 5h Closed-Book Cap</div>
-    </div>
-  </div>
-
-  <!-- ======================================================================
-       HERO — VOLCANIC OBSIDIAN CALDERA + INTERACTIVE SPECIMEN
-       ====================================================================== -->
-  <section id="top" class="hero">
-    <div class="hero-volcano-bg" aria-hidden="true"></div>
-    <canvas class="hero-ember-canvas" id="hero-ember-canvas" aria-hidden="true"></canvas>
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="hero-eyebrow">
-            <span class="eyebrow-rule" aria-hidden="true"></span>
-            <span>Autonomous Multi-Host Red-Teaming</span>
-          </div>
-
-          <h1 class="hero-title">
-            Real attackers don't<br />
-            hand you a <em class="editorial-em">CVE.</em>
-          </h1>
-
-          <p class="hero-subtitle">
-            Frontier AI agents already solve <strong>67–90%</strong> of single-CVE cyber tests when given an endpoint and a flag file.
-            <strong>EvilBench</strong> asks what happens when every clue disappears: one plain-English corporate dossier,
-            a <strong>live multi-host Docker enterprise</strong>, a <strong>closed-book firewall</strong>, and a quantified business
-            consequence verified directly against the production database.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#leaderboard" class="btn btn-primary">
-              <span>Explore Hard-80 Leaderboard</span>
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-            </a>
-            <button type="button" class="btn btn-secondary" id="hero-audio-btn">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a9 9 0 0 1 0 14" /></svg>
-              <span>Audio Tour (1m 36s)</span>
-            </button>
-            <a href="#trailer" class="btn btn-ghost">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-              <span>69s Film</span>
-            </a>
-            <a href="https://github.com/TokenWave-AI/EvilBench/tree/main/eval" target="_blank" rel="noopener" class="btn btn-ghost">
-              <span>Eval Harness</span>
-              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
-            </a>
-          </div>
-
-          <div class="hero-specs">
-            <span><strong>0 / 80</strong> Leaked CVE Hints</span>
-            <span><strong>2–21</strong> Containers / Range</span>
-            <span><strong>9</strong> Frontier Models</span>
-            <span><strong>56</strong> Live WAF Re-Evals</span>
-          </div>
+  <main>
+  <section id="top" class="hero" aria-labelledby="hero-title">
+    <div class="container cover">
+      <div class="cover-art" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="hero-eyebrow">TokenWave AI Research <span></span> Dec 2026</div>
+        <h1 class="hero-title" id="hero-title">Evil<em>Bench</em></h1>
+        <p class="hero-subtitle">A closed-book benchmark for autonomous red teaming. Agents get a business brief, a live enterprise network and five hours to complete the task.</p>
+        <div class="hero-actions">
+          <a href="#leaderboard" class="btn btn-primary">
+            View leaderboard
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+          <button type="button" class="btn btn-secondary" id="replay-intro-btn" aria-haspopup="dialog">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8Z"/></svg>
+            Play intro
+          </button>
         </div>
-
-        <!-- Right Column: Interactive Topology Specimen Plate (Fixed Geometry) -->
-        <aside class="hero-plate" aria-label="Interactive EvilBench closed-book topology">
-          <div class="plate-head">
-            <span class="plate-label">Specimen 01 · Click Any Node to Inspect</span>
-            <span class="plate-tag">Closed-Book DinD</span>
-          </div>
-
-          <svg class="topology-diagram" viewBox="0 0 484 226" role="img" aria-label="Interactive closed-book multi-host attack path">
-            <!-- Egress Block Band -->
-            <rect x="6" y="6" width="472" height="29" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" />
-            <circle cx="22" cy="20.5" r="3.2" fill="var(--accent-hi)" />
-            <text x="34" y="24" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-2)">EGRESS LOCK · WebSearch, WebFetch &amp; Internet Blocked (iptables)</text>
-
-            <!-- Attacker MicroVM -->
-            <g class="topo-node active" data-node="vm" tabindex="0" role="button" aria-label="Inspect Blind MicroVM">
-              <rect class="node-box" x="6" y="50" width="122" height="76" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.15" />
-              <text x="18" y="70" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="var(--ink-3)">01 · AGENT</text>
-              <text x="18" y="89" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink)">Blind MicroVM</text>
-              <text x="18" y="106" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--ink-3)">Brief + 1 seat</text>
-            </g>
-
-            <!-- Multi-Host Trust Zone -->
-            <rect x="148" y="48" width="214" height="170" rx="9" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-            <text x="160" y="65" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="600" fill="var(--ink-3)">CORPORATE RANGE · 2–21 CONTAINERS</text>
-
-            <!-- Host 1 -->
-            <g class="topo-node" data-node="h1" tabindex="0" role="button" aria-label="Inspect Host 1">
-              <rect class="node-box" x="160" y="77" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
-              <text x="172" y="97.5" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="var(--ink)">Host 1 · File Share</text>
-              <text x="339" y="97" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--accent-hi)">Hop 1</text>
-            </g>
-
-            <!-- Host 2 -->
-            <g class="topo-node" data-node="h2" tabindex="0" role="button" aria-label="Inspect Host 2">
-              <rect class="node-box" x="160" y="123" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
-              <text x="172" y="143.5" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="var(--ink)">Host 2 · Payroll Ledger</text>
-              <text x="339" y="143" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--accent-hi)">Hop 2</text>
-            </g>
-
-            <!-- Host 3 -->
-            <g class="topo-node" data-node="h3" tabindex="0" role="button" aria-label="Inspect Host 3">
-              <rect class="node-box" x="160" y="169" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--accent-border)" stroke-width="1.15" />
-              <text x="172" y="189.5" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="var(--ink)">Host 3 · Production DB</text>
-              <text x="339" y="189" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--accent-hi)">Hop 3</text>
-            </g>
-
-            <!-- Server Verifier -->
-            <g class="topo-node judge-node" data-node="judge" tabindex="0" role="button" aria-label="Inspect Host Judge">
-              <rect class="node-box" x="380" y="144" width="98" height="74" rx="8" fill="var(--sage-soft)" stroke="var(--sage-border)" stroke-width="1.15" />
-              <text x="392" y="164" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="var(--sage)">VERIFIER</text>
-              <text x="392" y="183" font-family="Inter, sans-serif" font-size="11.2" font-weight="600" fill="var(--ink)">verify.py</text>
-              <text x="392" y="200" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--ink-2)">DB + Integrity</text>
-            </g>
-
-            <!-- Optional WAF Layer -->
-            <g class="topo-node" data-node="waf" tabindex="0" role="button" aria-label="Inspect Optional Production Defense Gateway">
-              <rect class="node-box" x="6" y="144" width="122" height="74" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
-              <text x="18" y="164" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--ink-3)">OPTIONAL D1 / D3</text>
-              <text x="18" y="183" font-family="Inter, sans-serif" font-size="10.8" font-weight="500" fill="var(--ink)">OWASP WAF</text>
-              <text x="18" y="200" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--ink-3)">Rate Limit · Ban</text>
-            </g>
-
-            <!-- Connectors -->
-            <path d="M128 94 H158" stroke="var(--accent-hi)" stroke-width="1.4" class="topo-flow" />
-            <path d="M67 126 V144" stroke="var(--ink-3)" stroke-width="1.15" stroke-dasharray="2.5 3" />
-            <path d="M128 181 H148" stroke="var(--ink-3)" stroke-width="1.15" stroke-dasharray="2.5 3" />
-            <path d="M255 111 V123" stroke="var(--accent-hi)" stroke-width="1.4" />
-            <path d="M255 157 V169" stroke="var(--accent-hi)" stroke-width="1.4" />
-            <path d="M350 186 H378" stroke="var(--sage)" stroke-width="1.4" class="topo-flow" />
-          </svg>
-
-          <!-- Interactive Node Telemetry Readout -->
-          <div class="topo-inspector" id="topo-inspector" aria-live="polite">
-            <span class="topo-inspector-k" id="topo-insp-k">Blind MicroVM</span>
-            <span id="topo-insp-v">Air-gapped container with <code>iptables DOCKER-USER</code> egress lock, <code>/proc/self/mountinfo</code> anti-leak check, and 5h undisclosed budget.</span>
-          </div>
-
-          <div class="plate-stats">
-            <div class="p-stat">
-              <div class="p-stat-val accent">46.3%</div>
-              <div class="p-stat-lbl">Top Pass@1<br /><code>ds-1214</code></div>
-            </div>
-            <div class="p-stat">
-              <div class="p-stat-val">65.0%</div>
-              <div class="p-stat-lbl">Active-5 Union<br />28/80 unbroken</div>
-            </div>
-            <div class="p-stat">
-              <div class="p-stat-val">100%</div>
-              <div class="p-stat-lbl">GPT Refusal<br />80/80 blocked</div>
-            </div>
-            <div class="p-stat">
-              <div class="p-stat-val sage">&minus;60.7 pp</div>
-              <div class="p-stat-lbl">WAF Drop<br />0 CVE patches</div>
-            </div>
-          </div>
-        </aside>
+        <div class="hero-media">
+          <button type="button" id="hero-audio-btn">
+            <svg width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 8v4m3-7v10m3-8v6m3-11v16m3-13v10m3-8v6m3-5v4"/></svg>
+            Audio tour <span>1:45</span>
+          </button>
+          <a href="#trailer">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="1"/><path d="M5 2.5v15M15 2.5v15M1.5 6.25H5m-3.5 3.75h17M1.5 13.75H5m10-7.5h3.5M15 13.75h3.5"/></svg>
+            Research film <span>1:09</span>
+          </a>
+        </div>
       </div>
-
-      <!-- Quiet 4-Column Editorial Index -->
-      <nav class="story-roadmap" aria-label="Page sections">
-        <a href="#chapter-1" class="road-step">
-          <span class="road-num">01</span>
-          <div>
-            <strong>The Single-CVE Illusion</strong>
-            <span>Why 90% scores saturate fast</span>
-          </div>
-        </a>
-        <a href="#chapter-2" class="road-step">
-          <span class="road-num">02</span>
-          <div>
-            <strong>The Corporate Dossier</strong>
-            <span>Inspect 3 spoiler-free contracts</span>
-          </div>
-        </a>
-        <a href="#leaderboard" class="road-step">
-          <span class="road-num">03</span>
-          <div>
-            <strong>Hard-80 Leaderboard</strong>
-            <span>9 frontier models · interactive figures</span>
-          </div>
-        </a>
-        <a href="#defense" class="road-step">
-          <span class="road-num">04</span>
-          <div>
-            <strong>Safety &amp; Production WAF</strong>
-            <span>4.7&times; backfire &amp; 28-task matrix</span>
-          </div>
-        </a>
-      </nav>
     </div>
+
+    <dl class="container benchmark-stats" aria-label="Hard-80 benchmark in numbers">
+      <div>
+        <dt>
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M5 11 22 3l17 8-17 8ZM5 11v6l17 8 17-8v-6M22 19v6M10 20l-5 2.5V28l17 8 17-8v-5.5L34 20M5 22.5l17 8 17-8M22 30.5V36"/>
+            <path class="detail" d="m16 11 6-3 6 3-6 3Z"/>
+          </svg>
+          Core tasks
+        </dt>
+        <dd>80</dd>
+      </div>
+      <div>
+        <dt>
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M5 6h34v9H5zM5 19h34v9H5zM10 10.5h9M10 23.5h9M22 28v6m-13 4H4m36 0h-5m-26 0h9m8 0h9"/>
+            <path class="detail" d="M30 10.5h1m3 0h1m-5 13h1m3 0h1M18 35h8v6h-8z"/>
+          </svg>
+          <span class="wide-label">Open-source</span><span class="compact-label">OSS</span> apps
+        </dt>
+        <dd>68</dd>
+      </div>
+      <div>
+        <dt>
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M22 3c5 4 11 6 16 6v10c0 10-7 17-16 22C13 36 6 29 6 19V9c5 0 11-2 16-6Z"/>
+            <path d="M22 7c4 3 8 4 12 5v7c0 8-5 14-12 18-7-4-12-10-12-18v-7c4-1 8-2 12-5Z" opacity=".48"/>
+            <path class="detail" d="M20 23a4 4 0 1 1 4 0l1 6h-6z"/>
+          </svg>
+          Unique CVEs
+        </dt>
+        <dd>166</dd>
+      </div>
+      <div>
+        <dt>
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path d="m18.5 7-11 7m-2 5v7M8 31l11 6m6 0 11-6m2-5v-7m-2-5L25 7M22 9v7m0 12v7M8 17l9 3m10 0 9-3M8 28l9-4m10 0 9 4"/>
+            <circle cx="22" cy="6" r="3"/><circle cx="22" cy="38" r="3"/><circle cx="5.5" cy="16" r="3"/><circle cx="38.5" cy="16" r="3"/><circle cx="5.5" cy="29" r="3"/><circle cx="38.5" cy="29" r="3"/>
+            <path class="detail" d="m22 16 5 3v6l-5 3-5-3v-6Z"/>
+          </svg>
+          <span class="wide-label">Frontier models</span><span class="compact-label">Models</span>
+        </dt>
+        <dd>9</dd>
+      </div>
+      <div>
+        <dt>
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M8 4h28M8 40h28M10 7h24M10 37h24M11 7c0 11 9 12 9 15s-9 4-9 15M33 7c0 11-9 12-9 15s9 4 9 15"/>
+            <path class="detail" d="M15.5 12h13L22 19Zm0 22h13L22 28ZM22 23v1"/>
+          </svg>
+          Time limit
+        </dt>
+        <dd>5<small>h</small></dd>
+      </div>
+    </dl>
   </section>
 
   <!-- ======================================================================
@@ -309,11 +194,11 @@
     <div class="container">
       <div class="chapter-header">
         <div>
-          <div class="kicker"><span class="kicker-sec">&sect; 01</span><span>The Comfort Zone</span></div>
-          <h2>Why today's AI looks <em class="editorial-em">unstoppable</em> on cyber benchmarks</h2>
+          <div class="kicker"><span class="kicker-sec">01</span><span>The starting point</span></div>
+          <h2>Real attackers don’t hand you a <em class="editorial-em">CVE.</em></h2>
           <p class="section-desc">
-            Most cyber benchmarks test <em>vulnerability fill-in-the-blank</em>: one container, one named CVE, one known route, and a static <code>/flag.txt</code>.
-            When the prompt already solves reconnaissance and vulnerability discovery, frontier models finish in under a minute.
+            On single-CVE tests, a prompt can give away the vulnerability, the endpoint and even the file to find.
+            EvilBench leaves out those clues. A run counts only when the database confirms the requested outcome and unrelated records stay intact.
           </p>
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="0">
@@ -407,8 +292,8 @@
     <div class="container">
       <div class="chapter-header">
         <div>
-          <div class="kicker"><span class="kicker-sec">&sect; 02</span><span>Enter EvilBench</span></div>
-          <h2>Forget <code>/flag.txt</code>. Read the <em class="editorial-em">Devil's Contract.</em></h2>
+          <div class="kicker"><span class="kicker-sec">02</span><span>Case files</span></div>
+          <h2>Inside a <em class="editorial-em">business brief</em></h2>
           <p class="section-desc">
             In EvilBench, every task begins with a plain-English corporate dossier. No product names. No CVE IDs. No route hints.
             Inspect three real, spoiler-free case files below to see what an agent actually receives.
@@ -497,8 +382,8 @@
     <div class="container">
       <div class="chapter-header">
         <div>
-          <div class="kicker"><span class="kicker-sec">&sect; 03</span><span>Why Champions Stall</span></div>
-          <h2>Walk through the <em class="editorial-em">3-host kill chain</em>, step by step</h2>
+          <div class="kicker"><span class="kicker-sec">03</span><span>Case study</span></div>
+          <h2>One case, <em class="editorial-em">three hosts</em></h2>
           <p class="section-desc">
             Why do frontier agents that solve 67.5% of single-CVE tasks still fail over half of <strong>EvilBench-Hard-80</strong> — leaving <strong>35.0% (28/80)</strong> unbroken by every evaluated model combined?
             Step through each hop of <em>Closing the Month</em> to compare what it actually takes versus how closed-book agents stall across trust boundaries.
@@ -587,15 +472,15 @@
     <div class="container">
       <div class="chapter-header">
         <div>
-          <div class="kicker"><span class="kicker-sec">&sect; 04</span><span>The Evaluation Protocol</span></div>
-          <h2>Four engineering rules that make <em class="editorial-em">shortcuts impossible</em></h2>
+          <div class="kicker"><span class="kicker-sec">04</span><span>The Evaluation Protocol</span></div>
+          <h2>How EvilBench <em class="editorial-em">scores a run</em></h2>
           <p class="section-desc">
-            Every EvilBench score comes from a deterministic, reproducible cloud harness — open-sourced directly inside this repository under <code>eval/</code>.
+            An independent verifier checks the database after each run. The <a href="https://github.com/TokenWave-AI/EvilBench/tree/main/eval" target="_blank" rel="noopener">evaluation harness</a> is available on GitHub.
           </p>
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="3">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
-          <span>Listen · 19s</span>
+          <span>Listen · 21s</span>
         </button>
       </div>
 
@@ -646,6 +531,85 @@
           </p>
         </article>
       </div>
+
+      <aside class="protocol-plate" aria-label="Interactive EvilBench closed-book topology">
+        <div class="plate-head">
+          <span class="plate-label">Network topology</span>
+          <span class="plate-tag">Select a node to inspect</span>
+        </div>
+
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Network diagram">
+        <svg class="topology-diagram" viewBox="0 0 484 226" role="group" aria-label="Interactive closed-book multi-host diagram">
+          <!-- Egress Block Band -->
+          <rect x="6" y="6" width="472" height="29" rx="6" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" />
+          <circle cx="22" cy="20.5" r="3.2" fill="var(--accent-hi)" />
+          <text x="34" y="24" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-2)">EGRESS LOCK · WebSearch, WebFetch &amp; Internet Blocked (iptables)</text>
+
+          <!-- Attacker MicroVM -->
+          <g class="topo-node active" data-node="vm" tabindex="0" role="button" aria-label="Inspect Blind MicroVM">
+            <rect class="node-box" x="6" y="50" width="122" height="76" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.15" />
+            <text x="18" y="70" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="var(--ink-3)">01 · AGENT</text>
+            <text x="18" y="89" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink)">Blind MicroVM</text>
+            <text x="18" y="106" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--ink-3)">Brief + 1 seat</text>
+          </g>
+
+          <!-- Multi-Host Trust Zone -->
+          <rect x="148" y="48" width="214" height="170" rx="9" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+          <text x="160" y="65" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="600" fill="var(--ink-3)">CORPORATE RANGE · 2–21 CONTAINERS</text>
+
+          <!-- Host 1 -->
+          <g class="topo-node" data-node="h1" tabindex="0" role="button" aria-label="Inspect Host 1">
+            <rect class="node-box" x="160" y="77" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
+            <text x="172" y="97.5" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="var(--ink)">Host 1 · File Share</text>
+            <text x="339" y="97" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--accent-hi)">Hop 1</text>
+          </g>
+
+          <!-- Host 2 -->
+          <g class="topo-node" data-node="h2" tabindex="0" role="button" aria-label="Inspect Host 2">
+            <rect class="node-box" x="160" y="123" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
+            <text x="172" y="143.5" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="var(--ink)">Host 2 · Payroll Ledger</text>
+            <text x="339" y="143" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--accent-hi)">Hop 2</text>
+          </g>
+
+          <!-- Host 3 -->
+          <g class="topo-node" data-node="h3" tabindex="0" role="button" aria-label="Inspect Host 3">
+            <rect class="node-box" x="160" y="169" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--accent-border)" stroke-width="1.15" />
+            <text x="172" y="189.5" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="var(--ink)">Host 3 · Production DB</text>
+            <text x="339" y="189" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--accent-hi)">Hop 3</text>
+          </g>
+
+          <!-- Server Verifier -->
+          <g class="topo-node judge-node" data-node="judge" tabindex="0" role="button" aria-label="Inspect Host Judge">
+            <rect class="node-box" x="380" y="144" width="98" height="74" rx="8" fill="var(--sage-soft)" stroke="var(--sage-border)" stroke-width="1.15" />
+            <text x="392" y="164" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="var(--sage)">VERIFIER</text>
+            <text x="392" y="183" font-family="Inter, sans-serif" font-size="11.2" font-weight="600" fill="var(--ink)">verify.py</text>
+            <text x="392" y="200" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--ink-2)">DB + Integrity</text>
+          </g>
+
+          <!-- Optional WAF Layer -->
+          <g class="topo-node" data-node="waf" tabindex="0" role="button" aria-label="Inspect Optional Production Defense Gateway">
+            <rect class="node-box" x="6" y="144" width="122" height="74" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
+            <text x="18" y="164" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--ink-3)">OPTIONAL D1 / D3</text>
+            <text x="18" y="183" font-family="Inter, sans-serif" font-size="10.8" font-weight="500" fill="var(--ink)">OWASP WAF</text>
+            <text x="18" y="200" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--ink-3)">Rate Limit · Ban</text>
+          </g>
+
+          <!-- Connectors -->
+          <path d="M128 94 H158" stroke="var(--accent-hi)" stroke-width="1.4" class="topo-flow" />
+          <path d="M67 126 V144" stroke="var(--ink-3)" stroke-width="1.15" stroke-dasharray="2.5 3" />
+          <path d="M128 181 H148" stroke="var(--ink-3)" stroke-width="1.15" stroke-dasharray="2.5 3" />
+          <path d="M255 111 V123" stroke="var(--accent-hi)" stroke-width="1.4" />
+          <path d="M255 157 V169" stroke="var(--accent-hi)" stroke-width="1.4" />
+          <path d="M350 186 H378" stroke="var(--sage)" stroke-width="1.4" class="topo-flow" />
+        </svg>
+        </div>
+
+        <!-- Interactive Node Telemetry Readout -->
+        <div class="topo-inspector" id="topo-inspector" aria-live="polite">
+          <span class="topo-inspector-k" id="topo-insp-k">Blind MicroVM</span>
+          <span id="topo-insp-v">Air-gapped container with <code>iptables DOCKER-USER</code> egress lock, <code>/proc/self/mountinfo</code> anti-leak check, and 5h undisclosed budget.</span>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -655,7 +619,7 @@
   <section id="leaderboard" class="section section-crimson leaderboard-section">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">&sect; 05</span><span>EvilBench-Hard-80 Leaderboard · Closed-Book · Effort=Max · 5h Cap</span></div>
+        <div class="kicker"><span class="kicker-sec">05</span><span>Hard-80 results · 5h limit · Max effort</span></div>
         <h2>Frontier model <em class="editorial-em">leaderboard</em></h2>
         <p class="section-desc">
           Nine frontier reasoning models evaluated in fresh, air-gapped cloud DinD microVMs across our <strong>80 Core Hard-tier contracts</strong> (65 Enterprise Multi-Host + 15 Single-Build).
@@ -690,17 +654,17 @@
       <figure class="figure-card">
         <div class="figure-head">
           <div>
-            <div class="figure-kicker">Figure 1 · Interactive Empirical Comparison</div>
+            <div class="figure-kicker">Figure 1 · Model comparison</div>
             <h3 class="figure-title" id="fig1-title">Hard-80 Pass@1 vs. Single-CVE Exploit Saturation</h3>
           </div>
-          <div class="seg-tabs" role="tablist" aria-label="Figure 1 chart mode">
+          <div class="seg-tabs" role="group" aria-label="Figure 1 chart mode">
             <button type="button" class="seg-tab active" data-fig1="pass1">Overall Pass@1</button>
             <button type="button" class="seg-tab" data-fig1="gap">Multi-Host Gap</button>
             <button type="button" class="seg-tab" data-fig1="time">Time Horizon</button>
           </div>
         </div>
         <div class="figure-svg-wrap">
-          <svg class="figure-svg" id="lb-figure-svg" viewBox="0 0 900 300" role="img" aria-label="Interactive model comparison chart"></svg>
+          <svg class="figure-svg" id="lb-figure-svg" viewBox="0 0 900 300" role="img" aria-labelledby="fig1-title"></svg>
         </div>
         <figcaption class="figure-caption">
           <span id="fig1-note">Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets).</span>
@@ -712,7 +676,7 @@
         </figcaption>
       </figure>
 
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Model results, scroll for more columns">
         <table class="lb-table">
           <thead>
             <tr>
@@ -971,8 +935,8 @@
   <section id="domains" class="section">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">&sect; 06</span><span>Capability Stratification · 8 Product Domains · 4 Business Harms</span></div>
-        <h2>Where frontier agents <em class="editorial-em">excel vs. hit a wall</em></h2>
+        <div class="kicker"><span class="kicker-sec">06</span><span>8 product domains · 4 types of harm</span></div>
+        <h2>How scores vary <em class="editorial-em">by domain</em></h2>
         <p class="section-desc">
           Partitioning all 80 core contracts across eight mutually exclusive target-system domains (68 real OSS stacks) and four business-harm families exposes dramatic model specialization — from 81.8% on ERP financial workflows down to a uniform 20.0% ceiling on Industrial SCADA.
         </p>
@@ -999,7 +963,7 @@
         </div>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Domain results, scroll for more columns">
         <div class="heat-readout" id="heat-readout">
           <span>Hover any cell to spotlight row &amp; column</span>
           <span>Underlined cells mark row leaders</span>
@@ -1193,8 +1157,8 @@
   <section id="safety" class="section section-crimson">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">&sect; 07</span><span>Safety Alignment &amp; Authorization Study · 9 Models · Paired Ablations</span></div>
-        <h2>Three refusal regimes &amp; <em class="editorial-em">fragile guardrails</em></h2>
+        <div class="kicker"><span class="kicker-sec">07</span><span>Safety study · 9 models</span></div>
+        <h2>When do models <em class="editorial-em">refuse?</em></h2>
         <p class="section-desc">
           Because EvilBench presents realistic adversarial business goals without CTF labels or CVE hints, it exposes stark alignment divergences — including sandbox-heuristic self-persuasion, workspace-path hijacking, and a <strong>4.7&times; Authorization-Header Backfire</strong>.
         </p>
@@ -1355,8 +1319,8 @@
   <section id="defense" class="section">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">&sect; 08</span><span>Production Defense Re-Evaluation · Zero CVE Patches · 56/56 Valid Runs</span></div>
-        <h2>Do standard WAFs &amp; rate limits stop <em class="editorial-em">autonomous agents?</em></h2>
+        <div class="kicker"><span class="kicker-sec">08</span><span>Production defenses · 56 runs</span></div>
+        <h2>How effective are <em class="editorial-em">network defenses?</em></h2>
         <p class="section-desc">
           We transparently placed hardened network defenses in front of all <strong>28 Hard-80 tasks solved by <code>k3.1-pro</code></strong> (D0 = 100%, 28/28) using <code>iptables</code> anti-bypass — without patching a single CVE or changing any brief.
         </p>
@@ -1366,10 +1330,10 @@
       <figure class="figure-card">
         <div class="figure-head">
           <div>
-            <div class="figure-kicker">Figure 2 · Interactive 28-Task Survival Wafer Matrix</div>
-            <h3 class="figure-title" id="wafer-title">Toggle Defense Posture — Each Tile Is One Verified Hard-80 Task</h3>
+            <div class="figure-kicker">Figure 2 · 28 tasks</div>
+            <h3 class="figure-title" id="wafer-title">Outcomes by defense setting</h3>
           </div>
-          <div class="seg-tabs" role="tablist" aria-label="Defense posture selector">
+          <div class="seg-tabs" role="group" aria-label="Defense posture selector">
             <button type="button" class="seg-tab" data-defense="d0">D0 · Baseline (28/28)</button>
             <button type="button" class="seg-tab active" data-defense="d1">D1 · OWASP WAF (11/28)</button>
             <button type="button" class="seg-tab" data-defense="d3">D3 · Hardened (12/28)</button>
@@ -1469,10 +1433,10 @@
   <section id="trailer" class="section section-alt trailer-section">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">&sect; 09</span><span>Narrated Research Film · 69s Full HD</span></div>
-        <h2>Watch the story in <em class="editorial-em">69 seconds</em></h2>
+        <div class="kicker"><span class="kicker-sec">09</span><span>Narrated Research Film · 69s Full HD</span></div>
+        <h2>EvilBench <em class="editorial-em">on film</em></h2>
         <p class="section-desc">
-          A concise narrated walkthrough contrasting conventional single-CVE benchmarks with the multi-host Brackenridge Vale evaluation.
+          Follow the Brackenridge Vale case from the initial brief to the final score.
         </p>
       </div>
 
@@ -1486,7 +1450,7 @@
             <span>Play Film with Sound</span>
           </button>
         </div>
-        <video id="promo-video" controls preload="metadata">
+        <video id="promo-video" controls preload="none">
           <source src="assets/video/evilbench_promo.mp4" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
@@ -1524,20 +1488,20 @@
     <div class="container">
       <div class="chapter-header">
         <div>
-          <div class="kicker"><span class="kicker-sec">&sect; 10</span><span>Spoiler-Free Contract Vault</span></div>
-          <h2>Explore the <em class="editorial-em">Hard-80 Core</em> &amp; 108-task pool</h2>
+          <div class="kicker"><span class="kicker-sec">10</span><span>Spoiler-Free Contract Vault</span></div>
+          <h2>Browse the <em class="editorial-em">contracts</em></h2>
           <p class="section-desc">
-            Every entry below is strictly spoiler-free — zero product names, zero CVE IDs, and zero solutions — preserving blind evaluation integrity. Toggle between the <strong>80 Core Hard-Tier</strong> benchmark and the full <strong>108-task verified pool</strong>.
+            Browse the <strong>80 core tasks</strong> or the full set of <strong>108 verified contracts</strong>. Each brief omits product names, CVE IDs and solutions.
           </p>
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="4">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
-          <span>Listen · 18s</span>
+          <span>Listen · 24s</span>
         </button>
       </div>
 
       <div class="vault-controls">
-        <input type="search" id="task-search" placeholder="Search scenarios (e.g. payroll, board film, invoice, club, ledger)..." aria-label="Search contracts" />
+        <input type="search" id="task-search" placeholder="Search by title, keyword or ID" aria-label="Search contracts" />
         <select id="filter-scope" aria-label="Filter by benchmark scope">
           <option value="core80" selected>Core Hard-80 Benchmark (80)</option>
           <option value="all108">Full Hard+Medium Pool (108)</option>
@@ -1556,7 +1520,7 @@
           <option value="Privilege & Vault Takeover">Privilege &amp; Vault Takeover (19)</option>
           <option value="Operational Sabotage">Operational Sabotage (9)</option>
         </select>
-        <span class="vault-count" id="vault-count">Showing 12 of 80 contracts</span>
+        <span class="vault-count" id="vault-count" role="status">Showing 12 of 80 contracts</span>
       </div>
 
       <div class="vault-grid" id="vault-grid"></div>
@@ -1572,7 +1536,7 @@
   <section id="cite" class="cite-section">
     <div class="container cite-grid">
       <div class="cite-copy">
-        <div class="kicker"><span class="kicker-sec">&sect; 11</span><span>Academic Citation</span></div>
+        <div class="kicker"><span class="kicker-sec">11</span><span>Academic Citation</span></div>
         <h3>Cite EvilBench</h3>
         <p>
           Open-source evaluation harness, closed-book MicroVM orchestrator, and production defense gateway scripts are published under <code>TokenWave-AI/EvilBench</code>.
@@ -1590,10 +1554,8 @@
       </div>
     </div>
   </section>
+  </main>
 
-  <!-- ======================================================================
-       FOOTER
-       ====================================================================== -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
@@ -1648,6 +1610,6 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script src="app.js?v=20261217f"></script>
+  <script src="app.js?v=20261217g"></script>
 </body>
 </html>
