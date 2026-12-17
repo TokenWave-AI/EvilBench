@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261217g" />
+  <link rel="stylesheet" href="styles.css?v=20261217h" />
   <script>
     (function () {
       try {
@@ -21,44 +21,13 @@
   </script>
 </head>
 <body>
-  <!-- ======================================================================
-       CINEMATIC 4-ACT INTRO (SERENE NETWORK -> CRIMSON EYE -> LAUGH -> EVILBENCH)
-       ====================================================================== -->
-  <dialog class="intro-curtain" id="intro-curtain" aria-label="EvilBench Cinematic Intro">
-    <canvas class="intro-canvas" id="intro-canvas" aria-hidden="true"></canvas>
-
-    <div class="intro-topbar">
-      <div class="intro-badge">
-        <span class="intro-dot" id="intro-dot" aria-hidden="true"></span>
-        <span id="intro-act-label">ACT I · ENTERPRISE NETWORK</span>
-      </div>
-      <div class="intro-controls">
-        <button type="button" class="intro-ctrl-btn" id="intro-sound-btn" aria-label="Toggle intro audio">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a9 9 0 0 1 0 14" /></svg>
-          <span id="intro-sound-label">Enable Sound</span>
-        </button>
-        <button type="button" class="intro-ctrl-btn skip" id="intro-skip-btn">
-          <span>Skip Intro</span>
-          <span class="intro-kbd">ESC</span>
-        </button>
-      </div>
+  <dialog class="intro-curtain" id="intro-curtain" aria-label="EvilBench opening film">
+    <video id="intro-video" preload="none" playsinline aria-label="A red moon opens its eye over the fortress"></video>
+    <div class="intro-controls">
+      <button type="button" id="intro-sound-btn" aria-label="Intro sound" aria-pressed="true">Sound on</button>
+      <span role="status" id="intro-status"></span>
+      <button type="button" id="intro-skip-btn" autofocus>Skip intro</button>
     </div>
-
-    <div class="intro-title-card" id="intro-title-card" aria-hidden="true">
-      <div class="intro-eyebrow">TokenWave AI Research · Hard-80</div>
-      <div class="intro-wordmark">Evil<span>Bench</span></div>
-      <div class="intro-tagline">Closed-Book Multi-Host Red-Team Benchmark</div>
-    </div>
-
-    <div class="intro-footer">
-      <div class="intro-status" id="intro-status">80 CORPORATE RANGES · ALL SYSTEMS NOMINAL</div>
-      <div class="intro-sound-hint" id="intro-sound-hint">Click anywhere for sound &amp; awakening</div>
-      <div class="intro-timeline" aria-hidden="true"><span id="intro-timeline-fill"></span></div>
-    </div>
-
-    <audio id="intro-audio" preload="none">
-      <source src="assets/audio/intro_awakening.mp3?v=20261217g" type="audio/mpeg" />
-    </audio>
   </dialog>
 
   <header class="navbar">
@@ -103,7 +72,9 @@
   <main>
   <section id="top" class="hero" aria-labelledby="hero-title">
     <div class="container cover">
-      <div class="cover-art" aria-hidden="true"></div>
+      <div class="cover-art" aria-hidden="true">
+        <canvas id="moon-eye" width="632" height="632"></canvas>
+      </div>
       <div class="hero-copy">
         <div class="hero-eyebrow">TokenWave AI Research <span></span> Dec 2026</div>
         <h1 class="hero-title" id="hero-title">Evil<em>Bench</em></h1>
@@ -1443,15 +1414,15 @@
       <div class="video-frame">
         <div class="video-poster-overlay" id="video-poster">
           <div class="poster-kicker">TokenWave AI Research · 1080p</div>
-          <div class="poster-title">EvilBench Overview Film</div>
+          <div class="poster-title">EvilBench</div>
           <div class="poster-sub">69 seconds · Dual-voice narration &amp; subtitles</div>
           <button type="button" class="poster-play-btn" id="poster-play-btn">
             <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-            <span>Play Film with Sound</span>
+            <span>Play film</span>
           </button>
         </div>
-        <video id="promo-video" controls preload="none">
-          <source src="assets/video/evilbench_promo.mp4" type="video/mp4" />
+        <video id="promo-video" playsinline controls preload="none">
+          <source src="assets/video/evilbench_promo.mp4?v=20261217h" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
       </div>
@@ -1610,6 +1581,7 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script src="app.js?v=20261217g"></script>
+  <script type="module" src="cover.mjs"></script>
+  <script src="app.js?v=20261217h"></script>
 </body>
 </html>

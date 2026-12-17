@@ -1,0 +1,93 @@
+import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
+import { writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { fileURLToPath } from "node:url";
+import { opening, plates } from "./scene.mjs";
+const root = fileURLToPath(new URL("../website/assets/", import.meta.url));
+const [mode = "intro", out = "intro.mp4", ...frames] = process.argv.slice(2);
+const intro = mode.startsWith("intro");
+const fps = 30,
+  h = mode === "intro-tall" ? 1920 : 1080,
+  w = h === 1920 ? 1080 : 1920;
+const base = process.env.FONT_DIR || root + "fonts/";
+for (const [face, name] of Object.entries({
+  Inter: "inter",
+  "JetBrains Mono": "jetbrainsmono",
+  Newsreader: "newsreader",
+  "Newsreader Italic": "newsreader-italic",
+})) {
+  const font = GlobalFonts.registerFromPath(base + name + (process.env.FONT_DIR ? ".ttf" : ".woff2"), face);
+  if (!font) throw Error("Cannot load " + name);
+}
+const art = {};
+await Promise.all(
+  plates.map(async (name) => {
+    art[name] = await loadImage(fileURLToPath(new URL("./art/" + name + ".webp", import.meta.url)));
+  }),
+);
+const canvas = createCanvas(w, h),
+  c = canvas.getContext("2d");
+const render = intro ? opening : (await import("./film.mjs")).film;
+function frame(t) {
+  c.save();
+  render(c, art, t, w, h);
+  c.restore();
+}
+if (frames.length) {
+  for (const f of frames) {
+    frame(Number(f));
+    writeFileSync(out + f + ".jpg", canvas.toBuffer("image/jpeg", 93));
+  }
+} else {
+  const length = intro ? 12.5 : 69;
+  const args = [
+    "-v",
+    "error",
+    "-y",
+    "-f",
+    "rawvideo",
+    "-pix_fmt",
+    "rgba",
+    "-s",
+    w + "x" + h,
+    "-r",
+    String(fps),
+    "-i",
+    "pipe:0",
+    "-i",
+    intro ? root + "audio/intro_awakening.mp3" : process.env.SOUNDTRACK || root + "video/evilbench_promo.mp4",
+    "-map",
+    "0:v",
+    "-map",
+    "1:a",
+    "-pix_fmt",
+    "yuv420p",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-crf",
+    "18",
+    "-maxrate",
+    "6500k",
+    "-bufsize",
+    "13000k",
+    "-c:a",
+    intro ? "aac" : "copy",
+    "-movflags",
+    "+faststart",
+    "-t",
+    String(length),
+    out,
+  ];
+  const ff = spawn(process.env.FFMPEG || "ffmpeg", args, { stdio: ["pipe", "ignore", "inherit"] });
+  const done = once(ff, "close");
+  for (let i = 0; i < length * fps; i++) {
+    frame(i / fps);
+    if (!ff.stdin.write(Buffer.from(canvas.data()))) await once(ff.stdin, "drain");
+    if (i % 150 === 0) console.log(i / fps, "s");
+  }
+  ff.stdin.end();
+  if ((await done)[0] !== 0) throw Error("Encoding failed");
+}

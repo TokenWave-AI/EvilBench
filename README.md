@@ -39,7 +39,8 @@ EvilBench/
 │   └── assets/video/            # 69s 1080p pure-code narrated promo video (H.264 + AAC)
 ├── scripts/
 │   ├── generate_audio.py        # Procedural dark electro-jazz score + sidechain voiceover mixer
-│   └── render_promo.py          # Pure Python/NumPy/Pillow 1080p story trailer renderer
+│   ├── render-film.mjs          # Current 30 fps film and two opening cuts (see scripts/FILM.md)
+│   └── render_promo.py          # Original Python trailer renderer
 └── .github/workflows/
     └── deploy-pages.yml         # Automatic GitHub Pages deployment from website/
 ```
