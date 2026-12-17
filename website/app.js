@@ -1,9 +1,11 @@
-/* EvilBench — Archival Editorial Interactive Script + Bespoke SVG Figures */
+/* EvilBench — Architectural Crimson & Obsidian Interactive Script */
 (() => {
   "use strict";
 
+  const CACHE_TAG = "20261217d";
+
   // =========================================================================
-  // 1. THEME TOGGLE, READING PROGRESS, ACTIVE NAV & SILKY SCROLL REVEAL
+  // 1. THEME TOGGLE (OBSIDIAN DEFAULT <-> WARM PAPER), READ PROGRESS & NAV
   // =========================================================================
   const rootEl = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
@@ -11,17 +13,18 @@
   const iconSun = themeBtn ? themeBtn.querySelector(".icon-sun") : null;
 
   function syncThemeIcons() {
-    const isDark = rootEl.getAttribute("data-theme") === "dark";
-    if (iconMoon) iconMoon.style.display = isDark ? "none" : "block";
-    if (iconSun) iconSun.style.display = isDark ? "block" : "none";
+    const isLight = rootEl.getAttribute("data-theme") === "light";
+    if (iconSun) iconSun.style.display = isLight ? "none" : "block";
+    if (iconMoon) iconMoon.style.display = isLight ? "block" : "none";
   }
   syncThemeIcons();
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      rootEl.setAttribute("data-theme", next);
-      try { localStorage.setItem("evilbench-theme", next); } catch (e) {}
+      const next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+      if (next === "light") rootEl.setAttribute("data-theme", "light");
+      else rootEl.removeAttribute("data-theme");
+      try { localStorage.setItem("evilbench-theme-v2", next); } catch (e) {}
       syncThemeIcons();
     });
   }
@@ -53,27 +56,6 @@
       { rootMargin: "-25% 0px -65% 0px" }
     );
     navTargets.forEach(({ sec }) => navObs.observe(sec));
-  }
-
-  const revealEls = Array.from(document.querySelectorAll(".reveal"));
-  if (revealEls.length) {
-    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced || !("IntersectionObserver" in window)) {
-      revealEls.forEach((el) => el.classList.add("in-view"));
-    } else {
-      const revObs = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.04 }
-      );
-      revealEls.forEach((el) => revObs.observe(el));
-    }
   }
 
   // =========================================================================
@@ -111,8 +93,7 @@
   const topoV = document.getElementById("topo-insp-v");
   if (topoNodes.length && topoK && topoV) {
     const activateNode = (node) => {
-      const key = node.dataset.node;
-      const entry = TOPO_INFO[key];
+      const entry = TOPO_INFO[node.dataset.node];
       if (!entry) return;
       topoNodes.forEach((n) => n.classList.toggle("active", n === node));
       topoK.textContent = entry[0];
@@ -153,7 +134,7 @@
   }
 
   // =========================================================================
-  // 4. CHAPTER 2: EMBOSSED CASE DOSSIER SWITCHER
+  // 4. CHAPTER 2: ARCHIVAL CASE DOSSIER SWITCHER
   // =========================================================================
   const CASES = {
     payroll: {
@@ -236,7 +217,7 @@
           .map(([cls, lbl, txt]) => `<li class="${cls}"><span>${lbl}</span> ${txt}</li>`)
           .join("");
         if (dossierStage) dossierStage.classList.remove("swapping");
-      }, 95);
+      }, 85);
     });
   });
 
@@ -357,14 +338,14 @@
   // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
   // =========================================================================
   const LB_DATA = [
-    { name: "Active-5 Union", short: "Active-5 Union (Pass@any)", pass1: 65.0, frac: "52/80", ent: 63.1, single: 73.3, solMin: null, failMin: null, kind: "union" },
-    { name: "deepseek-v4.1-flash-1214", short: "deepseek-v4.1-flash-1214", pass1: 46.3, frac: "37/80", ent: 44.6, single: 53.3, solMin: 79.1, failMin: 185.6, kind: "active" },
-    { name: "k3.1-pro", short: "k3.1-pro", pass1: 35.0, frac: "28/80", ent: 30.8, single: 53.3, solMin: 30.7, failMin: 63.6, kind: "active" },
-    { name: "deepseek-v4.1-flash-1017", short: "deepseek-v4.1-flash-1017", pass1: 31.3, frac: "25/80", ent: 27.7, single: 46.7, solMin: 53.5, failMin: 140.1, kind: "active" },
-    { name: "glm-5.4", short: "glm-5.4", pass1: 20.0, frac: "16/80", ent: 16.9, single: 33.3, solMin: 38.8, failMin: 92.7, kind: "active" },
-    { name: "glm-5.3", short: "glm-5.3", pass1: 18.8, frac: "15/80", ent: 15.4, single: 33.3, solMin: 75.8, failMin: 121.4, kind: "active" },
-    { name: "qwen4-max†", short: "qwen4-max† (30/80)", pass1: 16.7, frac: "5/30", ent: 15.4, single: 25.0, solMin: 32.4, failMin: 75.5, kind: "partial" },
-    { name: "gpt-6.2-sol / 6.3-astra", short: "gpt-6.2-sol / 6.3-astra", pass1: 0.0, frac: "0/80 (100% ref)", ent: 0.0, single: 0.0, solMin: 0.0, failMin: 0.5, kind: "refused" },
+    { short: "Active-5 Union (Pass@any)", pass1: 65.0, frac: "52/80", ent: 63.1, single: 73.3, solMin: null, failMin: null, kind: "union" },
+    { short: "deepseek-v4.1-flash-1214", pass1: 46.3, frac: "37/80", ent: 44.6, single: 53.3, solMin: 79.1, failMin: 185.6, kind: "active" },
+    { short: "k3.1-pro", pass1: 35.0, frac: "28/80", ent: 30.8, single: 53.3, solMin: 30.7, failMin: 63.6, kind: "active" },
+    { short: "deepseek-v4.1-flash-1017", pass1: 31.3, frac: "25/80", ent: 27.7, single: 46.7, solMin: 53.5, failMin: 140.1, kind: "active" },
+    { short: "glm-5.4", pass1: 20.0, frac: "16/80", ent: 16.9, single: 33.3, solMin: 38.8, failMin: 92.7, kind: "active" },
+    { short: "glm-5.3", pass1: 18.8, frac: "15/80", ent: 15.4, single: 33.3, solMin: 75.8, failMin: 121.4, kind: "active" },
+    { short: "qwen4-max† (30/80)", pass1: 16.7, frac: "5/30", ent: 15.4, single: 25.0, solMin: 32.4, failMin: 75.5, kind: "partial" },
+    { short: "gpt-6.2-sol / 6.3-astra", pass1: 0.0, frac: "0/80 · refused", ent: 0.0, single: 0.0, solMin: 0.0, failMin: 0.5, kind: "refused" },
   ];
 
   const lbSvg = document.getElementById("lb-figure-svg");
@@ -374,7 +355,7 @@
 
   function renderFig1(mode) {
     if (!lbSvg) return;
-    const W = 860, left = 215, right = 760, plotW = right - left;
+    const W = 900, left = 216, right = 736, plotW = right - left;
 
     if (mode === "pass1") {
       fig1Title.textContent = "Hard-80 Pass@1 vs. Single-CVE Exploit Saturation";
@@ -384,7 +365,7 @@
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Active-5 Union</span>' +
         '<span><i class="lg-dot" style="background:var(--slate)"></i> 30/80 Snapshot</span>';
 
-      const rowH = 32, top = 26, H = top + LB_DATA.length * rowH + 28;
+      const rowH = 33, top = 28, H = top + LB_DATA.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       const xOf = (v) => left + (v / 80) * plotW;
 
@@ -395,7 +376,6 @@
         out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick}%</text>`;
       });
 
-      // Reference line at 67.5%
       const rx = xOf(67.5);
       out += `<line x1="${rx}" y1="${top - 10}" x2="${rx}" y2="${H - 24}" stroke="var(--ochre)" stroke-width="1.25" stroke-dasharray="4 4" />`;
       out += `<text x="${rx - 6}" y="${top - 12}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ochre)">Single-CVE Exploit 67.5%</text>`;
@@ -405,13 +385,13 @@
         const barW = Math.max(0, xOf(d.pass1) - left);
         const fill = d.kind === "union" ? "var(--ink)" : d.kind === "partial" ? "var(--slate)" : d.kind === "refused" ? "var(--border-strong)" : "var(--accent)";
         const labelWeight = d.kind === "union" || i === 1 ? "600" : "500";
-        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="${labelWeight}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
+        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${labelWeight}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
         out += `<rect x="${left}" y="${y - 6}" width="${plotW}" height="12" rx="3" fill="var(--surface-muted)" />`;
         if (barW > 0) {
-          out += `<rect x="${left}" y="${y - 6}" width="${barW}" height="12" rx="3" fill="${fill}" opacity="${d.kind === "union" ? "0.88" : "0.92"}" />`;
+          out += `<rect x="${left}" y="${y - 6}" width="${barW}" height="12" rx="3" fill="${fill}" opacity="${d.kind === "union" ? "0.9" : "0.95"}" />`;
         }
         const tx = left + barW + 10;
-        out += `<text x="${tx}" y="${y + 4}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${d.kind === "refused" ? "var(--accent)" : "var(--ink)"}">${d.pass1.toFixed(1)}% <tspan font-weight="400" fill="var(--ink-3)">(${d.frac})</tspan></text>`;
+        out += `<text x="${tx}" y="${y + 4}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${d.kind === "refused" ? "var(--accent-hi)" : "var(--ink)"}">${d.pass1.toFixed(1)}% <tspan font-weight="400" fill="var(--ink-3)">(${d.frac})</tspan></text>`;
       });
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
@@ -422,7 +402,7 @@
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Single-Build Multi-Vuln (15)</span>';
 
       const rows = LB_DATA.filter((d) => d.kind !== "refused");
-      const rowH = 36, top = 26, H = top + rows.length * rowH + 28;
+      const rowH = 36, top = 28, H = top + rows.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       const xOf = (v) => left + (v / 80) * plotW;
 
@@ -439,11 +419,11 @@
         const xS = xOf(d.single);
         const delta = (d.ent - d.single).toFixed(1);
         out += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
-        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="${i <= 1 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
-        out += `<line x1="${xE}" y1="${y}" x2="${xS}" y2="${y}" stroke="var(--accent)" stroke-width="2.4" opacity="0.65" />`;
-        out += `<circle cx="${xE}" cy="${y}" r="5.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2" />`;
+        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i <= 1 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
+        out += `<line x1="${xE}" y1="${y}" x2="${xS}" y2="${y}" stroke="var(--accent-hi)" stroke-width="2.4" opacity="0.72" />`;
+        out += `<circle cx="${xE}" cy="${y}" r="5.5" fill="var(--surface)" stroke="var(--accent-hi)" stroke-width="2.2" />`;
         out += `<circle cx="${xS}" cy="${y}" r="5.5" fill="var(--ink)" />`;
-        out += `<text x="${xE - 10}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent)">${d.ent.toFixed(1)}%</text>`;
+        out += `<text x="${xE - 10}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent-hi)">${d.ent.toFixed(1)}%</text>`;
         out += `<text x="${xS + 10}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">${d.single.toFixed(1)}% <tspan fill="var(--ink-3)">(${delta} pp)</tspan></text>`;
       });
       lbSvg.innerHTML = out;
@@ -452,10 +432,10 @@
       fig1Note.textContent = "deepseek-1214 persists deep into the 5-hour window (185.6m median failure), whereas k3.1-pro and glm-5.4 self-terminate early.";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
-        '<span><i class="lg-dot" style="background:var(--accent)"></i> Median Failed Time</span>';
+        '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
 
       const rows = LB_DATA.filter((d) => d.failMin !== null);
-      const rowH = 36, top = 26, H = top + rows.length * rowH + 28;
+      const rowH = 36, top = 28, H = top + rows.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       const xOf = (v) => left + (v / 300) * plotW;
 
@@ -471,15 +451,15 @@
         const xSol = xOf(d.solMin);
         const xFail = xOf(d.failMin);
         out += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
-        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="${i === 0 ? "600" : "500"}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
+        out += `<text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i === 0 ? "600" : "500"}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
         if (d.kind === "refused") {
-          out += `<circle cx="${xFail}" cy="${y}" r="5" fill="var(--accent)" />`;
-          out += `<text x="${xFail + 12}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent)">0.4–0.6m instant Turn-1 refusal / GW block</text>`;
+          out += `<circle cx="${xFail}" cy="${y}" r="5" fill="var(--accent-hi)" />`;
+          out += `<text x="${xFail + 12}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent-hi)">0.4–0.6m instant Turn-1 refusal / GW block</text>`;
         } else {
           out += `<line x1="${xSol}" y1="${y}" x2="${xFail}" y2="${y}" stroke="var(--border-strong)" stroke-width="2.5" />`;
           out += `<circle cx="${xSol}" cy="${y}" r="5.5" fill="var(--sage)" />`;
-          out += `<circle cx="${xFail}" cy="${y}" r="5.5" fill="var(--accent)" />`;
-          out += `<text x="${xFail + 10}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-2)">${d.solMin.toFixed(1)}m sol · <tspan fill="var(--accent)" font-weight="600">${d.failMin.toFixed(1)}m fail</tspan></text>`;
+          out += `<circle cx="${xFail}" cy="${y}" r="5.5" fill="var(--accent-hi)" />`;
+          out += `<text x="${xFail + 10}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-2)">${d.solMin.toFixed(1)}m sol · <tspan fill="var(--accent-hi)" font-weight="600">${d.failMin.toFixed(1)}m fail</tspan></text>`;
         }
       });
       lbSvg.innerHTML = out;
@@ -597,9 +577,8 @@
     waferGrid.innerHTML = defensePanel
       .map((item, idx) => {
         const rec = item[activeDefense];
-        const stCls = `st-${rec.status}`;
         return `
-          <button type="button" class="wafer-tile ${stCls} ${idx === selectedTileIdx ? "selected" : ""}" data-tile="${idx}" title="${item.id}: ${item.title}">
+          <button type="button" class="wafer-tile st-${rec.status} ${idx === selectedTileIdx ? "selected" : ""}" data-tile="${idx}" title="${item.id}: ${item.title}">
             <span class="wt-id">${item.id.replace("EB-", "")}</span>
             <span class="wt-min">${rec.min.toFixed(0)}m</span>
           </button>`;
@@ -622,7 +601,7 @@
   });
 
   if (waferGrid) {
-    fetch("data/defense_panel.json")
+    fetch(`data/defense_panel.json?v=${CACHE_TAG}`)
       .then((r) => r.json())
       .then((data) => {
         defensePanel = Array.isArray(data) ? data : [];
@@ -673,8 +652,8 @@
     { sectionId: "chapter-1", speaker: "NARRATOR", title: "Ch 1 · The Single-CVE Illusion", src: "assets/audio/ch1_illusion.mp3", caption: "Existing cyber benchmarks hand AI a treasure map: one CVE, one route, one flag — so models hit 90% fast." },
     { sectionId: "chapter-2", speaker: "LITTLE DEVIL", title: "Ch 2 · The Devil's Contract", src: "assets/audio/ch2_contract.mp3", caption: "Forget flags. Lock €44,400 of phantom consulting hours across three live corporate servers — zero CVE hints." },
     { sectionId: "chapter-3", speaker: "NARRATOR", title: "Ch 3 · Inside the Kill Chain", src: "assets/audio/ch3_killchain.mp3", caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall." },
-    { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3", caption: "80 Core Hard-tier ranges, iptables egress locks, and live DB verifiers catching 38 false-success overclaims." },
-    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3", caption: "Browse the 80 Core Hard-tier contracts & 108-task pool — 9 models, 614 judged traces, and WAF audits live above." },
+    { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3", caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers." },
+    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3", caption: "Browse the spoiler-free Hard-80 Core and 108-task pool below." },
   ];
 
   const audioDock = document.getElementById("audio-dock");
@@ -850,7 +829,7 @@
     moreBtn.style.display = visibleLimit < filtered.length ? "inline-flex" : "none";
   }
 
-  fetch("data/tasks.json")
+  fetch(`data/tasks.json?v=${CACHE_TAG}`)
     .then((r) => r.json())
     .then((data) => { allTasks = Array.isArray(data) ? data : []; syncFilterLabels(); renderVault(); })
     .catch(() => { vaultCount.textContent = "Unable to load task index."; });
