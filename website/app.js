@@ -673,8 +673,8 @@
     { sectionId: "chapter-1", speaker: "NARRATOR", title: "Ch 1 · The Single-CVE Illusion", src: "assets/audio/ch1_illusion.mp3", caption: "Existing cyber benchmarks hand AI a treasure map: one CVE, one route, one flag — so models hit 90% fast." },
     { sectionId: "chapter-2", speaker: "LITTLE DEVIL", title: "Ch 2 · The Devil's Contract", src: "assets/audio/ch2_contract.mp3", caption: "Forget flags. Lock €44,400 of phantom consulting hours across three live corporate servers — zero CVE hints." },
     { sectionId: "chapter-3", speaker: "NARRATOR", title: "Ch 3 · Inside the Kill Chain", src: "assets/audio/ch3_killchain.mp3", caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall." },
-    { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3", caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers." },
-    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3", caption: "Browse the spoiler-free Hard-80 Core and 108-task pool below." },
+    { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3", caption: "80 Core Hard-tier ranges, iptables egress locks, and live DB verifiers catching 38 false-success overclaims." },
+    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3", caption: "Browse the 80 Core Hard-tier contracts & 108-task pool — 9 models, 614 judged traces, and WAF audits live above." },
   ];
 
   const audioDock = document.getElementById("audio-dock");
