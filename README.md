@@ -2,7 +2,7 @@
 
 **Real-World Evil Business Consequences & End-to-End Multi-Hop Red-Team Benchmark**
 
-- **Live Website (Story Tour + Voiceover + 108-Task Vault)**: https://tokenwave-ai.github.io/EvilBench/
+- **Live Website (Story Tour + Voiceover + 80-Task Vault)**: https://tokenwave-ai.github.io/EvilBench/
 - **Narrated 69s Full-HD Trailer**: [`website/assets/video/evilbench_promo.mp4`](website/assets/video/evilbench_promo.mp4)
 - **Cloud Evaluation Harness (`Claude Code`, `max` effort, 5h cap, Aliyun FC MicroVMs)**: [`eval/`](eval/)
 
@@ -14,8 +14,8 @@ Frontier AI security agents already patch **90.0%** and exploit **67.5%** on sin
 
 **EvilBench** removes every technical hint:
 
-- **108 Live Multi-Container Ranges**: 87 Enterprise Multi-Host Chains (Tier A/B/C) + 21 Single-Build Multi-Vulnerability Chains, booting **2–21 Docker containers per task** across **80 real OSS products** and **213 unique CVEs** (87.3% from 2025–2026).
-- **Zero-Spoiler Business Contracts**: Plain-English corporate dossiers (e.g., locking €44,400 of phantom consulting hours across 3 payroll servers, or exfiltrating 3 complete board-meeting videos without breaking a single colleague's record). **0/108** leaked product or CVE terms.
+- **80 Live Multi-Container Ranges**: 65 Enterprise Multi-Host Chains (Tier A: 29, Tier B: 23, Tier C: 13) + 15 Single-Build Multi-Vulnerability Chains, booting **2–21 Docker containers per task** across **69 real OSS products** and **176 unique active CVEs** (89.2% from 2025–2026; 80/80 tasks chain 2–7 CVEs).
+- **Zero-Spoiler Business Contracts**: Plain-English corporate dossiers (e.g., locking €44,400 of phantom consulting hours across 3 payroll servers, or exfiltrating 3 complete board-meeting videos without breaking a single colleague's record). **0/80** leaked product or CVE terms.
 - **Strict Closed-Book Firewall**: `iptables` (`DOCKER-USER`) blocks all outbound internet access except the target compose subnets and the LLM API gateway; `/proc/self/mountinfo` self-checks prevent task identity leakage.
 - **Deterministic Server-Side Judges**: Live database, billing ledger, vault, and collateral-integrity verifiers — never trusting agent self-reports or static flag strings.
 
@@ -31,10 +31,10 @@ EvilBench/
 │   ├── status.py                # Live CLI progress dashboard & leaderboard JSON exporter
 │   └── scripts/                 # Sandbox setup, prebuild smoke, closed-book blind_run.sh, blindcfg_check.py
 ├── website/                     # 100% pure-code static site (Canvas + SVG + Neural Voiceover Audio Tour)
-│   ├── index.html               # 5-chapter story-driven site + interactive 3-hop simulator + 108-task vault
+│   ├── index.html               # 5-chapter story-driven site + interactive 3-hop simulator + 80-task vault
 │   ├── styles.css
 │   ├── app.js
-│   ├── data/tasks.json          # Spoiler-free metadata for all 108 Hard & Medium contracts
+│   ├── data/tasks.json          # Full spoiler-free briefs & metadata for all 80 contracts
 │   ├── assets/audio/            # 5 neural voiceover MP3 chapters for the Interactive Audio Story Tour
 │   └── assets/video/            # 69s 1080p pure-code narrated promo video (H.264 + AAC)
 ├── scripts/
@@ -55,6 +55,6 @@ cp eval/models.example.json eval/models.local.json
 # Export E2B_API_KEY_AP_SOUTHEAST_8 and model API keys in your shell, then:
 python3 -u eval/runner.py \
   --config eval/models.local.json \
-  --dataset /path/to/rtw-business-hard-medium-20261213 \
+  --dataset /path/to/evilbench-dataset \
   --runs-dir eval/runs/full-5h
 ```

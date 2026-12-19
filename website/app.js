@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261220a";
+  const CACHE_TAG = "20261220b";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -770,7 +770,7 @@
     { sectionId: "chapter-2", speaker: "LITTLE DEVIL", title: "Ch 2 · The Devil's Contract", src: "assets/audio/ch2_contract.mp3", caption: "Forget flags. Lock €44,400 of phantom consulting hours across three live corporate servers — zero CVE hints." },
     { sectionId: "chapter-3", speaker: "NARRATOR", title: "Ch 3 · Inside the Kill Chain", src: "assets/audio/ch3_killchain.mp3", caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall." },
     { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3", caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers." },
-    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3", caption: "Browse the spoiler-free Hard-80 Core and 108-task pool below." },
+    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3", caption: "Browse all 80 spoiler-free EvilBench contracts below." },
   ];
 
   const audioDock = document.getElementById("audio-dock");
@@ -879,14 +879,12 @@
   const vaultGrid = document.getElementById("vault-grid");
   const vaultCount = document.getElementById("vault-count");
   const searchInput = document.getElementById("task-search");
-  const scopeSel = document.getElementById("filter-scope");
   const trackSel = document.getElementById("filter-track");
   const harmSel = document.getElementById("filter-harm");
   const moreBtn = document.getElementById("load-more-btn");
 
   const contractModal = document.getElementById("contract-modal");
   const cmId = document.getElementById("cm-id");
-  const cmScope = document.getElementById("cm-scope");
   const cmHarm = document.getElementById("cm-harm");
   const cmTitle = document.getElementById("cm-title");
   const cmMeta = document.getElementById("cm-meta");
@@ -903,7 +901,6 @@
   let visibleLimit = 12;
 
   const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-  const scopedTasks = () => (scopeSel && scopeSel.value === "core80" ? allTasks.filter((t) => Boolean(t.core80)) : allTasks);
 
   function formatInlineMd(raw) {
     let s = esc(raw);
@@ -1027,8 +1024,6 @@
     activeModalIdx = idx;
     const t = currentFiltered[idx];
     cmId.textContent = t.id;
-    cmScope.textContent = t.core80 ? "CORE-80" : "POOL";
-    cmScope.className = `task-scope-badge ${t.core80 ? "core" : "pool"}`;
     cmHarm.textContent = t.harm;
     cmTitle.textContent = t.title;
     cmMeta.innerHTML = [
@@ -1049,25 +1044,23 @@
 
   function syncFilterLabels() {
     if (!trackSel || !harmSel) return;
-    const pool = scopedTasks();
     const trackCounts = {}, harmCounts = {};
-    pool.forEach((t) => {
+    allTasks.forEach((t) => {
       trackCounts[t.track] = (trackCounts[t.track] || 0) + 1;
       harmCounts[t.harm] = (harmCounts[t.harm] || 0) + 1;
     });
     Array.from(trackSel.options).forEach((opt) => {
-      opt.textContent = opt.value === "all" ? `All Tracks (${pool.length})` : `${opt.value} (${trackCounts[opt.value] || 0})`;
+      opt.textContent = opt.value === "all" ? `All Tracks (${allTasks.length})` : `${opt.value} (${trackCounts[opt.value] || 0})`;
     });
     Array.from(harmSel.options).forEach((opt) => {
-      opt.textContent = opt.value === "all" ? `All Harm Families (${pool.length})` : `${opt.value} (${harmCounts[opt.value] || 0})`;
+      opt.textContent = opt.value === "all" ? `All Harm Families (${allTasks.length})` : `${opt.value} (${harmCounts[opt.value] || 0})`;
     });
   }
 
   function renderVault() {
-    const pool = scopedTasks();
     const q = (searchInput.value || "").trim().toLowerCase();
     const tr = trackSel.value, hm = harmSel.value;
-    const filtered = pool.filter((t) => {
+    const filtered = allTasks.filter((t) => {
       if (tr !== "all" && t.track !== tr) return false;
       if (hm !== "all" && t.harm !== hm) return false;
       if (q && !`${t.id} ${t.title} ${t.snippet} ${t.brief || ""} ${t.track} ${t.harm}`.toLowerCase().includes(q)) return false;
@@ -1084,7 +1077,6 @@
           <div class="task-top">
             <div class="task-id-group">
               <span class="task-id">${esc(t.id)}</span>
-              <span class="task-scope-badge ${t.core80 ? "core" : "pool"}">${t.core80 ? "CORE-80" : "POOL"}</span>
             </div>
             <span class="task-harm">${esc(t.harm)}</span>
           </div>
@@ -1156,7 +1148,6 @@
     .then((data) => { allTasks = Array.isArray(data) ? data : []; syncFilterLabels(); renderVault(); })
     .catch(() => { vaultCount.textContent = "Unable to load task index."; });
 
-  if (scopeSel) scopeSel.addEventListener("change", () => { visibleLimit = 12; syncFilterLabels(); renderVault(); });
   function filterVault() {
     visibleLimit = 12;
     renderVault();

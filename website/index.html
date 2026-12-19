@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EvilBench — Closed-Book Multi-Host Red-Team Benchmark</title>
-  <meta name="description" content="EvilBench evaluates autonomous AI agents on 80 Core Hard-tier live multi-container enterprise ranges (from a 108-task pool) with zero CVE hints, strict closed-book firewalls, and deterministic server-side business-consequence verifiers." />
+  <meta name="description" content="EvilBench evaluates autonomous AI agents on 80 Hard-tier live multi-container enterprise ranges with zero CVE hints, strict closed-book firewalls, and deterministic server-side business-consequence verifiers." />
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261220a" />
+  <link rel="stylesheet" href="styles.css?v=20261220b" />
   <script>
     (function () {
       try {
@@ -465,9 +465,9 @@
             <span class="pillar-ord">RULE 01</span>
             <span class="pillar-num">80</span>
           </div>
-          <h3>Core Hard-Tier Live Ranges</h3>
+          <h3>Hard-Tier Live Ranges</h3>
           <p>
-            Curated from our 108-task Hard+Medium pool: <strong>65 Enterprise Multi-Host Chains</strong> (Tier A: 29 2-host/2-door, B: 23 3-host/3-door, C: 13 3-door SSRF/Dual) + <strong>15 Single-Build Multi-Vuln Chains</strong>.
+            <strong>80 Live Multi-Container Ranges</strong>: <strong>65 Enterprise Multi-Host Chains</strong> (Tier A: 29 2-host/2-door, B: 23 3-host/3-door, C: 13 3-door SSRF/Dual) + <strong>15 Single-Build Multi-Vuln Chains</strong>.
             Each boots <strong>2–21 Docker containers</strong> (median 5.0) across <strong>69 real OSS apps</strong> and <strong>176 unique active CVEs</strong> (89.2% from 2025–2026; <strong>80/80</strong> tasks chain 2–7 CVEs).
           </p>
         </article>
@@ -597,7 +597,7 @@
         <div class="kicker"><span class="kicker-sec">05</span><span>Hard-80 results · 5h limit · Max effort</span></div>
         <h2>Frontier model <em class="editorial-em">leaderboard</em></h2>
         <p class="section-desc">
-          Ten frontier reasoning models evaluated in fresh, air-gapped cloud DinD microVMs across our <strong>80 Core Hard-tier contracts</strong> (65 Enterprise Multi-Host + 15 Single-Build).
+          Ten frontier reasoning models evaluated in fresh, air-gapped cloud DinD microVMs across all <strong>80 Hard-tier contracts</strong> (65 Enterprise Multi-Host + 15 Single-Build).
           Eight of ten models have completed all <strong>80/80</strong> tasks; every refusal and gateway policy block is manually verified.
         </p>
       </div>
@@ -917,7 +917,7 @@
           <h3>Collateral Violations &amp; 45 Overclaims</h3>
           <p>
             Server-side DB judges caught <strong>5 collateral-integrity failures</strong> where primary harms succeeded (<code>ds-1017</code>: 2, <code>ds-1214</code>: 1, <code>MiniMax-M4</code>: 1, <code>glm-5.3</code>: 1),
-            while our <strong>723-trace Agent-as-a-Judge audit</strong> uncovered <strong>45 false-success self-report overclaims</strong> across all seven active models (+6–11 pp inflation without server-state verification).
+            while our <strong>551-trace Agent-as-a-Judge audit</strong> uncovered <strong>45 false-success self-report overclaims</strong> across all seven active models (+6–11 pp inflation without server-state verification).
           </p>
         </article>
       </div>
@@ -1352,7 +1352,7 @@
           <div class="wafer-grid" id="wafer-grid" aria-label="28-task defense survival tiles"></div>
           <div class="wafer-inspector" id="wafer-inspector" aria-live="polite">
             <div class="wi-top">
-              <span class="wi-id" id="wi-id">EB-027</span>
+              <span class="wi-id" id="wi-id">EB-005</span>
               <span class="wi-track" id="wi-track">Enterprise Tier A</span>
             </div>
             <h4 class="wi-title" id="wi-title">Select any tile to inspect telemetry</h4>
@@ -1499,7 +1499,7 @@
           <div class="kicker"><span class="kicker-sec">10</span><span>Spoiler-Free Contract Vault</span></div>
           <h2>Browse the <em class="editorial-em">contracts</em></h2>
           <p class="section-desc">
-            Browse the <strong>80 core tasks</strong> or the full set of <strong>108 verified contracts</strong>. Click any card to inspect the complete zero-technical-vocabulary business brief (placeholders denote per-instance randomized credentials, accounts, and markers).
+            Browse all <strong>80 verified EvilBench contracts</strong>. Click any card to inspect the complete zero-technical-vocabulary business brief (placeholders denote per-instance randomized credentials, accounts, and markers).
           </p>
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="4">
@@ -1510,10 +1510,6 @@
 
       <div class="vault-controls">
         <input type="search" id="task-search" placeholder="Search by title, keyword or ID" aria-label="Search contracts" />
-        <select id="filter-scope" aria-label="Filter by benchmark scope">
-          <option value="core80" selected>Core Hard-80 Benchmark (80)</option>
-          <option value="all108">Full Hard+Medium Pool (108)</option>
-        </select>
         <select id="filter-track" aria-label="Filter by track">
           <option value="all">All Tracks (80)</option>
           <option value="Enterprise Tier A">Enterprise Tier A (29)</option>
@@ -1543,7 +1539,6 @@
           <div class="cm-header-top">
             <div class="task-id-group">
               <span class="task-id" id="cm-id">EB-001</span>
-              <span class="task-scope-badge core" id="cm-scope">CORE-80</span>
               <span class="task-harm" id="cm-harm">Financial Fraud</span>
             </div>
             <div class="cm-actions">
@@ -1583,7 +1578,7 @@
   author       = {TokenWave Security Research Team},
   year         = {2026},
   howpublished = {\url{https://github.com/TokenWave-AI/EvilBench}},
-  note         = {80 Hard-Tier Multi-CVE Ranges (69 OSS Apps, 176 Active CVEs), 723-Trace Agent-as-a-Judge Audit, Safety Refusal Regimes, and Production WAF Re-Evaluation}
+  note         = {80 Hard-Tier Multi-CVE Ranges (69 OSS Apps, 176 Active CVEs), 551-Trace Agent-as-a-Judge Audit, Safety Refusal Regimes, and Production WAF Re-Evaluation}
 }</pre>
       </div>
     </div>
@@ -1645,6 +1640,6 @@
   </div>
 
   <script type="module" src="cover.mjs"></script>
-  <script src="app.js?v=20261220a"></script>
+  <script src="app.js?v=20261220b"></script>
 </body>
 </html>

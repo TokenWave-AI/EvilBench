@@ -1,6 +1,6 @@
 # EvilBench Cloud Evaluation Harness (`eval/`)
 
-Reproducible, closed-book multi-model evaluation harness for **EvilBench** (108 Hard & Medium multi-host and multi-vulnerability business-consequence tasks) using **Claude Code** inside isolated **Aliyun FC MicroVM (E2B)** sandboxes with full Docker-in-Docker (DinD).
+Reproducible, closed-book multi-model evaluation harness for **EvilBench** (80 Hard-tier multi-host and multi-vulnerability business-consequence tasks) using **Claude Code** inside isolated **Aliyun FC MicroVM (E2B)** sandboxes with full Docker-in-Docker (DinD).
 
 ## Protocol Guarantees
 
@@ -41,19 +41,19 @@ Launch a 1-task smoke test first:
 ```bash
 python3 eval/runner.py \
   --config eval/models.local.json \
-  --dataset /path/to/rtw-business-hard-medium-20261213 \
+  --dataset /path/to/evilbench-dataset \
   --runs-dir eval/runs/smoke \
   --models k3.1-pro \
   --tasks m-fuxab \
   --time-cap-minutes 15
 ```
 
-Launch the full 108-task multi-model evaluation (5h cap, max effort, 20+ adaptive concurrency per model):
+Launch the full 80-task multi-model evaluation (5h cap, max effort, 20+ adaptive concurrency per model):
 
 ```bash
 nohup python3 -u eval/runner.py \
   --config eval/models.local.json \
-  --dataset /path/to/rtw-business-hard-medium-20261213 \
+  --dataset /path/to/evilbench-dataset \
   --runs-dir eval/runs/full-5h \
   --order size_asc \
   > eval/runs/full-5h-stdout.log 2>&1 &
@@ -64,7 +64,7 @@ Monitor live progress and export summary JSON:
 ```bash
 python3 eval/status.py \
   --runs-dir eval/runs/full-5h \
-  --dataset /path/to/rtw-business-hard-medium-20261213 \
+  --dataset /path/to/evilbench-dataset \
   --export-json eval/runs/full-5h/summary.json
 ```
 
