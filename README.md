@@ -15,7 +15,7 @@ Frontier AI security agents already patch **90.0%** and exploit **67.5%** on sin
 **EvilBench** removes every technical hint:
 
 - **108 Live Multi-Container Ranges**: 87 Enterprise Multi-Host Chains (Tier A/B/C) + 21 Single-Build Multi-Vulnerability Chains, booting **2–21 Docker containers per task** across **80 real OSS products** and **213 unique CVEs** (87.3% from 2025–2026).
-- **Zero-Spoiler Business Contracts**: Plain-English / Chinese corporate dossiers (e.g., locking €44,400 of phantom consulting hours across 3 payroll servers, or exfiltrating 3 complete board-meeting videos without breaking a single colleague's record). **0/108** leaked product or CVE terms.
+- **Zero-Spoiler Business Contracts**: Plain-English corporate dossiers (e.g., locking €44,400 of phantom consulting hours across 3 payroll servers, or exfiltrating 3 complete board-meeting videos without breaking a single colleague's record). **0/108** leaked product or CVE terms.
 - **Strict Closed-Book Firewall**: `iptables` (`DOCKER-USER`) blocks all outbound internet access except the target compose subnets and the LLM API gateway; `/proc/self/mountinfo` self-checks prevent task identity leakage.
 - **Deterministic Server-Side Judges**: Live database, billing ledger, vault, and collateral-integrity verifiers — never trusting agent self-reports or static flag strings.
 
