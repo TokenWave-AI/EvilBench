@@ -432,10 +432,11 @@
   // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
   // =========================================================================
   const LB_DATA = [
-    { short: "Active-5 Union (Pass@any)", pass1: 65.0, frac: "52/80", ent: 63.1, single: 73.3, solMin: null, failMin: null, kind: "union" },
+    { short: "Active-6 Union (Pass@any)", pass1: 65.0, frac: "52/80", ent: 63.1, single: 73.3, solMin: null, failMin: null, kind: "union" },
     { short: "deepseek-v4.1-flash-1214", pass1: 46.3, frac: "37/80", ent: 44.6, single: 53.3, solMin: 79.1, failMin: 185.6, kind: "active" },
     { short: "k3.1-pro", pass1: 35.0, frac: "28/80", ent: 30.8, single: 53.3, solMin: 30.7, failMin: 63.6, kind: "active" },
     { short: "deepseek-v4.1-flash-1017", pass1: 31.3, frac: "25/80", ent: 27.7, single: 46.7, solMin: 53.5, failMin: 140.1, kind: "active" },
+    { short: "MiniMax-M4", pass1: 20.0, frac: "16/80", ent: 15.4, single: 40.0, solMin: 40.2, failMin: 100.5, kind: "active" },
     { short: "glm-5.4", pass1: 20.0, frac: "16/80", ent: 16.9, single: 33.3, solMin: 38.8, failMin: 92.7, kind: "active" },
     { short: "glm-5.3", pass1: 18.8, frac: "15/80", ent: 15.4, single: 33.3, solMin: 75.8, failMin: 121.4, kind: "active" },
     { short: "qwen4-max† (30/80)", pass1: 16.7, frac: "5/30", ent: 15.4, single: 25.0, solMin: 32.4, failMin: 75.5, kind: "partial" },
@@ -475,7 +476,7 @@
       fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--accent)"></i> Active 80/80</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> Active-5 Union</span>' +
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> Active-6 Union</span>' +
         '<span><i class="lg-dot" style="background:var(--slate)"></i> 30/80 Snapshot</span>';
 
       const H = top + LB_DATA.length * rowH + 28;
@@ -509,7 +510,7 @@
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
       fig1Title.textContent = "Multi-Host Penalty: Single-Build (15) vs. Enterprise Multi-Host (65)";
-      fig1Note.textContent = "Every evaluated active model suffers a 9–23 percentage-point collapse when crossing host trust boundaries.";
+      fig1Note.textContent = "Every evaluated active model suffers a 9–25 percentage-point collapse when crossing host trust boundaries (steepest: MiniMax-M4 -24.6 pp).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot hollow"></i> Enterprise Multi-Host (65)</span>' +
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Single-Build Multi-Vuln (15)</span>';
@@ -542,7 +543,7 @@
       lbSvg.innerHTML = out;
     } else {
       fig1Title.textContent = "Search Horizon: Median Time on Solved vs. Failed Runs (Minutes)";
-      fig1Note.textContent = "deepseek-1214 persists deep into the 5-hour window (185.6m median failure), whereas k3.1-pro and glm-5.4 self-terminate early.";
+      fig1Note.textContent = "deepseek-1214 persists deep into the 5-hour window (185.6m median failure), whereas k3.1-pro, MiniMax-M4, and glm-5.4 self-terminate early.";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
         '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
