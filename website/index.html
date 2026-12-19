@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261217j" />
+  <link rel="stylesheet" href="styles.css?v=20261220a" />
   <script>
     (function () {
       try {
@@ -1499,7 +1499,7 @@
           <div class="kicker"><span class="kicker-sec">10</span><span>Spoiler-Free Contract Vault</span></div>
           <h2>Browse the <em class="editorial-em">contracts</em></h2>
           <p class="section-desc">
-            Browse the <strong>80 core tasks</strong> or the full set of <strong>108 verified contracts</strong>. Each brief omits product names, CVE IDs and solutions.
+            Browse the <strong>80 core tasks</strong> or the full set of <strong>108 verified contracts</strong>. Click any card to inspect the complete zero-technical-vocabulary business brief (placeholders denote per-instance randomized credentials, accounts, and markers).
           </p>
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="4">
@@ -1536,6 +1536,32 @@
         <button type="button" class="btn btn-secondary" id="load-more-btn">Load More Contracts</button>
       </div>
     </div>
+
+    <dialog class="contract-modal" id="contract-modal" aria-labelledby="cm-title">
+      <div class="cm-shell">
+        <header class="cm-header">
+          <div class="cm-header-top">
+            <div class="task-id-group">
+              <span class="task-id" id="cm-id">EB-001</span>
+              <span class="task-scope-badge core" id="cm-scope">CORE-80</span>
+              <span class="task-harm" id="cm-harm">Financial Fraud</span>
+            </div>
+            <div class="cm-actions">
+              <button type="button" class="cm-btn" id="cm-copy">Copy Brief</button>
+              <button type="button" class="cm-close" id="cm-close" aria-label="Close contract viewer">&times;</button>
+            </div>
+          </div>
+          <h3 class="cm-title" id="cm-title">Contract Title</h3>
+          <div class="cm-meta" id="cm-meta"></div>
+        </header>
+        <div class="cm-body" id="cm-body"></div>
+        <footer class="cm-footer">
+          <button type="button" class="cm-nav-btn" id="cm-prev">&larr; Previous</button>
+          <span class="cm-pos" id="cm-pos">1 / 80</span>
+          <button type="button" class="cm-nav-btn" id="cm-next">Next &rarr;</button>
+        </footer>
+      </div>
+    </dialog>
   </section>
 
   <!-- ======================================================================
@@ -1619,6 +1645,6 @@
   </div>
 
   <script type="module" src="cover.mjs"></script>
-  <script src="app.js?v=20261217k"></script>
+  <script src="app.js?v=20261220a"></script>
 </body>
 </html>

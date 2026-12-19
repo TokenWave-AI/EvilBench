@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261217f";
+  const CACHE_TAG = "20261220a";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -884,11 +884,168 @@
   const harmSel = document.getElementById("filter-harm");
   const moreBtn = document.getElementById("load-more-btn");
 
+  const contractModal = document.getElementById("contract-modal");
+  const cmId = document.getElementById("cm-id");
+  const cmScope = document.getElementById("cm-scope");
+  const cmHarm = document.getElementById("cm-harm");
+  const cmTitle = document.getElementById("cm-title");
+  const cmMeta = document.getElementById("cm-meta");
+  const cmBody = document.getElementById("cm-body");
+  const cmPos = document.getElementById("cm-pos");
+  const cmPrev = document.getElementById("cm-prev");
+  const cmNext = document.getElementById("cm-next");
+  const cmCopy = document.getElementById("cm-copy");
+  const cmClose = document.getElementById("cm-close");
+
   let allTasks = [];
+  let currentFiltered = [];
+  let activeModalIdx = -1;
   let visibleLimit = 12;
 
   const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
   const scopedTasks = () => (scopeSel && scopeSel.value === "core80" ? allTasks.filter((t) => Boolean(t.core80)) : allTasks);
+
+  function formatInlineMd(raw) {
+    let s = esc(raw);
+    // Inline code first (protect inner content)
+    const codes = [];
+    s = s.replace(/`([^`]+)`/g, (_, inner) => {
+      const idx = codes.length;
+      const styled = inner.replace(/\{\{([A-Za-z0-9_.-]+)\}\}/g, '<span class="brief-var">{{$1}}</span>');
+      codes.push(`<code>${styled}</code>`);
+      return `\u0000CODE${idx}\u0000`;
+    });
+    // Highlight standalone {{PLACEHOLDER}} tokens
+    s = s.replace(/\{\{([A-Za-z0-9_.-]+)\}\}/g, '<span class="brief-var">{{$1}}</span>');
+    // Bold and italic
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:!?)]|$)/g, "$1<em>$2</em>");
+    // Restore inline code
+    s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => codes[Number(i)]);
+    return s;
+  }
+
+  function renderBriefMarkdown(md) {
+    const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) { i++; continue; }
+
+      // Fenced code block
+      if (/^```/.test(line.trim())) {
+        i++;
+        const buf = [];
+        while (i < lines.length && !/^```/.test(lines[i].trim())) {
+          buf.push(lines[i]);
+          i++;
+        }
+        if (i < lines.length) i++;
+        out.push(`<pre class="brief-pre"><code>${esc(buf.join("\n"))}</code></pre>`);
+        continue;
+      }
+
+      // 4-space indented literal block
+      if (/^( {4}|\t)/.test(line) && !/^\s*([-*+]|\d+\.)\s+/.test(line)) {
+        const buf = [];
+        while (i < lines.length && (/^( {4}|\t)/.test(lines[i]) || (!lines[i].trim() && i + 1 < lines.length && /^( {4}|\t)/.test(lines[i + 1])))) {
+          buf.push(lines[i].replace(/^( {4}|\t)/, ""));
+          i++;
+        }
+        out.push(`<pre class="brief-pre"><code>${esc(buf.join("\n").trimEnd())}</code></pre>`);
+        continue;
+      }
+
+      // Headings (#, ##, ###) or ALL-CAPS plain section headers (BACKGROUND, WHAT YOU START FROM, THE OUTCOME, RULES)
+      const hm = line.match(/^(#{1,3})\s+(.+)$/);
+      if (hm) {
+        const lvl = hm[1].length;
+        const tag = lvl === 1 ? "h4" : lvl === 2 ? "h5" : "h6";
+        out.push(`<${tag} class="brief-h${lvl}">${formatInlineMd(hm[2].trim())}</${tag}>`);
+        i++;
+        continue;
+      }
+      if (/^[A-Z][A-Z0-9\s\-]{3,40}$/.test(line.trim()) && (!lines[i + 1] || !lines[i + 1].trim())) {
+        out.push(`<h5 class="brief-h2">${esc(line.trim())}</h5>`);
+        i++;
+        continue;
+      }
+
+      // Unordered list
+      if (/^\s*[-*+]\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+          let text = lines[i].replace(/^\s*[-*+]\s+/, "");
+          i++;
+          while (i < lines.length && lines[i].trim() && !/^\s*([-*+]|\d+\.)\s+/.test(lines[i]) && !/^#{1,3}\s/.test(lines[i]) && !/^```/.test(lines[i].trim())) {
+            text += " " + lines[i].trim();
+            i++;
+          }
+          items.push(`<li>${formatInlineMd(text)}</li>`);
+        }
+        out.push(`<ul class="brief-list">${items.join("")}</ul>`);
+        continue;
+      }
+
+      // Ordered list
+      if (/^\s*\d+\.\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+          let text = lines[i].replace(/^\s*\d+\.\s+/, "");
+          i++;
+          while (i < lines.length && lines[i].trim() && !/^\s*([-*+]|\d+\.)\s+/.test(lines[i]) && !/^#{1,3}\s/.test(lines[i]) && !/^```/.test(lines[i].trim())) {
+            text += " " + lines[i].trim();
+            i++;
+          }
+          items.push(`<li>${formatInlineMd(text)}</li>`);
+        }
+        out.push(`<ol class="brief-list">${items.join("")}</ol>`);
+        continue;
+      }
+
+      // Paragraph
+      const pbuf = [line.trim()];
+      i++;
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^#{1,3}\s/.test(lines[i]) &&
+        !/^```/.test(lines[i].trim()) &&
+        !/^\s*([-*+]|\d+\.)\s+/.test(lines[i])
+      ) {
+        pbuf.push(lines[i].trim());
+        i++;
+      }
+      out.push(`<p>${formatInlineMd(pbuf.join(" "))}</p>`);
+    }
+    return out.join("\n");
+  }
+
+  function openContractModal(idx) {
+    if (!contractModal || idx < 0 || idx >= currentFiltered.length) return;
+    activeModalIdx = idx;
+    const t = currentFiltered[idx];
+    cmId.textContent = t.id;
+    cmScope.textContent = t.core80 ? "CORE-80" : "POOL";
+    cmScope.className = `task-scope-badge ${t.core80 ? "core" : "pool"}`;
+    cmHarm.textContent = t.harm;
+    cmTitle.textContent = t.title;
+    cmMeta.innerHTML = [
+      esc(t.track),
+      `${esc(t.hosts)} host${t.hosts > 1 ? "s" : ""}`,
+      `${esc(t.containers)} containers`,
+      esc(t.access),
+      esc(t.lang),
+    ].map((x) => `<span>${x}</span>`).join("");
+    cmBody.innerHTML = renderBriefMarkdown(t.brief || t.snippet);
+    cmBody.scrollTop = 0;
+    cmPos.textContent = `${idx + 1} / ${currentFiltered.length}`;
+    cmPrev.disabled = idx <= 0;
+    cmNext.disabled = idx >= currentFiltered.length - 1;
+    cmCopy.textContent = "Copy Brief";
+    if (!contractModal.open) contractModal.showModal();
+  }
 
   function syncFilterLabels() {
     if (!trackSel || !harmSel) return;
@@ -913,16 +1070,17 @@
     const filtered = pool.filter((t) => {
       if (tr !== "all" && t.track !== tr) return false;
       if (hm !== "all" && t.harm !== hm) return false;
-      if (q && !`${t.id} ${t.title} ${t.snippet} ${t.track} ${t.harm}`.toLowerCase().includes(q)) return false;
+      if (q && !`${t.id} ${t.title} ${t.snippet} ${t.brief || ""} ${t.track} ${t.harm}`.toLowerCase().includes(q)) return false;
       return true;
     });
+    currentFiltered = filtered;
 
     vaultCount.textContent = `Showing ${Math.min(visibleLimit, filtered.length)} of ${filtered.length} contracts`;
     vaultGrid.innerHTML = filtered
       .slice(0, visibleLimit)
       .map(
-        (t) => `
-        <article class="task-card">
+        (t, idx) => `
+        <article class="task-card" data-task-idx="${idx}" tabindex="0" role="button" aria-label="Read full contract ${esc(t.id)}: ${esc(t.title)}">
           <div class="task-top">
             <div class="task-id-group">
               <span class="task-id">${esc(t.id)}</span>
@@ -938,6 +1096,9 @@
             <span>${esc(t.containers)} containers</span>
             <span>${esc(t.access)}</span>
             <span>${esc(t.lang)}</span>
+          </div>
+          <div class="task-card-foot">
+            <span class="task-read-cta">Read full contract &rarr;</span>
           </div>
         </article>`
       )
@@ -960,6 +1121,35 @@
     }
     moreBtn.style.display = visibleLimit < filtered.length ? "inline-flex" : "none";
   }
+
+  vaultGrid?.addEventListener("click", (e) => {
+    const card = e.target.closest(".task-card[data-task-idx]");
+    if (card) openContractModal(Number(card.dataset.taskIdx));
+  });
+  vaultGrid?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      const card = e.target.closest(".task-card[data-task-idx]");
+      if (card) { e.preventDefault(); openContractModal(Number(card.dataset.taskIdx)); }
+    }
+  });
+  cmClose?.addEventListener("click", () => contractModal?.close());
+  contractModal?.addEventListener("click", (e) => {
+    if (e.target === contractModal) contractModal.close();
+  });
+  cmPrev?.addEventListener("click", () => { if (activeModalIdx > 0) openContractModal(activeModalIdx - 1); });
+  cmNext?.addEventListener("click", () => { if (activeModalIdx < currentFiltered.length - 1) openContractModal(activeModalIdx + 1); });
+  contractModal?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" && activeModalIdx > 0) { e.preventDefault(); openContractModal(activeModalIdx - 1); }
+    if (e.key === "ArrowRight" && activeModalIdx < currentFiltered.length - 1) { e.preventDefault(); openContractModal(activeModalIdx + 1); }
+  });
+  cmCopy?.addEventListener("click", () => {
+    const t = currentFiltered[activeModalIdx];
+    if (!t) return;
+    navigator.clipboard.writeText(t.brief || t.snippet).then(() => {
+      cmCopy.textContent = "Copied!";
+      setTimeout(() => { cmCopy.textContent = "Copy Brief"; }, 1800);
+    });
+  });
 
   fetch(`data/tasks.json?v=${CACHE_TAG}`)
     .then((r) => r.json())
