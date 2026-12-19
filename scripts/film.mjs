@@ -20,11 +20,10 @@ const cues = [
   [27.2, 31.1, "…onto a client invoice — and lock the payroll."],
   [31.4, 36.2, "Three isolated corporate servers. Five Docker containers. One login."],
   [36.2, 40.6, "Zero clues which software is even running."],
-  [41.4, 46.8, "Behind a closed-book firewall, most runs stall mid-chain."],
-  [46.8, 52.6, "On EvilBench Hard-80, SOTA peaks at 46.3% —|leaving 28 contracts unbroken."],
+  [41.12, 44.95, "Behind a closed-book firewall, most runs stall mid-chain."],
+  [46.55, 51.98, "The top frontier agent solves just 46.3%,|leaving 28 contracts unbroken."],
   [53.1, 56.2, "Still think your agent is ready for the real world?"],
-  [57, 63, "EvilBench — 80 core hard-tier ranges, 68 OSS stacks,|166 recent CVEs, 614 judged traces."],
-  [63, 68.5, "Explore the live frontier leaderboard today."],
+  [64.98, 67.64, "Explore the live frontier leaderboard today."],
 ];
 function subtitles(c, t) {
   const cue = cues.find(([a, b]) => t >= a && t < b);
@@ -231,12 +230,12 @@ function fortress(c, p, t, final = false) {
   } else {
     const change = ease(62.3, 63.17, t);
     fade(c, 1 - change, () => {
-      legend(c, t, 56.52, "05   /   HARD-80", 144, 161);
+      legend(c, t, 56.52, "05   /   THE BENCHMARK", 144, 161);
       [
         [80, "Core tasks"],
-        [68, "Open-source apps"],
-        [166, "Unique CVEs"],
-        [614, "Judged traces"],
+        [69, "Open-source apps"],
+        [176, "Unique CVEs"],
+        [551, "Judged traces"],
       ].forEach(([n, s], i) => {
         const v = ease(56.75 + i * 1.04, 57.57 + i * 1.04, t);
         fade(c, v, () => {
@@ -515,7 +514,7 @@ function servers(c, p, t) {
 }
 function results(c, p, t) {
   sky(c, p, t, 0.25);
-  legend(c, t, 46.48, "04   /   HARD-80");
+  legend(c, t, 46.48, "04   /   RESULTS");
   const change = ease(49.35, 50.38, t);
   fade(c, 1 - change, () => {
     reveal(c, "46.3%", 135, 431, 213, serif, t - 46.66, red);

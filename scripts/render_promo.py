@@ -8,7 +8,7 @@ Acts (synced to dual-voice neural voiceover + sidechain-ducked Kakegurui electro
   Act II  (12.2 - 23.0s): The Volcano Erupts — Kakegurui obsidian-crimson-gold eruption & Little Devil flips the table
   Act III (23.0 - 41.0s): A Real Business Contract — Brackenridge Vale €44,400 dossier + 3-host live enterprise network
   Act IV  (41.0 - 56.5s): Why Champions Stall — Required 3-Hop Chain vs. Closed-Book Reality (46.3% SOTA · 28/80 Unbroken)
-  Act V   (56.5 - 69.0s): EvilBench Showcase — 80 Core Hard Ranges, 68 OSS Stacks, 166 CVEs, 614 Judged Traces, Leaderboard Live
+  Act V   (56.5 - 69.0s): EvilBench Showcase — 80 Core Hard Ranges, 69 OSS Stacks, 176 CVEs, 551 Judged Traces, Leaderboard Live
 """
 import math
 import os
@@ -360,11 +360,10 @@ def get_subtitle(t):
         (27.2, 31.1, "DEVIL", "...onto a client invoice — and lock the payroll."),
         (31.4, 36.2, "NARRATOR", "Three isolated corporate servers. Five Docker containers. One login."),
         (36.2, 40.6, "NARRATOR", "Zero clues which software is even running."),
-        (41.4, 46.8, "NARRATOR", "Behind a closed-book firewall, most runs stall mid-chain."),
-        (46.8, 52.6, "NARRATOR", "On EvilBench Hard-80, SOTA peaks at 46.3% — leaving 28 contracts unbroken."),
+        (41.12, 44.95, "NARRATOR", "Behind a closed-book firewall, most runs stall mid-chain."),
+        (46.55, 51.98, "NARRATOR", "The top frontier agent solves just 46.3%, leaving 28 contracts unbroken."),
         (53.1, 56.2, "DEVIL", "Still think your agent is ready for the real world?"),
-        (57.0, 63.0, "NARRATOR", "EvilBench: 80 Core Hard-tier ranges, 68 OSS stacks, 166 recent CVEs, 614 judged traces."),
-        (63.0, 68.5, "NARRATOR", "Explore the live frontier leaderboard today."),
+        (64.98, 67.64, "NARRATOR", "Explore the live frontier leaderboard today."),
     ]
     for s0, s1, sp, txt in cues:
         if s0 <= t <= s1:
@@ -677,7 +676,7 @@ def render_act4(t):
     if lt >= 6.0:
         d.rounded_rectangle([978, 696, 1802, 878], radius=14, fill=(46, 8, 18), outline=CRIMSON_HI, width=4)
         d.text((1012, 718), "46.3% SOTA · 28 / 80 UNBROKEN", font=F_H2, fill=CRIMSON_HI)
-        d.text((1012, 784), "Active-5 Union: 65.0% (52/80) · 38 False-Success Overclaims", font=F_BODY, fill=WHITE)
+        d.text((1012, 784), "65.0% Union (52/80) · 45 False-Success Overclaims", font=F_BODY, fill=WHITE)
         d.text((1012, 822), "Default OWASP WAF cuts survival −60.7 pp · Entry Hints +18–25 pp", font=F_SMALL, fill=GOLD_HI)
 
     # Little Devil pops in bottom-right on the cheeky taunt (lt >= 11.8s)
@@ -714,8 +713,8 @@ def render_act5(t):
     # 4 crisp metric cards
     stats = [
         ("80", "CORE HARD RANGES", "65 Multi-Host · 15 Single-Build", CRIMSON_HI),
-        ("68", "LIVE OSS STACKS", "166 CVEs · 85.5% from '25–'26", GOLD_HI),
-        ("46.3%", "SOTA PASS@1", "65% Union · 614 Judged Traces", CRIMSON_HI),
+        ("69", "LIVE OSS STACKS", "176 CVEs · 89.2% from '25–'26", GOLD_HI),
+        ("46.3%", "SOTA PASS@1", "65% Union · 551 Judged Traces", CRIMSON_HI),
         ("−60.7pp", "WAF DROP (D1)", "46.2% Survive Defense-in-Depth", GOLD_HI),
     ]
     for i, (num, lbl, sub, col) in enumerate(stats):

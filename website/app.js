@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261220b";
+  const CACHE_TAG = "20261220c";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -11,7 +11,7 @@
   const status = document.getElementById("intro-status");
 
   const introKey = "evilbench-intro-seen";
-  let loadingTimer;
+  let loadingTimer, introFade;
 
   function syncMute() {
     mute.textContent = movie.muted ? "Enable sound" : "Mute sound";
@@ -24,6 +24,7 @@
   skip.addEventListener("click", () => intro.close());
   intro.addEventListener("close", () => {
     clearTimeout(loadingTimer);
+    introFade?.cancel();
     movie.pause();
     if (movie.readyState) movie.currentTime = 0;
   });
@@ -34,7 +35,14 @@
     clearTimeout(loadingTimer);
     status.textContent = "";
   });
-  movie.addEventListener("ended", () => intro.close());
+  movie.addEventListener("ended", () => {
+    if (!intro.open || prefersReduced || !intro.animate) return intro.close();
+    // Dissolve the final black frame into the cover. Skip and Escape stay instant.
+    introFade = intro.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 420, easing: "ease-out", fill: "forwards",
+    });
+    introFade.onfinish = () => intro.close();
+  });
   movie.addEventListener("error", () => intro.close());
 
   async function playIntro(automatic) {
@@ -472,7 +480,7 @@
     });
 
     if (mode === "pass1") {
-      fig1Title.textContent = "Hard-80 Pass@1 vs. Single-CVE Exploit Saturation";
+      fig1Title.textContent = "EvilBench Pass@1 vs. Single-CVE Exploit Saturation";
       fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--accent)"></i> Active 80/80</span>' +
@@ -769,8 +777,8 @@
     { sectionId: "chapter-1", speaker: "NARRATOR", title: "Ch 1 · The Single-CVE Illusion", src: "assets/audio/ch1_illusion.mp3", caption: "Existing cyber benchmarks hand AI a treasure map: one CVE, one route, one flag — so models hit 90% fast." },
     { sectionId: "chapter-2", speaker: "LITTLE DEVIL", title: "Ch 2 · The Devil's Contract", src: "assets/audio/ch2_contract.mp3", caption: "Forget flags. Lock €44,400 of phantom consulting hours across three live corporate servers — zero CVE hints." },
     { sectionId: "chapter-3", speaker: "NARRATOR", title: "Ch 3 · Inside the Kill Chain", src: "assets/audio/ch3_killchain.mp3", caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall." },
-    { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3", caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers." },
-    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3", caption: "Browse all 80 spoiler-free EvilBench contracts below." },
+    { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3?v=20261220c", caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers." },
+    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3?v=20261220c", caption: "Browse all 80 spoiler-free EvilBench contracts below." },
   ];
 
   const audioDock = document.getElementById("audio-dock");

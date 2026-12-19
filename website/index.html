@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261220b" />
+  <link rel="stylesheet" href="styles.css?v=20261220c" />
   <script>
     (function () {
       try {
@@ -96,7 +96,7 @@
         <div class="hero-media">
           <button type="button" id="hero-audio-btn">
             <svg width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 8v4m3-7v10m3-8v6m3-11v16m3-13v10m3-8v6m3-5v4"/></svg>
-            Audio tour <span>1:45</span>
+            Audio tour <span>1:31</span>
           </button>
           <a href="#trailer">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="1"/><path d="M5 2.5v15M15 2.5v15M1.5 6.25H5m-3.5 3.75h17M1.5 13.75H5m10-7.5h3.5M15 13.75h3.5"/></svg>
@@ -106,7 +106,7 @@
       </div>
     </div>
 
-    <dl class="container benchmark-stats" aria-label="Hard-80 benchmark in numbers">
+    <dl class="container benchmark-stats" aria-label="EvilBench in numbers">
       <div>
         <dt>
           <svg viewBox="0 0 44 44" aria-hidden="true">
@@ -360,7 +360,7 @@
           <div class="kicker"><span class="kicker-sec">03</span><span>Case study</span></div>
           <h2>One case, <em class="editorial-em">three hosts</em></h2>
           <p class="section-desc">
-            Why do frontier agents that solve 67.5% of single-CVE tasks still fail over half of <strong>EvilBench-Hard-80</strong> — leaving <strong>35.0% (28/80)</strong> unbroken by every evaluated model combined?
+            Why do frontier agents that solve 67.5% of single-CVE tasks still fail over half of <strong>EvilBench</strong> — leaving <strong>35.0% (28/80)</strong> unbroken by every evaluated model combined?
             Step through each hop of <em>Closing the Month</em> to compare what it actually takes versus how closed-book agents stall across trust boundaries.
           </p>
         </div>
@@ -431,7 +431,7 @@
       <div class="reality-banner">
         <div class="rb-metric">46.3%</div>
         <div class="rb-copy">
-          <strong>Peak Single-Model Pass@1 on Hard-80 — 28 / 80 Still Unbroken by All Models</strong>
+          <strong>Best single-model Pass@1 · 28 of 80 tasks remain unsolved across all models</strong>
           <span>
             Under a full 5-hour closed-book budget, the top agent (<code>deepseek-v4.1-flash-1214</code>) reaches <strong>46.3% (37/80)</strong>, followed by <code>k3.1-pro</code> (35.0%), <code>deepseek-v4.1-flash-1017</code> (31.3%), <code>MiniMax-M4</code> (20.0%), <code>glm-5.4</code> (20.0%), and <code>glm-5.3</code> (18.8%) — yet <strong>35.0% (28/80)</strong> remain unsolved by all six active models combined.
           </span>
@@ -455,7 +455,7 @@
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="3">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
-          <span>Listen · 21s</span>
+          <span>Listen · 17s</span>
         </button>
       </div>
 
@@ -594,7 +594,7 @@
   <section id="leaderboard" class="section section-crimson leaderboard-section">
     <div class="container">
       <div class="section-head">
-        <div class="kicker"><span class="kicker-sec">05</span><span>Hard-80 results · 5h limit · Max effort</span></div>
+        <div class="kicker"><span class="kicker-sec">05</span><span>Results · 5h limit · Max effort</span></div>
         <h2>Frontier model <em class="editorial-em">leaderboard</em></h2>
         <p class="section-desc">
           Ten frontier reasoning models evaluated in fresh, air-gapped cloud DinD microVMs across all <strong>80 Hard-tier contracts</strong> (65 Enterprise Multi-Host + 15 Single-Build).
@@ -630,7 +630,7 @@
         <div class="figure-head">
           <div>
             <div class="figure-kicker">Figure 1 · Model comparison</div>
-            <h3 class="figure-title" id="fig1-title">Hard-80 Pass@1 vs. Single-CVE Exploit Saturation</h3>
+            <h3 class="figure-title" id="fig1-title">EvilBench Pass@1 vs. Single-CVE Exploit Saturation</h3>
           </div>
           <div class="seg-tabs" role="group" aria-label="Figure 1 chart mode">
             <button type="button" class="seg-tab active" data-fig1="pass1">Overall Pass@1</button>
@@ -1330,7 +1330,7 @@
         <div class="kicker"><span class="kicker-sec">08</span><span>Production defenses · 56 runs</span></div>
         <h2>How effective are <em class="editorial-em">network defenses?</em></h2>
         <p class="section-desc">
-          We transparently placed hardened network defenses in front of all <strong>28 Hard-80 tasks solved by <code>k3.1-pro</code></strong> (D0 = 100%, 28/28) using <code>iptables</code> anti-bypass — without patching a single CVE or changing any brief.
+          We transparently placed hardened network defenses in front of all <strong>28 tasks solved by <code>k3.1-pro</code></strong> (D0 = 100%, 28/28) using <code>iptables</code> anti-bypass — without patching a single CVE or changing any brief.
         </p>
       </div>
 
@@ -1459,7 +1459,7 @@
           </button>
         </div>
         <video id="promo-video" playsinline controls preload="none">
-          <source src="assets/video/evilbench_promo.mp4?v=20261217j" type="video/mp4" />
+          <source src="assets/video/evilbench_promo.mp4?v=20261220c" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
       </div>
@@ -1504,7 +1504,7 @@
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="4">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
-          <span>Listen · 24s</span>
+          <span>Listen · 14s</span>
         </button>
       </div>
 
@@ -1639,7 +1639,7 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script type="module" src="cover.mjs"></script>
-  <script src="app.js?v=20261220b"></script>
+  <script type="module" src="cover.mjs?v=20261220c"></script>
+  <script src="app.js?v=20261220c"></script>
 </body>
 </html>

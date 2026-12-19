@@ -411,7 +411,7 @@ select:focus-visible {
   color: #f8f3eb;
 }
 html:has(.intro-curtain[open]) { overflow: hidden; }
-.intro-curtain::backdrop { background: #09090a; }
+.intro-curtain::backdrop { background: transparent; }
 .intro-curtain::after {
   content: "";
   position: absolute;
@@ -420,6 +420,7 @@ html:has(.intro-curtain[open]) { overflow: hidden; }
   background: #e24a35;
   transform-origin: left;
   transform: scaleX(var(--played));
+  transition: transform 240ms linear;
 }
 .intro-curtain video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .intro-controls {

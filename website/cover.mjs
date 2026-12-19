@@ -17,20 +17,23 @@ function animate(now) {
     timer = setTimeout(wake, 9200 + Math.random() * 4800);
     return;
   }
-  const open = ease(0, 0.67, t) * (1 - ease(2.89, 3.65, t));
+  const scanBlink = 1 - 0.18 * ease(2.08, 2.16, t) * (1 - ease(2.16, 2.26, t));
+  const open = ease(0, 0.67, t) * (1 - ease(2.89, 3.65, t)) * scanBlink;
+  const refocus = ease(2.16, 2.36, t) * (1 - ease(2.48, 2.82, t));
   const gaze =
     side *
     (0.62 +
       0.24 * ease(0.85, 1.09, t) -
       1.67 * ease(1.45, 1.8, t) +
       0.15 * ease(2.1, 2.3, t) +
+      0.1 * refocus +
       0.72 * ease(2.68, 3.12, t));
   context.save();
   // 316 × 316 crop of the engraving. Keep the steeple and birds in front.
   context.scale(2, 2);
   context.translate(158, 107);
   context.scale(1, 0.88);
-  eye(context, iris, t, open, gaze, 0.24 * Math.sin(3 * t));
+  eye(context, iris, t, open, gaze, 0.24 * Math.sin(3 * t) - 0.6 * refocus);
   context.restore();
   frame = requestAnimationFrame(animate);
 }
