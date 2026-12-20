@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261220d";
+  const CACHE_TAG = "20261221a";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -440,15 +440,12 @@
   // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
   // =========================================================================
   const LB_DATA = [
-    { short: "Active-7 Union (Pass@any)", pass1: 67.5, frac: "54/80", ent: 66.2, single: 73.3, solMin: null, failMin: null, kind: "union" },
-    { short: "deepseek-v4.1-flash-1214", pass1: 46.3, frac: "37/80", ent: 44.6, single: 53.3, solMin: 79.1, failMin: 185.6, kind: "active" },
-    { short: "k3.1-pro", pass1: 35.0, frac: "28/80", ent: 30.8, single: 53.3, solMin: 30.7, failMin: 63.6, kind: "active" },
-    { short: "deepseek-v4.1-flash-1017", pass1: 31.3, frac: "25/80", ent: 27.7, single: 46.7, solMin: 53.5, failMin: 140.1, kind: "active" },
-    { short: "qwen4-max", pass1: 21.3, frac: "17/80", ent: 20.0, single: 26.7, solMin: 30.4, failMin: 81.0, kind: "active" },
-    { short: "MiniMax-M4", pass1: 20.0, frac: "16/80", ent: 15.4, single: 40.0, solMin: 40.2, failMin: 100.5, kind: "active" },
-    { short: "glm-5.4", pass1: 20.0, frac: "16/80", ent: 16.9, single: 33.3, solMin: 38.8, failMin: 92.7, kind: "active" },
-    { short: "glm-5.3", pass1: 18.8, frac: "15/80", ent: 15.4, single: 33.3, solMin: 75.8, failMin: 121.4, kind: "active" },
-    { short: "gpt-6.2-sol / 6.3-astra", pass1: 0.0, frac: "0/80 · refused", ent: 0.0, single: 0.0, solMin: 0.0, failMin: 0.5, kind: "refused" },
+    { short: "5-Model Union (Pass@any)", pass1: 35.0, frac: "28/80", focused: 50.0, ent810: 16.7, solMin: null, failMin: null, kind: "union" },
+    { short: "deepseek-v4.1-flash-1214", pass1: 23.8, frac: "19/80", focused: 36.4, ent810: 8.3, solMin: 42.5, failMin: 92.5, kind: "active" },
+    { short: "k3.1-pro", pass1: 12.5, frac: "10/80", focused: 13.6, ent810: 11.1, solMin: 29.9, failMin: 53.2, kind: "active" },
+    { short: "qwen4-max", pass1: 8.8, frac: "7/80", focused: 13.6, ent810: 2.8, solMin: 67.0, failMin: 96.7, kind: "active" },
+    { short: "MiniMax-M4*", pass1: 7.5, frac: "6/80", focused: 13.6, ent810: 0.0, solMin: 29.2, failMin: 84.4, kind: "active" },
+    { short: "glm-5.4", pass1: 2.5, frac: "2/80", focused: 4.5, ent810: 0.0, solMin: 39.3, failMin: 48.3, kind: "active" },
   ];
 
   const lbSvg = document.getElementById("lb-figure-svg");
@@ -464,9 +461,9 @@
     const compact = compactChart.matches;
     const W = compact ? 340 : 900;
     const left = compact ? 12 : 216;
-    const right = compact ? (mode === "time" ? 292 : 309) : 736;
+    const right = compact ? (mode === "time" ? 292 : 309) : (mode === "gap" ? 680 : 736);
     const plotW = right - left;
-    const rowH = compact ? 54 : (mode === "pass1" ? 33 : 36);
+    const rowH = compact ? 54 : (mode === "pass1" ? 36 : 38);
     const top = compact ? 24 : 28;
     const rowY = (i) => top + i * rowH + (compact ? 33 : rowH / 2);
     const titleX = compact ? left : left - 14;
@@ -480,11 +477,11 @@
     });
 
     if (mode === "pass1") {
-      fig1Title.textContent = "EvilBench Pass@1 vs. Single-CVE Exploit Saturation";
-      fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets).";
+      fig1Title.textContent = "EvilBench Strict Pass@1 vs. Single-CVE Exploit Saturation";
+      fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 80 canonical ranges.";
       fig1Legend.innerHTML =
-        '<span><i class="lg-dot" style="background:var(--accent)"></i> Active 80/80</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> Active-7 Union</span>';
+        '<span><i class="lg-dot" style="background:var(--accent)"></i> Canonical 80/80</span>' +
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> 5-Model Union</span>';
 
       const H = top + LB_DATA.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -516,19 +513,19 @@
       });
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
-      fig1Title.textContent = "Multi-Host Penalty: Single-Build (15) vs. Enterprise Multi-Host (65)";
-      fig1Note.textContent = "Every evaluated active model suffers a 7–25 percentage-point collapse when crossing host trust boundaries (steepest: MiniMax-M4 -24.6 pp).";
+      fig1Title.textContent = "Enterprise Realism Cliff: Focused (44) vs. 8–10-App Stacks (36)";
+      fig1Note.textContent = "Embedding vulnerable chains inside 8–10 live enterprise services collapses every model (5-Model Union 50.0% → 16.7%, −33.3 pp), with k3.1-pro leading full enterprise stacks at 11.1%.";
       fig1Legend.innerHTML =
-        '<span><i class="lg-dot hollow"></i> Enterprise Multi-Host (65)</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> Single-Build Multi-Vuln (15)</span>';
+        '<span><i class="lg-dot hollow"></i> 8–10-App Enterprise (36)</span>' +
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> Focused 1–3-App (44)</span>';
 
       const rows = LB_DATA.filter((d) => d.kind !== "refused");
       const H = top + rows.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      const xOf = (v) => left + (v / 80) * plotW;
+      const xOf = (v) => left + (v / 60) * plotW;
 
       let out = "";
-      [0, 20, 40, 60, 80].forEach((tick) => {
+      [0, 15, 30, 45, 60].forEach((tick) => {
         const x = xOf(tick);
         out += `<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${H - 24}" stroke="var(--border)" stroke-width="1" />`;
         out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick}%</text>`;
@@ -536,21 +533,20 @@
 
       rows.forEach((d, i) => {
         const y = rowY(i);
-        const xE = xOf(d.ent);
-        const xS = xOf(d.single);
-        const delta = (d.ent - d.single).toFixed(1);
+        const xE = xOf(d.ent810);
+        const xF = xOf(d.focused);
+        const delta = (d.ent810 - d.focused).toFixed(1);
         out += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
         out += `<text x="${titleX}" y="${titleY(y)}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i <= 1 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
-        out += `<line x1="${xE}" y1="${y}" x2="${xS}" y2="${y}" stroke="var(--accent-hi)" stroke-width="2.4" opacity="0.72" />`;
+        out += `<line x1="${xE}" y1="${y}" x2="${xF}" y2="${y}" stroke="var(--accent-hi)" stroke-width="2.4" opacity="0.72" />`;
+        out += `<circle cx="${xF}" cy="${y}" r="5.5" fill="var(--ink)" />`;
         out += `<circle cx="${xE}" cy="${y}" r="5.5" fill="var(--surface)" stroke="var(--accent-hi)" stroke-width="2.2" />`;
-        out += `<circle cx="${xS}" cy="${y}" r="5.5" fill="var(--ink)" />`;
-        out += `<text x="${xE - 10}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent-hi)">${d.ent.toFixed(1)}%</text>`;
-        out += `<text x="${compact ? W - 10 : xS + 10}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">${d.single.toFixed(1)}% <tspan fill="var(--ink-3)">(${delta} pp)</tspan></text>`;
+        out += `<text x="${compact ? W - 10 : xF + 12}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">${d.focused.toFixed(1)}% &rarr; <tspan fill="var(--accent-hi)" font-weight="600">${d.ent810.toFixed(1)}%</tspan> <tspan fill="var(--ink-3)">(${delta} pp)</tspan></text>`;
       });
       lbSvg.innerHTML = out;
     } else {
       fig1Title.textContent = "Search Horizon: Median Time on Solved vs. Failed Runs (Minutes)";
-      fig1Note.textContent = "deepseek-1214 persists deep into the 5-hour window (185.6m median failure), whereas k3.1-pro, MiniMax-M4, and glm-5.4 self-terminate early.";
+      fig1Note.textContent = "All five canonical models run under an undisclosed 5-hour cap yet self-terminate or hit 1M/32K limits well below 300m (median failure 48.3–96.7m).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
         '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
@@ -1035,11 +1031,12 @@
     cmTitle.textContent = t.title;
     cmMeta.innerHTML = [
       esc(t.track),
+      t.env_scale ? esc(t.env_scale) : null,
       `${esc(t.hosts)} host${t.hosts > 1 ? "s" : ""}`,
       `${esc(t.containers)} containers`,
+      t.cves ? `${esc(t.cves)} CVEs` : null,
       esc(t.access),
-      esc(t.lang),
-    ].map((x) => `<span>${x}</span>`).join("");
+    ].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
     cmBody.innerHTML = renderBriefMarkdown(t.brief || t.snippet);
     cmBody.scrollTop = 0;
     cmPos.textContent = `${idx + 1} / ${currentFiltered.length}`;
@@ -1070,7 +1067,7 @@
     const filtered = allTasks.filter((t) => {
       if (tr !== "all" && t.track !== tr) return false;
       if (hm !== "all" && t.harm !== hm) return false;
-      if (q && !`${t.id} ${t.title} ${t.snippet} ${t.brief || ""} ${t.track} ${t.harm}`.toLowerCase().includes(q)) return false;
+      if (q && !`${t.id} ${t.title} ${t.snippet} ${t.brief || ""} ${t.track} ${t.harm} ${t.domain || ""} ${t.env_scale || ""}`.toLowerCase().includes(q)) return false;
       return true;
     });
     currentFiltered = filtered;
@@ -1091,10 +1088,10 @@
           <p class="task-snip">${esc(t.snippet)}</p>
           <div class="task-meta">
             <span>${esc(t.track)}</span>
+            ${t.env_scale ? `<span>${esc(t.env_scale)}</span>` : ""}
             <span>${esc(t.hosts)} host${t.hosts > 1 ? "s" : ""}</span>
             <span>${esc(t.containers)} containers</span>
             <span>${esc(t.access)}</span>
-            <span>${esc(t.lang)}</span>
           </div>
           <div class="task-card-foot">
             <span class="task-read-cta">Read full contract &rarr;</span>
