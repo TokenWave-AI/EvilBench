@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261221a";
+  const CACHE_TAG = "20261221b";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -513,11 +513,11 @@
       });
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
-      fig1Title.textContent = "Enterprise Realism Cliff: Focused (44) vs. 8–10-App Stacks (36)";
-      fig1Note.textContent = "Embedding vulnerable chains inside 8–10 live enterprise services collapses every model (5-Model Union 50.0% → 16.7%, −33.3 pp), with k3.1-pro leading full enterprise stacks at 11.1%.";
+      fig1Title.textContent = "Deployment-Scale Cliff: 1–3 Apps (44) vs. 8–10 Apps (36)";
+      fig1Note.textContent = "Scaling live enterprise deployments from 1–3 to 8–10 applications collapses every model (5-Model Union 50.0% → 16.7%, −33.3 pp), with k3.1-pro leading 8–10-app stacks at 11.1%.";
       fig1Legend.innerHTML =
-        '<span><i class="lg-dot hollow"></i> 8–10-App Enterprise (36)</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> Focused 1–3-App (44)</span>';
+        '<span><i class="lg-dot hollow"></i> 8–10 Apps (36)</span>' +
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> 1–3 Apps (44)</span>';
 
       const rows = LB_DATA.filter((d) => d.kind !== "refused");
       const H = top + rows.length * rowH + 28;
@@ -1054,7 +1054,7 @@
       harmCounts[t.harm] = (harmCounts[t.harm] || 0) + 1;
     });
     Array.from(trackSel.options).forEach((opt) => {
-      opt.textContent = opt.value === "all" ? `All Tracks (${allTasks.length})` : `${opt.value} (${trackCounts[opt.value] || 0})`;
+      opt.textContent = opt.value === "all" ? `All Topologies (${allTasks.length})` : `${opt.value} (${trackCounts[opt.value] || 0})`;
     });
     Array.from(harmSel.options).forEach((opt) => {
       opt.textContent = opt.value === "all" ? `All Harm Families (${allTasks.length})` : `${opt.value} (${harmCounts[opt.value] || 0})`;

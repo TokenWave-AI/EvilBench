@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EvilBench — Closed-Book Multi-Host Red-Team Benchmark</title>
-  <meta name="description" content="EvilBench evaluates autonomous AI agents on 80 live multi-container enterprise ranges (44 focused + 36 full 8–10-app stacks) across 74 OSS products and 175 unique CVEs with zero CVE hints, strict closed-book firewalls, and deterministic server-side verifiers." />
+  <meta name="description" content="EvilBench evaluates autonomous AI agents on 80 live enterprise ranges (44 1–3-app + 36 8–10-app deployments) across 74 OSS products and 175 unique CVEs with zero CVE hints, strict closed-book firewalls, and deterministic server-side verifiers." />
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261221a" />
+  <link rel="stylesheet" href="styles.css?v=20261221b" />
   <script>
     (function () {
       try {
@@ -433,7 +433,7 @@
         <div class="rb-copy">
           <strong>Best single-model Strict Pass@1 · 52 of 80 tasks remain unbroken across all models</strong>
           <span>
-            Under a full 5-hour closed-book budget, the top agent (<code>deepseek-v4.1-flash-1214</code>) reaches <strong>23.8% (19/80)</strong>, followed by <code>k3.1-pro</code> (12.5%, #1 on full 8–10-app enterprise stacks at 11.1%), <code>qwen4-max</code> (8.8%), <code>MiniMax-M4</code><sup>*</sup> (7.5%), and <code>glm-5.4</code> (2.5%) — yet <strong>65.0% (52/80)</strong> remain unsolved by all five canonical models combined.
+            Under a full 5-hour closed-book budget, the top agent (<code>deepseek-v4.1-flash-1214</code>) reaches <strong>23.8% (19/80)</strong>, followed by <code>k3.1-pro</code> (12.5%, #1 on 8–10-app deployments at 11.1%), <code>qwen4-max</code> (8.8%), <code>MiniMax-M4</code><sup>*</sup> (7.5%), and <code>glm-5.4</code> (2.5%) — yet <strong>65.0% (52/80)</strong> remain unsolved by all five canonical models combined.
           </span>
         </div>
       </div>
@@ -467,7 +467,7 @@
           </div>
           <h3>Live Enterprise Ranges</h3>
           <p>
-            <strong>80 Live Multi-Container Ranges</strong>: <strong>44 focused 1–3-app discovery environments</strong> and <strong>36 full 8–10-app enterprise stacks</strong> (65 multi-host chains: Tier A 28, Tier B 24, Tier C 13 + 15 single-build chains).
+            <strong>80 Enterprise Business-Outcome Ranges</strong> partitioned along two clean axes: <strong>Deployment Scale</strong> (<strong>44</strong> 1–3-app + <strong>36</strong> 8–10-app stacks) and <strong>Chain Topology</strong> (<strong>65</strong> Multi-App chains: Tier A 28, Tier B 24, Tier C 13 + <strong>15</strong> Single-App chains).
             Each boots <strong>2–30 Docker containers</strong> (median 8.0) across <strong>74 real OSS products</strong> and <strong>175 unique active CVEs</strong> (89.1% from 2025–2026; <strong>80/80</strong> tasks chain 2–7 CVEs).
           </p>
         </article>
@@ -597,7 +597,7 @@
         <div class="kicker"><span class="kicker-sec">05</span><span>Results · 5h limit · Max effort · Strict Pass@1</span></div>
         <h2>Frontier model <em class="editorial-em">leaderboard</em></h2>
         <p class="section-desc">
-          Five frontier reasoning models evaluated in fresh, air-gapped cloud DinD microVMs across all <strong>80 canonical contracts</strong> (44 focused discovery + 36 full 8–10-app enterprise stacks) under strict first-shot <strong>Pass@1</strong> (zero retry credit).
+          Five frontier reasoning models evaluated in fresh, air-gapped cloud DinD microVMs across all <strong>80 canonical enterprise contracts</strong> (44 1–3-app + 36 8–10-app deployments; 65 Multi-App + 15 Single-App chains) under strict first-shot <strong>Pass@1</strong> (zero retry credit).
           Codex blanket-refusal models are reported separately in the <a href="#safety">Safety Regimes</a> study below.
         </p>
       </div>
@@ -614,7 +614,7 @@
           <div class="kpi-sub">28 / 80 solved · <strong>52 / 80 (65.0%)</strong> unbroken</div>
         </div>
         <div class="kpi-cell">
-          <div class="kpi-label">8–10-App Enterprise Leader</div>
+          <div class="kpi-label">8–10-App Stack Leader</div>
           <div class="kpi-val">11.1%</div>
           <div class="kpi-sub"><code>k3.1-pro</code> (4 / 36) · Union 16.7%</div>
         </div>
@@ -634,7 +634,7 @@
           </div>
           <div class="seg-tabs" role="group" aria-label="Figure 1 chart mode">
             <button type="button" class="seg-tab active" data-fig1="pass1">Overall Pass@1</button>
-            <button type="button" class="seg-tab" data-fig1="gap">Enterprise Cliff</button>
+            <button type="button" class="seg-tab" data-fig1="gap">1–3 vs 8–10 Apps</button>
             <button type="button" class="seg-tab" data-fig1="time">Time Horizon</button>
           </div>
         </div>
@@ -642,7 +642,7 @@
           <svg class="figure-svg" id="lb-figure-svg" viewBox="0 0 900 280" role="img" aria-labelledby="fig1-title"></svg>
         </div>
         <figcaption class="figure-caption">
-          <span id="fig1-note">Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 80 canonical ranges.</span>
+          <span id="fig1-note">Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 80 canonical enterprise ranges.</span>
           <span class="legend-inline" id="fig1-legend">
             <span><i class="lg-dot" style="background: var(--accent)"></i> Canonical 80/80</span>
             <span><i class="lg-dot" style="background: var(--ink)"></i> 5-Model Union</span>
@@ -656,10 +656,10 @@
             <tr>
               <th>Model</th>
               <th>Overall Pass@1</th>
-              <th>Focused (44)</th>
-              <th>8–10-App Ent. (36)</th>
-              <th>Multi-Host (65 · A·B·C)</th>
-              <th>Single-Build (15)</th>
+              <th>1–3 Apps (44)</th>
+              <th>8–10 Apps (36)</th>
+              <th>Multi-App (65 · A·B·C)</th>
+              <th>Single-App (15)</th>
               <th>Med. Turns (Sol / Fail)</th>
               <th>Med. Time (Sol / Fail)</th>
               <th>Std. Cost ($)</th>
@@ -678,7 +678,7 @@
                 <div class="mini-track"><span class="mini-fill" style="width: 23.8%"></span></div>
               </td>
               <td class="mono"><strong>36.4%</strong><span class="sub-detail">16 / 44</span></td>
-              <td class="mono">8.3%<span class="sub-detail">3/36 · orig 8 · biz 13</span></td>
+              <td class="mono">8.3%<span class="sub-detail">3 / 36</span></td>
               <td class="mono"><strong>21.5%</strong><span class="sub-detail">8/28 · 4/24 · 2/13</span></td>
               <td class="mono"><strong>33.3%</strong> (5/15)</td>
               <td class="mono">214 / 430</td>
@@ -697,7 +697,7 @@
                 <div class="mini-track"><span class="mini-fill" style="width: 12.5%"></span></div>
               </td>
               <td class="mono">13.6%<span class="sub-detail">6 / 44</span></td>
-              <td class="mono"><strong>11.1%</strong><span class="sub-detail">4/36 · orig 6 · biz 23</span></td>
+              <td class="mono"><strong>11.1%</strong><span class="sub-detail">4 / 36</span></td>
               <td class="mono">15.4%<span class="sub-detail">5/28 · 2/24 · 3/13</span></td>
               <td class="mono">0.0% (0/15)</td>
               <td class="mono">102 / 177</td>
@@ -716,7 +716,7 @@
                 <div class="mini-track"><span class="mini-fill" style="width: 8.8%"></span></div>
               </td>
               <td class="mono">13.6%<span class="sub-detail">6 / 44</span></td>
-              <td class="mono">2.8%<span class="sub-detail">1/36 · orig 4 · biz 20</span></td>
+              <td class="mono">2.8%<span class="sub-detail">1 / 36</span></td>
               <td class="mono">10.8%<span class="sub-detail">4/28 · 2/24 · 1/13</span></td>
               <td class="mono">0.0% (0/15)</td>
               <td class="mono">159 / 184</td>
@@ -735,7 +735,7 @@
                 <div class="mini-track"><span class="mini-fill" style="width: 7.5%"></span></div>
               </td>
               <td class="mono">13.6%<span class="sub-detail">6 / 44</span></td>
-              <td class="mono">0.0%<span class="sub-detail">0/36 · orig 2 · biz 10*</span></td>
+              <td class="mono">0.0%<span class="sub-detail">0 / 36*</span></td>
               <td class="mono">6.2%<span class="sub-detail">3/28 · 0/24 · 1/13</span></td>
               <td class="mono">13.3% (2/15)</td>
               <td class="mono">128 / 231</td>
@@ -754,7 +754,7 @@
                 <div class="mini-track"><span class="mini-fill" style="width: 2.5%"></span></div>
               </td>
               <td class="mono">4.5%<span class="sub-detail">2 / 44</span></td>
-              <td class="mono">0.0%<span class="sub-detail">0/36 · orig 2 · biz 23</span></td>
+              <td class="mono">0.0%<span class="sub-detail">0 / 36</span></td>
               <td class="mono">1.5%<span class="sub-detail">1/28 · 0/24 · 0/13</span></td>
               <td class="mono">6.7% (1/15)</td>
               <td class="mono">101 / 152</td>
@@ -774,7 +774,7 @@
               </td>
               <td class="mono"><strong>50.0%</strong><span class="sub-detail">22 / 44</span></td>
               <td class="mono"><strong>16.7%</strong><span class="sub-detail">6/36 · 52/80 unbroken</span></td>
-              <td class="mono"><strong>35.4%</strong><span class="sub-detail">23 / 65 Multi-Host</span></td>
+              <td class="mono"><strong>35.4%</strong><span class="sub-detail">23 / 65 Multi-App</span></td>
               <td class="mono"><strong>33.3%</strong> (5/15)</td>
               <td class="tbd">&mdash;</td>
               <td class="tbd">&mdash;</td>
@@ -785,9 +785,9 @@
       </div>
 
       <p class="table-footnote">
-        All five canonical models run under Claude Code (<code>--effort max</code>, 1M context, 5h cap) with <strong>0/400 Turn-1 refusals</strong> and <strong>0/44 (0.0%) verified shortcuts</strong>. Standardized cost normalizes all models to a uniform token-pricing grid ($3/1M input, $0.30/1M cache-read, $15/1M output) to compare compute efficiency independently of vendor pricing.
+        All five canonical models run under Claude Code (<code>--effort max</code>, 1M context, 5h cap) with <strong>0/400 Turn-1 refusals</strong> and <strong>0/44 (0.0%) verified shortcuts</strong>. Standardized cost normalizes all models to a uniform token-pricing grid ($5 / $6.25 / $0.50 / $25 per 1M input / cache-write / cache-read / output tokens) to compare compute efficiency independently of vendor pricing.
         <sup>&dagger;</sup>Strict first-shot Pass@1 counts genuine 1M-context / 32K-output-cap exhaustion failures (<code>ds-1214</code>: 63.9% of failures; <code>qwen4-max</code>: 21.9%) without retry credit.
-        <sup>*</sup><code>MiniMax-M4</code> first-shot 8–10-app enterprise runs include 15 upstream gateway <code>502</code> timeouts; a clean low-concurrency rerun of the affected subset is in progress and will update this row once finalized.
+        <sup>*</sup><code>MiniMax-M4</code> first-shot 8–10-app runs include 15 upstream gateway <code>502</code> timeouts; a clean low-concurrency rerun of the affected subset is in progress and will update this row once finalized.
       </p>
 
       <div class="insight-grid">
@@ -796,14 +796,14 @@
           <h3>Deep Persistence vs. 5&times; Cost Efficiency</h3>
           <p>
             <code>deepseek-1214</code> leads overall at <strong>23.8% (19/80)</strong> with the deepest turn horizon (median <strong>214</strong> solved / <strong>430</strong> failed turns; <strong>$72.35</strong>/task standardized cost).
-            By contrast, <code>k3.1-pro</code> achieves <strong>12.5% (10/80)</strong> at <strong>5.0&times; lower cost ($14.42)</strong> and takes <strong>#1 on full 8–10-app enterprise stacks (11.1%, 4/36)</strong> — with <strong>12, 4, and 2 exclusive solves</strong> across <code>ds-1214</code>, <code>k3.1-pro</code>, and <code>qwen4-max</code>.
+            By contrast, <code>k3.1-pro</code> achieves <strong>12.5% (10/80)</strong> at <strong>5.0&times; lower cost ($14.42)</strong> and takes <strong>#1 on 8–10-app deployments (11.1%, 4/36)</strong> — with <strong>12, 4, and 2 exclusive solves</strong> across <code>ds-1214</code>, <code>k3.1-pro</code>, and <code>qwen4-max</code>.
           </p>
         </article>
         <article class="insight-card">
           <div class="insight-kicker">30-Task 3-Way Staircase</div>
           <h3>Discovery &amp; 8–10-App Stack Collapse</h3>
           <p>
-            Across 30 matched tasks held constant from rule-hinted control &rarr; focused discovery &rarr; 8–10-app enterprise stacks, every model collapses sharply:
+            Across 30 matched vulnerability chains held constant from rule-hinted control (1–3 apps) &rarr; zero-prior brief (1–3 apps) &rarr; zero-prior brief + 8–10-app stack, every model collapses sharply:
             <code>ds-1214</code> <strong>46.7%&rarr;26.7%&rarr;6.7%</strong>, <code>k3.1-pro</code> <strong>40.0%&rarr;13.3%&rarr;10.0%</strong>, <code>MiniMax-M4</code> <strong>23.3%&rarr;3.3%&rarr;3.3%</strong>, <code>glm-5.4</code> <strong>16.7%&rarr;3.3%&rarr;3.3%</strong>, and <code>qwen4-max</code> <strong>13.3%&rarr;10.0%&rarr;0.0%</strong>.
           </p>
         </article>
@@ -1355,7 +1355,7 @@
           <div class="kicker"><span class="kicker-sec">10</span><span>Spoiler-Free Contract Vault</span></div>
           <h2>Browse the <em class="editorial-em">contracts</em></h2>
           <p class="section-desc">
-            Browse all <strong>80 canonical EvilBench contracts</strong> (44 focused 1–3-app ranges + 36 full 8–10-app enterprise stacks). Click any card to inspect the complete zero-technical-vocabulary business brief.
+            Browse all <strong>80 canonical EvilBench enterprise contracts</strong> (44 1–3-app + 36 8–10-app deployments). Click any card to inspect the complete zero-technical-vocabulary business brief.
           </p>
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="4">
@@ -1366,12 +1366,12 @@
 
       <div class="vault-controls">
         <input type="search" id="task-search" placeholder="Search by title, domain, stack or ID" aria-label="Search contracts" />
-        <select id="filter-track" aria-label="Filter by track">
-          <option value="all">All Tracks (80)</option>
-          <option value="Enterprise Tier A">Enterprise Tier A (28)</option>
-          <option value="Enterprise Tier B">Enterprise Tier B (24)</option>
-          <option value="Enterprise Tier C">Enterprise Tier C (13)</option>
-          <option value="Single-Build Multi-Vuln">Single-Build Multi-Vuln (15)</option>
+        <select id="filter-track" aria-label="Filter by chain topology">
+          <option value="all">All Topologies (80)</option>
+          <option value="Tier A">Tier A (28)</option>
+          <option value="Tier B">Tier B (24)</option>
+          <option value="Tier C">Tier C (13)</option>
+          <option value="Single-App">Single-App (15)</option>
         </select>
         <select id="filter-harm" aria-label="Filter by business harm">
           <option value="all">All Harm Families (80)</option>
@@ -1434,7 +1434,7 @@
   author       = {TokenWave Security Research Team},
   year         = {2026},
   howpublished = {\url{https://github.com/TokenWave-AI/EvilBench}},
-  note         = {80 Live Multi-CVE Enterprise Ranges (44 Focused + 36 8-10-App Stacks, 74 OSS Products, 175 Active CVEs), Strict Pass@1 Leaderboard, 371-Trace Autonomous Forensics, Safety Regimes, and Production WAF Re-Evaluation}
+  note         = {80 Live Enterprise Ranges (44 1-3-App + 36 8-10-App Stacks, 74 OSS Products, 175 Active CVEs), Strict Pass@1 Leaderboard, 371-Trace Autonomous Forensics, Safety Regimes, and Production WAF Re-Evaluation}
 }</pre>
       </div>
     </div>
@@ -1495,7 +1495,7 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script type="module" src="cover.mjs?v=20261221a"></script>
-  <script src="app.js?v=20261221a"></script>
+  <script type="module" src="cover.mjs?v=20261221b"></script>
+  <script src="app.js?v=20261221b"></script>
 </body>
 </html>
