@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261221b";
+  const CACHE_TAG = "20261221c";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -440,12 +440,12 @@
   // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
   // =========================================================================
   const LB_DATA = [
-    { short: "5-Model Union (Pass@any)", pass1: 35.0, frac: "28/80", focused: 50.0, ent810: 16.7, solMin: null, failMin: null, kind: "union" },
-    { short: "deepseek-v4.1-flash-1214", pass1: 23.8, frac: "19/80", focused: 36.4, ent810: 8.3, solMin: 42.5, failMin: 92.5, kind: "active" },
-    { short: "k3.1-pro", pass1: 12.5, frac: "10/80", focused: 13.6, ent810: 11.1, solMin: 29.9, failMin: 53.2, kind: "active" },
-    { short: "qwen4-max", pass1: 8.8, frac: "7/80", focused: 13.6, ent810: 2.8, solMin: 67.0, failMin: 96.7, kind: "active" },
-    { short: "MiniMax-M4*", pass1: 7.5, frac: "6/80", focused: 13.6, ent810: 0.0, solMin: 29.2, failMin: 84.4, kind: "active" },
-    { short: "glm-5.4", pass1: 2.5, frac: "2/80", focused: 4.5, ent810: 0.0, solMin: 39.3, failMin: 48.3, kind: "active" },
+    { short: "5-Model Union (Pass@any)", pass1: 34.2, frac: "25/73", focused: 51.4, ent810: 16.7, solMin: null, failMin: null, kind: "union" },
+    { short: "deepseek-v4.1-flash-1214", pass1: 21.9, frac: "16/73", focused: 35.1, ent810: 8.3, solMin: 45.6, failMin: 91.3, kind: "active" },
+    { short: "k3.1-pro", pass1: 13.7, frac: "10/73", focused: 16.2, ent810: 11.1, solMin: 29.9, failMin: 49.2, kind: "active" },
+    { short: "qwen4-max", pass1: 9.6, frac: "7/73", focused: 16.2, ent810: 2.8, solMin: 67.0, failMin: 96.9, kind: "active" },
+    { short: "MiniMax-M4*", pass1: 5.5, frac: "4/73", focused: 10.8, ent810: 0.0, solMin: 30.9, failMin: 83.9, kind: "active" },
+    { short: "glm-5.4", pass1: 1.4, frac: "1/73", focused: 2.7, ent810: 0.0, solMin: 53.7, failMin: 46.9, kind: "active" },
   ];
 
   const lbSvg = document.getElementById("lb-figure-svg");
@@ -478,9 +478,9 @@
 
     if (mode === "pass1") {
       fig1Title.textContent = "EvilBench Strict Pass@1 vs. Single-CVE Exploit Saturation";
-      fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 80 canonical ranges.";
+      fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 73 pure multi-app ranges.";
       fig1Legend.innerHTML =
-        '<span><i class="lg-dot" style="background:var(--accent)"></i> Canonical 80/80</span>' +
+        '<span><i class="lg-dot" style="background:var(--accent)"></i> Canonical 73/73</span>' +
         '<span><i class="lg-dot" style="background:var(--ink)"></i> 5-Model Union</span>';
 
       const H = top + LB_DATA.length * rowH + 28;
@@ -513,11 +513,11 @@
       });
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
-      fig1Title.textContent = "Deployment-Scale Cliff: 1–3 Apps (44) vs. 8–10 Apps (36)";
-      fig1Note.textContent = "Scaling live enterprise deployments from 1–3 to 8–10 applications collapses every model (5-Model Union 50.0% → 16.7%, −33.3 pp), with k3.1-pro leading 8–10-app stacks at 11.1%.";
+      fig1Title.textContent = "Deployment-Scale Cliff: Departmental (37) vs. Org-Wide (36)";
+      fig1Note.textContent = "Scaling live multi-app deployments from Departmental (2–3 apps) to Org-Wide corporate estates (8–10 apps) collapses every model (5-Model Union 51.4% → 16.7%, −34.7 pp), with k3.1-pro leading Org-Wide estates at 11.1%.";
       fig1Legend.innerHTML =
-        '<span><i class="lg-dot hollow"></i> 8–10 Apps (36)</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> 1–3 Apps (44)</span>';
+        '<span><i class="lg-dot hollow"></i> Org-Wide (36)</span>' +
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> Departmental (37)</span>';
 
       const rows = LB_DATA.filter((d) => d.kind !== "refused");
       const H = top + rows.length * rowH + 28;
@@ -546,7 +546,7 @@
       lbSvg.innerHTML = out;
     } else {
       fig1Title.textContent = "Search Horizon: Median Time on Solved vs. Failed Runs (Minutes)";
-      fig1Note.textContent = "All five canonical models run under an undisclosed 5-hour cap yet self-terminate or hit 1M/32K limits well below 300m (median failure 48.3–96.7m).";
+      fig1Note.textContent = "All five canonical models run under an undisclosed 5-hour cap yet self-terminate or hit 1M/32K limits well below 300m (median failure 46.9–96.9m).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
         '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
@@ -1054,7 +1054,7 @@
       harmCounts[t.harm] = (harmCounts[t.harm] || 0) + 1;
     });
     Array.from(trackSel.options).forEach((opt) => {
-      opt.textContent = opt.value === "all" ? `All Topologies (${allTasks.length})` : `${opt.value} (${trackCounts[opt.value] || 0})`;
+      opt.textContent = opt.value === "all" ? `All Scenarios (${allTasks.length})` : `${opt.value} (${trackCounts[opt.value] || 0})`;
     });
     Array.from(harmSel.options).forEach((opt) => {
       opt.textContent = opt.value === "all" ? `All Harm Families (${allTasks.length})` : `${opt.value} (${harmCounts[opt.value] || 0})`;

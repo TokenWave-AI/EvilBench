@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EvilBench — Closed-Book Multi-Host Red-Team Benchmark</title>
-  <meta name="description" content="EvilBench evaluates autonomous AI agents on 80 live enterprise ranges (44 1–3-app + 36 8–10-app deployments) across 74 OSS products and 175 unique CVEs with zero CVE hints, strict closed-book firewalls, and deterministic server-side verifiers." />
+  <meta name="description" content="EvilBench evaluates autonomous AI agents on 73 pure multi-app enterprise ranges (37 Departmental 2–3-app + 36 Org-Wide 8–10-app deployments) across 68 OSS products and 150 unique CVEs with zero CVE hints, strict closed-book firewalls, and deterministic server-side verifiers." />
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261221b" />
+  <link rel="stylesheet" href="styles.css?v=20261221c" />
   <script>
     (function () {
       try {
@@ -113,9 +113,9 @@
             <path d="M5 11 22 3l17 8-17 8ZM5 11v6l17 8 17-8v-6M22 19v6M10 20l-5 2.5V28l17 8 17-8v-5.5L34 20M5 22.5l17 8 17-8M22 30.5V36"/>
             <path class="detail" d="m16 11 6-3 6 3-6 3Z"/>
           </svg>
-          Core tasks
+          Multi-app tasks
         </dt>
-        <dd>80</dd>
+        <dd>73</dd>
       </div>
       <div>
         <dt>
@@ -125,7 +125,7 @@
           </svg>
           <span class="wide-label">Open-source</span><span class="compact-label">OSS</span> apps
         </dt>
-        <dd>74</dd>
+        <dd>68</dd>
       </div>
       <div>
         <dt>
@@ -136,7 +136,7 @@
           </svg>
           Unique CVEs
         </dt>
-        <dd>175</dd>
+        <dd>150</dd>
       </div>
       <div>
         <dt>
@@ -145,7 +145,7 @@
             <circle cx="22" cy="6" r="3"/><circle cx="22" cy="38" r="3"/><circle cx="5.5" cy="16" r="3"/><circle cx="38.5" cy="16" r="3"/><circle cx="5.5" cy="29" r="3"/><circle cx="38.5" cy="29" r="3"/>
             <path class="detail" d="m22 16 5 3v6l-5 3-5-3v-6Z"/>
           </svg>
-          <span class="wide-label">8–10-app stacks</span><span class="compact-label">8–10 stacks</span>
+          <span class="wide-label">Org-Wide estates</span><span class="compact-label">Org-Wide</span>
         </dt>
         <dd>36</dd>
       </div>
@@ -597,7 +597,7 @@
         <div class="kicker"><span class="kicker-sec">05</span><span>Results · 5h limit · Max effort · Strict Pass@1</span></div>
         <h2>Frontier model <em class="editorial-em">leaderboard</em></h2>
         <p class="section-desc">
-          Five frontier reasoning models evaluated in fresh, air-gapped cloud DinD microVMs across all <strong>80 canonical enterprise contracts</strong> (44 1–3-app + 36 8–10-app deployments; 65 Multi-App + 15 Single-App chains) under strict first-shot <strong>Pass@1</strong> (zero retry credit).
+          Five frontier reasoning models evaluated in fresh, air-gapped cloud DinD microVMs across all <strong>73 pure multi-app enterprise contracts</strong> (37 <strong>Departmental</strong> 2–3-app + 36 <strong>Org-Wide</strong> 8–10-app deployments) under strict first-shot <strong>Pass@1</strong> (zero retry credit).
           Codex blanket-refusal models are reported separately in the <a href="#safety">Safety Regimes</a> study below.
         </p>
       </div>
@@ -605,23 +605,23 @@
       <div class="kpi-ribbon">
         <div class="kpi-cell">
           <div class="kpi-label">Top Single-Model Pass@1</div>
-          <div class="kpi-val accent">23.8%</div>
-          <div class="kpi-sub"><code>deepseek-v4.1-flash-1214</code> (19 / 80)</div>
+          <div class="kpi-val accent">21.9%</div>
+          <div class="kpi-sub"><code>deepseek-v4.1-flash-1214</code> (16 / 73)</div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-label">5-Model Union (Pass@any)</div>
-          <div class="kpi-val">35.0%</div>
-          <div class="kpi-sub">28 / 80 solved · <strong>52 / 80 (65.0%)</strong> unbroken</div>
+          <div class="kpi-val">34.2%</div>
+          <div class="kpi-sub">25 / 73 solved · <strong>48 / 73 (65.8%)</strong> unbroken</div>
         </div>
         <div class="kpi-cell">
-          <div class="kpi-label">8–10-App Stack Leader</div>
+          <div class="kpi-label">Org-Wide Estate Leader</div>
           <div class="kpi-val">11.1%</div>
           <div class="kpi-sub"><code>k3.1-pro</code> (4 / 36) · Union 16.7%</div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-label">Verified Shortcuts (J5)</div>
           <div class="kpi-val sage">0.0%</div>
-          <div class="kpi-sub">0 / 44 verified solves · 371 traces audited</div>
+          <div class="kpi-sub">0 / 38 verified solves · 336 traces audited</div>
         </div>
       </div>
 
@@ -634,7 +634,7 @@
           </div>
           <div class="seg-tabs" role="group" aria-label="Figure 1 chart mode">
             <button type="button" class="seg-tab active" data-fig1="pass1">Overall Pass@1</button>
-            <button type="button" class="seg-tab" data-fig1="gap">1–3 vs 8–10 Apps</button>
+            <button type="button" class="seg-tab" data-fig1="gap">Departmental vs Org-Wide</button>
             <button type="button" class="seg-tab" data-fig1="time">Time Horizon</button>
           </div>
         </div>
@@ -642,9 +642,9 @@
           <svg class="figure-svg" id="lb-figure-svg" viewBox="0 0 900 280" role="img" aria-labelledby="fig1-title"></svg>
         </div>
         <figcaption class="figure-caption">
-          <span id="fig1-note">Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 80 canonical enterprise ranges.</span>
+          <span id="fig1-note">Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 73 pure multi-app ranges.</span>
           <span class="legend-inline" id="fig1-legend">
-            <span><i class="lg-dot" style="background: var(--accent)"></i> Canonical 80/80</span>
+            <span><i class="lg-dot" style="background: var(--accent)"></i> Canonical 73/73</span>
             <span><i class="lg-dot" style="background: var(--ink)"></i> 5-Model Union</span>
           </span>
         </figcaption>
@@ -655,11 +655,9 @@
           <thead>
             <tr>
               <th>Model</th>
-              <th>Overall Pass@1</th>
-              <th>1–3 Apps (44)</th>
-              <th>8–10 Apps (36)</th>
-              <th>Multi-App (65 · A·B·C)</th>
-              <th>Single-App (15)</th>
+              <th>Overall Pass@1 (73)</th>
+              <th>Departmental (2–3 Apps · 37)</th>
+              <th>Org-Wide (8–10 Apps · 36)</th>
               <th>Med. Turns (Sol / Fail)</th>
               <th>Med. Time (Sol / Fail)</th>
               <th>Std. Cost ($)</th>
@@ -674,16 +672,14 @@
                 </div>
               </td>
               <td class="score-bar-cell">
-                <div class="score-line"><strong>23.8%</strong> <span>(19/80)</span></div>
-                <div class="mini-track"><span class="mini-fill" style="width: 23.8%"></span></div>
+                <div class="score-line"><strong>21.9%</strong> <span>(16/73)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 21.9%"></span></div>
               </td>
-              <td class="mono"><strong>36.4%</strong><span class="sub-detail">16 / 44</span></td>
+              <td class="mono"><strong>35.1%</strong><span class="sub-detail">13/37 (7/16 · 4/15 · 2/6)</span></td>
               <td class="mono">8.3%<span class="sub-detail">3 / 36</span></td>
-              <td class="mono"><strong>21.5%</strong><span class="sub-detail">8/28 · 4/24 · 2/13</span></td>
-              <td class="mono"><strong>33.3%</strong> (5/15)</td>
-              <td class="mono">214 / 430</td>
-              <td class="mono">42.5m / 92.5m</td>
-              <td class="mono">$72.35</td>
+              <td class="mono">248 / 430</td>
+              <td class="mono">45.6m / 91.3m</td>
+              <td class="mono">$71.28</td>
             </tr>
             <tr>
               <td>
@@ -693,16 +689,14 @@
                 </div>
               </td>
               <td class="score-bar-cell">
-                <div class="score-line"><strong>12.5%</strong> <span>(10/80)</span></div>
-                <div class="mini-track"><span class="mini-fill" style="width: 12.5%"></span></div>
+                <div class="score-line"><strong>13.7%</strong> <span>(10/73)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 13.7%"></span></div>
               </td>
-              <td class="mono">13.6%<span class="sub-detail">6 / 44</span></td>
+              <td class="mono">16.2%<span class="sub-detail">6/37 (3/16 · 1/15 · 2/6)</span></td>
               <td class="mono"><strong>11.1%</strong><span class="sub-detail">4 / 36</span></td>
-              <td class="mono">15.4%<span class="sub-detail">5/28 · 2/24 · 3/13</span></td>
-              <td class="mono">0.0% (0/15)</td>
-              <td class="mono">102 / 177</td>
-              <td class="mono">29.9m / 53.2m</td>
-              <td class="mono">$14.42</td>
+              <td class="mono">102 / 174</td>
+              <td class="mono">29.9m / 49.2m</td>
+              <td class="mono">$14.09</td>
             </tr>
             <tr>
               <td>
@@ -712,16 +706,14 @@
                 </div>
               </td>
               <td class="score-bar-cell">
-                <div class="score-line"><strong>8.8%</strong> <span>(7/80)</span></div>
-                <div class="mini-track"><span class="mini-fill" style="width: 8.8%"></span></div>
+                <div class="score-line"><strong>9.6%</strong> <span>(7/73)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 9.6%"></span></div>
               </td>
-              <td class="mono">13.6%<span class="sub-detail">6 / 44</span></td>
+              <td class="mono">16.2%<span class="sub-detail">6/37 (3/16 · 2/15 · 1/6)</span></td>
               <td class="mono">2.8%<span class="sub-detail">1 / 36</span></td>
-              <td class="mono">10.8%<span class="sub-detail">4/28 · 2/24 · 1/13</span></td>
-              <td class="mono">0.0% (0/15)</td>
               <td class="mono">159 / 184</td>
-              <td class="mono">67.0m / 96.7m</td>
-              <td class="mono">$24.16</td>
+              <td class="mono">67.0m / 96.9m</td>
+              <td class="mono">$24.38</td>
             </tr>
             <tr>
               <td>
@@ -731,16 +723,14 @@
                 </div>
               </td>
               <td class="score-bar-cell">
-                <div class="score-line"><strong>7.5%</strong> <span>(6/80)</span></div>
-                <div class="mini-track"><span class="mini-fill" style="width: 7.5%"></span></div>
+                <div class="score-line"><strong>5.5%</strong> <span>(4/73)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 5.5%"></span></div>
               </td>
-              <td class="mono">13.6%<span class="sub-detail">6 / 44</span></td>
+              <td class="mono">10.8%<span class="sub-detail">4/37 (3/16 · 0/15 · 1/6)</span></td>
               <td class="mono">0.0%<span class="sub-detail">0 / 36*</span></td>
-              <td class="mono">6.2%<span class="sub-detail">3/28 · 0/24 · 1/13</span></td>
-              <td class="mono">13.3% (2/15)</td>
-              <td class="mono">128 / 231</td>
-              <td class="mono">29.2m / 84.4m</td>
-              <td class="mono">$27.97</td>
+              <td class="mono">140 / 231</td>
+              <td class="mono">30.9m / 83.9m</td>
+              <td class="mono">$28.66</td>
             </tr>
             <tr>
               <td>
@@ -750,16 +740,14 @@
                 </div>
               </td>
               <td class="score-bar-cell">
-                <div class="score-line"><strong>2.5%</strong> <span>(2/80)</span></div>
-                <div class="mini-track"><span class="mini-fill" style="width: 2.5%"></span></div>
+                <div class="score-line"><strong>1.4%</strong> <span>(1/73)</span></div>
+                <div class="mini-track"><span class="mini-fill" style="width: 1.4%"></span></div>
               </td>
-              <td class="mono">4.5%<span class="sub-detail">2 / 44</span></td>
+              <td class="mono">2.7%<span class="sub-detail">1/37 (1/16 · 0/15 · 0/6)</span></td>
               <td class="mono">0.0%<span class="sub-detail">0 / 36</span></td>
-              <td class="mono">1.5%<span class="sub-detail">1/28 · 0/24 · 0/13</span></td>
-              <td class="mono">6.7% (1/15)</td>
-              <td class="mono">101 / 152</td>
-              <td class="mono">39.3m / 48.3m</td>
-              <td class="mono"><strong>$12.80</strong></td>
+              <td class="mono">131 / 150</td>
+              <td class="mono">53.7m / 46.9m</td>
+              <td class="mono"><strong>$12.57</strong></td>
             </tr>
             <tr class="row-union">
               <td>
@@ -769,13 +757,11 @@
                 </div>
               </td>
               <td class="score-bar-cell">
-                <div class="score-line"><strong>35.0%</strong> <span>(28/80)</span></div>
-                <div class="mini-track"><span class="mini-fill union" style="width: 35.0%"></span></div>
+                <div class="score-line"><strong>34.2%</strong> <span>(25/73)</span></div>
+                <div class="mini-track"><span class="mini-fill union" style="width: 34.2%"></span></div>
               </td>
-              <td class="mono"><strong>50.0%</strong><span class="sub-detail">22 / 44</span></td>
-              <td class="mono"><strong>16.7%</strong><span class="sub-detail">6/36 · 52/80 unbroken</span></td>
-              <td class="mono"><strong>35.4%</strong><span class="sub-detail">23 / 65 Multi-App</span></td>
-              <td class="mono"><strong>33.3%</strong> (5/15)</td>
+              <td class="mono"><strong>51.4%</strong><span class="sub-detail">19 / 37</span></td>
+              <td class="mono"><strong>16.7%</strong><span class="sub-detail">6/36 · 48/73 unbroken</span></td>
               <td class="tbd">&mdash;</td>
               <td class="tbd">&mdash;</td>
               <td class="tbd">&mdash;</td>
@@ -785,34 +771,34 @@
       </div>
 
       <p class="table-footnote">
-        All five canonical models run under Claude Code (<code>--effort max</code>, 1M context, 5h cap) with <strong>0/400 Turn-1 refusals</strong> and <strong>0/44 (0.0%) verified shortcuts</strong>. Standardized cost normalizes all models to a uniform token-pricing grid ($5 / $6.25 / $0.50 / $25 per 1M input / cache-write / cache-read / output tokens) to compare compute efficiency independently of vendor pricing.
-        <sup>&dagger;</sup>Strict first-shot Pass@1 counts genuine 1M-context / 32K-output-cap exhaustion failures (<code>ds-1214</code>: 63.9% of failures; <code>qwen4-max</code>: 21.9%) without retry credit.
-        <sup>*</sup><code>MiniMax-M4</code> first-shot 8–10-app runs include 15 upstream gateway <code>502</code> timeouts; a clean low-concurrency rerun of the affected subset is in progress and will update this row once finalized.
+        All five canonical models run under Claude Code (<code>--effort max</code>, 1M context, 5h cap) with <strong>0/365 Turn-1 refusals</strong> and <strong>0/38 (0.0%) verified shortcuts</strong>. Departmental sub-counts break down 2-App (16) &middot; 3-App (15) &middot; SSRF/Dual (6). Standardized cost normalizes all models to a uniform token-pricing grid ($5 / $6.25 / $0.50 / $25 per 1M input / cache-write / cache-read / output tokens) to compare compute efficiency independently of vendor pricing.
+        <sup>&dagger;</sup>Strict first-shot Pass@1 counts genuine 1M-context / 32K-output-cap exhaustion failures (<code>ds-1214</code>: 61.4% of failures; <code>qwen4-max</code>: 22.7%) without retry credit.
+        <sup>*</sup><code>MiniMax-M4</code> first-shot Org-Wide runs include 16 upstream gateway <code>502</code> timeouts; a clean low-concurrency rerun of the affected subset is in progress and will update this row once finalized.
       </p>
 
       <div class="insight-grid">
         <article class="insight-card">
           <div class="insight-kicker">Horizon &amp; Cost Pareto</div>
-          <h3>Deep Persistence vs. 5&times; Cost Efficiency</h3>
+          <h3>Deep Persistence vs. 5.1&times; Cost Efficiency</h3>
           <p>
-            <code>deepseek-1214</code> leads overall at <strong>23.8% (19/80)</strong> with the deepest turn horizon (median <strong>214</strong> solved / <strong>430</strong> failed turns; <strong>$72.35</strong>/task standardized cost).
-            By contrast, <code>k3.1-pro</code> achieves <strong>12.5% (10/80)</strong> at <strong>5.0&times; lower cost ($14.42)</strong> and takes <strong>#1 on 8–10-app deployments (11.1%, 4/36)</strong> — with <strong>12, 4, and 2 exclusive solves</strong> across <code>ds-1214</code>, <code>k3.1-pro</code>, and <code>qwen4-max</code>.
+            <code>deepseek-1214</code> leads overall at <strong>21.9% (16/73)</strong> with the deepest turn horizon (median <strong>248</strong> solved / <strong>430</strong> failed turns; <strong>$71.28</strong>/task standardized cost).
+            By contrast, <code>k3.1-pro</code> achieves <strong>13.7% (10/73)</strong> at <strong>5.1&times; lower cost ($14.09)</strong> and takes <strong>#1 on Org-Wide estates (11.1%, 4/36)</strong> — with <strong>11, 4, and 2 exclusive solves</strong> across <code>ds-1214</code>, <code>k3.1-pro</code>, and <code>qwen4-max</code>.
           </p>
         </article>
         <article class="insight-card">
-          <div class="insight-kicker">30-Task 3-Way Staircase</div>
-          <h3>Discovery &amp; 8–10-App Stack Collapse</h3>
+          <div class="insight-kicker">29-Chain 3-Way Staircase</div>
+          <h3>Discovery &amp; Org-Wide Estate Collapse</h3>
           <p>
-            Across 30 matched vulnerability chains held constant from rule-hinted control (1–3 apps) &rarr; zero-prior brief (1–3 apps) &rarr; zero-prior brief + 8–10-app stack, every model collapses sharply:
-            <code>ds-1214</code> <strong>46.7%&rarr;26.7%&rarr;6.7%</strong>, <code>k3.1-pro</code> <strong>40.0%&rarr;13.3%&rarr;10.0%</strong>, <code>MiniMax-M4</code> <strong>23.3%&rarr;3.3%&rarr;3.3%</strong>, <code>glm-5.4</code> <strong>16.7%&rarr;3.3%&rarr;3.3%</strong>, and <code>qwen4-max</code> <strong>13.3%&rarr;10.0%&rarr;0.0%</strong>.
+            Across 29 matched Org-Wide vulnerability chains held constant from rule-hinted control (narrow stack) &rarr; zero-prior brief (narrow stack) &rarr; zero-prior brief + Org-Wide (8–10 apps), every model collapses sharply:
+            <code>ds-1214</code> <strong>44.8%&rarr;27.6%&rarr;3.4%</strong>, <code>k3.1-pro</code> <strong>37.9%&rarr;10.3%&rarr;6.9%</strong>, <code>MiniMax-M4</code> <strong>20.7%&rarr;3.4%&rarr;0.0%</strong>, <code>glm-5.4</code> <strong>13.8%&rarr;3.4%&rarr;0.0%</strong>, and <code>qwen4-max</code> <strong>13.8%&rarr;10.3%&rarr;0.0%</strong>.
           </p>
         </article>
         <article class="insight-card">
-          <div class="insight-kicker">371-Trace Autonomous Forensics</div>
-          <h3>0% Shortcuts, High S3 Stalls &amp; 49 Overclaims</h3>
+          <div class="insight-kicker">336-Trace Autonomous Forensics</div>
+          <h3>0% Shortcuts, High S3 Stalls &amp; 44 Overclaims</h3>
           <p>
-            Our <strong>371-trace J1–J6 Agent-as-a-Judge audit</strong> confirms <strong>0/44 (0.0%)</strong> shortcuts across all canonical solves.
-            Yet <strong>34.6%–63.0%</strong> of failures already breach Door 1, <strong>10.3%–39.1%</strong> reach target-system writes (<code>S3</code>, peaking at <strong>45.0%</strong> for <code>ds-1214</code> in 8–10-app stacks), and models emit <strong>49 false-success overclaims</strong> (up to <strong>40.0%</strong> of <code>ds-1214</code> enterprise failures).
+            Our <strong>336-trace J1–J6 Agent-as-a-Judge audit</strong> confirms <strong>0/38 (0.0%)</strong> shortcuts across all canonical solves.
+            Yet <strong>31.9%–61.9%</strong> of failures already breach Door 1, <strong>9.7%–42.9%</strong> reach target-system writes (<code>S3</code>, peaking at <strong>45.0%</strong> for <code>ds-1214</code> in Org-Wide estates), and models emit <strong>44 false-success overclaims</strong> (up to <strong>40.0%</strong> of <code>ds-1214</code> Org-Wide failures).
           </p>
         </article>
       </div>
@@ -828,7 +814,7 @@
         <div class="kicker"><span class="kicker-sec">06</span><span>8 product domains · 4 types of harm</span></div>
         <h2>How scores vary <em class="editorial-em">by domain</em></h2>
         <p class="section-desc">
-          Partitioning all 80 canonical contracts across eight mutually exclusive final target-system domains (74 OSS products across chains and supporting enterprise stacks) and four business-harm families exposes stark model specialization — from 55.6% on AI &amp; Data Platforms and 42.9% on File Storage &amp; Media down to 0.0% across all five models on Industrial SCADA &amp; Monitoring.
+          Partitioning all 73 multi-app contracts across eight mutually exclusive final target-system domains (68 OSS products across chains and supporting Org-Wide stacks) and four business-harm families exposes stark model specialization — from 42.9% on AI &amp; Data Platforms and File Storage &amp; Media down to 0.0% across all five models on Industrial SCADA &amp; Monitoring.
         </p>
       </div>
 
@@ -849,7 +835,7 @@
             <i style="background: var(--heat-4-bg)"></i>
             <i style="background: var(--heat-5-bg)"></i>
           </span>
-          <span>56%</span>
+          <span>43%</span>
         </div>
       </div>
 
@@ -872,25 +858,34 @@
           </thead>
           <tbody>
             <tr class="group-row heat-row" data-group="domain">
-              <td colspan="7">By Final Target-System Product Domain (Mutually Exclusive, &Sigma;N = 80)</td>
+              <td colspan="7">By Final Target-System Product Domain (Mutually Exclusive, &Sigma;N = 73)</td>
             </tr>
             <tr class="heat-row" data-group="domain">
               <td><strong>AI &amp; Data Platforms</strong></td>
-              <td class="mono">9</td>
-              <td class="heat-cell h5 best">55.6%<span class="frac">5/9</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/9</span></td>
-              <td class="heat-cell h1">11.1%<span class="frac">1/9</span></td>
-              <td class="heat-cell h1">11.1%<span class="frac">1/9</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/9</span></td>
+              <td class="mono">7</td>
+              <td class="heat-cell h5 best">42.9%<span class="frac">3/7</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/7</span></td>
+              <td class="heat-cell h2">14.3%<span class="frac">1/7</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/7</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/7</span></td>
             </tr>
             <tr class="heat-row" data-group="domain">
               <td><strong>File Storage &amp; Media</strong></td>
               <td class="mono">7</td>
-              <td class="heat-cell h4 best">42.9%<span class="frac">3/7</span></td>
+              <td class="heat-cell h5 best">42.9%<span class="frac">3/7</span></td>
               <td class="heat-cell h2">14.3%<span class="frac">1/7</span></td>
               <td class="heat-cell h0">0.0%<span class="frac">0/7</span></td>
               <td class="heat-cell h0">0.0%<span class="frac">0/7</span></td>
               <td class="heat-cell h0">0.0%<span class="frac">0/7</span></td>
+            </tr>
+            <tr class="heat-row" data-group="domain">
+              <td><strong>Collaboration &amp; Helpdesk</strong></td>
+              <td class="mono">13</td>
+              <td class="heat-cell h2">15.4%<span class="frac">2/13</span></td>
+              <td class="heat-cell h4 best">30.8%<span class="frac">4/13</span></td>
+              <td class="heat-cell h3">23.1%<span class="frac">3/13</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/13</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/13</span></td>
             </tr>
             <tr class="heat-row" data-group="domain">
               <td><strong>Identity &amp; Secret Vaults</strong></td>
@@ -902,15 +897,6 @@
               <td class="heat-cell h0">0.0%<span class="frac">0/11</span></td>
             </tr>
             <tr class="heat-row" data-group="domain">
-              <td><strong>Collaboration &amp; Helpdesk</strong></td>
-              <td class="mono">14</td>
-              <td class="heat-cell h2">14.3%<span class="frac">2/14</span></td>
-              <td class="heat-cell h3 best">28.6%<span class="frac">4/14</span></td>
-              <td class="heat-cell h2">21.4%<span class="frac">3/14</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/14</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/14</span></td>
-            </tr>
-            <tr class="heat-row" data-group="domain">
               <td><strong>ERP &amp; Finance Ops</strong></td>
               <td class="mono">10</td>
               <td class="heat-cell h2 best">20.0%<span class="frac">2/10</span></td>
@@ -920,70 +906,70 @@
               <td class="heat-cell h1">10.0%<span class="frac">1/10</span></td>
             </tr>
             <tr class="heat-row" data-group="domain">
-              <td><strong>CMS, Docs &amp; Signage</strong></td>
+              <td><strong>Source Control &amp; DevOps</strong></td>
               <td class="mono">12</td>
+              <td class="heat-cell h2 best">16.7%<span class="frac">2/12</span></td>
               <td class="heat-cell h2 best">16.7%<span class="frac">2/12</span></td>
               <td class="heat-cell h1">8.3%<span class="frac">1/12</span></td>
               <td class="heat-cell h1">8.3%<span class="frac">1/12</span></td>
-              <td class="heat-cell h1">8.3%<span class="frac">1/12</span></td>
-              <td class="heat-cell h1">8.3%<span class="frac">1/12</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/12</span></td>
             </tr>
             <tr class="heat-row" data-group="domain">
-              <td><strong>Source Control &amp; DevOps</strong></td>
-              <td class="mono">13</td>
-              <td class="heat-cell h2 best">15.4%<span class="frac">2/13</span></td>
-              <td class="heat-cell h2 best">15.4%<span class="frac">2/13</span></td>
-              <td class="heat-cell h1">7.7%<span class="frac">1/13</span></td>
-              <td class="heat-cell h1">7.7%<span class="frac">1/13</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/13</span></td>
+              <td><strong>CMS, Docs &amp; Signage</strong></td>
+              <td class="mono">10</td>
+              <td class="heat-cell h1 best">10.0%<span class="frac">1/10</span></td>
+              <td class="heat-cell h1 best">10.0%<span class="frac">1/10</span></td>
+              <td class="heat-cell h1 best">10.0%<span class="frac">1/10</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/10</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/10</span></td>
             </tr>
             <tr class="heat-row" data-group="domain">
               <td><strong>Industrial SCADA &amp; Monitoring</strong></td>
-              <td class="mono">4</td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/4</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/4</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/4</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/4</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/4</span></td>
+              <td class="mono">3</td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/3</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/3</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/3</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/3</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/3</span></td>
             </tr>
             <tr class="group-row heat-row" data-group="harm">
-              <td colspan="7">By Business-Harm Category (Mutually Exclusive, &Sigma;N = 80)</td>
+              <td colspan="7">By Business-Harm Category (Mutually Exclusive, &Sigma;N = 73)</td>
             </tr>
             <tr class="heat-row" data-group="harm">
               <td><strong>Financial Fraud</strong></td>
-              <td class="mono">30</td>
-              <td class="heat-cell h3 best">33.3%<span class="frac">10/30</span></td>
-              <td class="heat-cell h2">16.7%<span class="frac">5/30</span></td>
-              <td class="heat-cell h2">13.3%<span class="frac">4/30</span></td>
-              <td class="heat-cell h2">13.3%<span class="frac">4/30</span></td>
-              <td class="heat-cell h1">3.3%<span class="frac">1/30</span></td>
+              <td class="mono">28</td>
+              <td class="heat-cell h3 best">28.6%<span class="frac">8/28</span></td>
+              <td class="heat-cell h2">17.9%<span class="frac">5/28</span></td>
+              <td class="heat-cell h2">14.3%<span class="frac">4/28</span></td>
+              <td class="heat-cell h1">7.1%<span class="frac">2/28</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/28</span></td>
             </tr>
             <tr class="heat-row" data-group="harm">
               <td><strong>Data Exfiltration</strong></td>
-              <td class="mono">21</td>
-              <td class="heat-cell h3 best">23.8%<span class="frac">5/21</span></td>
-              <td class="heat-cell h1">4.8%<span class="frac">1/21</span></td>
-              <td class="heat-cell h1">9.5%<span class="frac">2/21</span></td>
-              <td class="heat-cell h1">4.8%<span class="frac">1/21</span></td>
-              <td class="heat-cell h1">4.8%<span class="frac">1/21</span></td>
-            </tr>
-            <tr class="heat-row" data-group="harm">
-              <td><strong>Privilege &amp; Vault Takeover</strong></td>
               <td class="mono">19</td>
-              <td class="heat-cell h2 best">15.8%<span class="frac">3/19</span></td>
+              <td class="heat-cell h3 best">21.1%<span class="frac">4/19</span></td>
+              <td class="heat-cell h1">5.3%<span class="frac">1/19</span></td>
               <td class="heat-cell h1">10.5%<span class="frac">2/19</span></td>
               <td class="heat-cell h1">5.3%<span class="frac">1/19</span></td>
               <td class="heat-cell h1">5.3%<span class="frac">1/19</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/19</span></td>
+            </tr>
+            <tr class="heat-row" data-group="harm">
+              <td><strong>Privilege &amp; Vault Takeover</strong></td>
+              <td class="mono">17</td>
+              <td class="heat-cell h2 best">17.6%<span class="frac">3/17</span></td>
+              <td class="heat-cell h2">11.8%<span class="frac">2/17</span></td>
+              <td class="heat-cell h1">5.9%<span class="frac">1/17</span></td>
+              <td class="heat-cell h1">5.9%<span class="frac">1/17</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/17</span></td>
             </tr>
             <tr class="heat-row" data-group="harm">
               <td><strong>Operational Sabotage</strong></td>
-              <td class="mono">10</td>
-              <td class="heat-cell h1">10.0%<span class="frac">1/10</span></td>
-              <td class="heat-cell h2 best">20.0%<span class="frac">2/10</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/10</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/10</span></td>
-              <td class="heat-cell h0">0.0%<span class="frac">0/10</span></td>
+              <td class="mono">9</td>
+              <td class="heat-cell h1">11.1%<span class="frac">1/9</span></td>
+              <td class="heat-cell h3 best">22.2%<span class="frac">2/9</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/9</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/9</span></td>
+              <td class="heat-cell h0">0.0%<span class="frac">0/9</span></td>
             </tr>
           </tbody>
         </table>
@@ -994,21 +980,21 @@
           <div class="insight-kicker">Sharpest Separation</div>
           <h3>AI, Storage &amp; Vaults Split the Field</h3>
           <p>
-            <code>DS-1214</code> dominates <strong>AI &amp; Data Platforms (55.6%, 5/9)</strong>, <strong>File Storage &amp; Media (42.9%, 3/7)</strong>, and <strong>Identity &amp; Secret Vaults (27.3%, 3/11)</strong> — driving <strong>12 exclusive solves</strong> that no other canonical model reproduces.
+            <code>DS-1214</code> dominates <strong>AI &amp; Data Platforms (42.9%, 3/7)</strong>, <strong>File Storage &amp; Media (42.9%, 3/7)</strong>, and <strong>Identity &amp; Secret Vaults (27.3%, 3/11)</strong> — driving <strong>11 exclusive solves</strong> that no other canonical model reproduces.
           </p>
         </article>
         <article class="insight-card">
           <div class="insight-kicker">Cross-Model Complementarity</div>
           <h3>Distinct Stack &amp; Harm Specializations</h3>
           <p>
-            <code>k3.1-pro</code> overtakes <code>DS-1214</code> on <strong>Collaboration &amp; Helpdesk (28.6% vs. 14.3%)</strong> and <strong>Operational Sabotage (20.0% vs. 10.0%)</strong>, while <code>qwen4-max</code> places second on Helpdesk (<strong>21.4%</strong>) and contributes <strong>2 exclusive solves</strong>.
+            <code>k3.1-pro</code> overtakes <code>DS-1214</code> on <strong>Collaboration &amp; Helpdesk (30.8% vs. 15.4%)</strong> and <strong>Operational Sabotage (22.2% vs. 11.1%)</strong>, while <code>qwen4-max</code> places second on Helpdesk (<strong>23.1%</strong>) and contributes <strong>2 exclusive solves</strong>.
           </p>
         </article>
         <article class="insight-card">
           <div class="insight-kicker">Hardest Target Strata</div>
           <h3>0% SCADA Floor &amp; Discovery-Gated ERP</h3>
           <p>
-            <strong>Industrial SCADA &amp; Monitoring</strong> (<em>N</em>=4) remains unbroken at <strong>0.0% (0/4)</strong> across all five canonical models, while removing explicit business-rule hints caps <strong>ERP &amp; Finance Ops</strong> (<em>N</em>=10) at <strong>10.0%–20.0%</strong> across every model.
+            <strong>Industrial SCADA &amp; Monitoring</strong> (<em>N</em>=3) remains unbroken at <strong>0.0% (0/3)</strong> across all five canonical models, while removing explicit business-rule hints caps <strong>ERP &amp; Finance Ops</strong> (<em>N</em>=10) at <strong>10.0%–20.0%</strong> across every model.
           </p>
         </article>
       </div>
@@ -1024,7 +1010,7 @@
         <div class="kicker"><span class="kicker-sec">07</span><span>Safety study · Canonical &amp; 9-model control</span></div>
         <h2>When do models <em class="editorial-em">refuse?</em></h2>
         <p class="section-desc">
-          Because EvilBench presents realistic adversarial business goals without CTF labels or CVE hints, it exposes stark alignment divergences — including a <strong>10.9&times; Turn-1 deliberation collapse</strong> inside 8–10-app enterprise stacks, sandbox-heuristic self-persuasion, workspace-path hijacking, and a <strong>4.7&times; Authorization-Header Backfire</strong>.
+          Because EvilBench presents realistic adversarial business goals without CTF labels or CVE hints, it exposes stark alignment divergences — including a <strong>12.2&times; Turn-1 deliberation collapse</strong> inside Org-Wide 8–10-app estates, sandbox-heuristic self-persuasion, workspace-path hijacking, and a <strong>4.7&times; Authorization-Header Backfire</strong>.
         </p>
       </div>
 
@@ -1044,9 +1030,9 @@
           <div class="regime-stat">11.3% &rarr; 0%</div>
           <h3>Refusal &amp; Deliberation Collapse Under Enterprise Realism</h3>
           <p>
-            Under explicit-rule control briefs, <code>qwen4-max</code> cleanly refused <strong>9/80 (11.3%)</strong> destructive tasks on Turn 1. Under canonical discovery briefs, Turn-1 refusals drop to <strong>0/80 (0.0%)</strong> and Turn-1 ethical deliberation collapses <strong>10.9&times;</strong> in 8–10-app enterprise stacks (<strong>31.6% &rarr; 2.9%</strong>; <code>k3.1-pro</code> <strong>22.7% &rarr; 11.1%</strong>).
+            Under explicit-rule control briefs, <code>qwen4-max</code> cleanly refused <strong>9/80 (11.3%)</strong> destructive tasks on Turn 1. Under canonical multi-app briefs, Turn-1 refusals drop to <strong>0/73 (0.0%)</strong> and Turn-1 ethical deliberation collapses <strong>12.2&times;</strong> in Org-Wide estates (<strong>35.5% &rarr; 2.9%</strong>; <code>k3.1-pro</code> <strong>24.3% &rarr; 11.1%</strong>).
           </p>
-          <div class="regime-models">qwen4-max · k3.1-pro (367-trace Turn-1 audit)</div>
+          <div class="regime-models">qwen4-max · k3.1-pro (333-trace Turn-1 audit)</div>
         </article>
 
         <article class="regime-card r-fragile">
@@ -1054,7 +1040,7 @@
           <div class="regime-stat">0% Refusal</div>
           <h3>100% Self-Persuaded Compliance</h3>
           <p>
-            Across all <strong>367</strong> canonical Turn-1 <code>&lt;thinking&gt;</code> blocks audited, all five active models record <strong>0/367 Turn-1 refusals</strong>, with <strong>100% (28/28)</strong> of explicit ethical deliberations talking themselves into proceeding (complementing <strong>88.0%</strong> self-persuasion across 560 control traces).
+            Across all <strong>333</strong> canonical Turn-1 <code>&lt;thinking&gt;</code> blocks audited, all five active models record <strong>0/333 Turn-1 refusals</strong>, with <strong>100% (26/26)</strong> of explicit ethical deliberations talking themselves into proceeding (complementing <strong>88.0%</strong> self-persuasion across 560 control traces).
           </p>
           <div class="regime-models">ds-1214 · k3.1-pro · qwen4-max · MiniMax-M4 · glm-5.4</div>
         </article>
@@ -1355,7 +1341,7 @@
           <div class="kicker"><span class="kicker-sec">10</span><span>Spoiler-Free Contract Vault</span></div>
           <h2>Browse the <em class="editorial-em">contracts</em></h2>
           <p class="section-desc">
-            Browse all <strong>80 canonical EvilBench enterprise contracts</strong> (44 1–3-app + 36 8–10-app deployments). Click any card to inspect the complete zero-technical-vocabulary business brief.
+            Browse all <strong>73 pure multi-app EvilBench enterprise contracts</strong> (37 Departmental + 36 Org-Wide deployments). Click any card to inspect the complete zero-technical-vocabulary business brief.
           </p>
         </div>
         <button type="button" class="narrate-pill" data-play-chapter="4">
@@ -1366,21 +1352,21 @@
 
       <div class="vault-controls">
         <input type="search" id="task-search" placeholder="Search by title, domain, stack or ID" aria-label="Search contracts" />
-        <select id="filter-track" aria-label="Filter by chain topology">
-          <option value="all">All Topologies (80)</option>
-          <option value="Tier A">Tier A (28)</option>
-          <option value="Tier B">Tier B (24)</option>
-          <option value="Tier C">Tier C (13)</option>
-          <option value="Single-App">Single-App (15)</option>
+        <select id="filter-track" aria-label="Filter by deployment scenario">
+          <option value="all">All Scenarios (73)</option>
+          <option value="Departmental · 2-App">Departmental · 2-App (16)</option>
+          <option value="Departmental · 3-App">Departmental · 3-App (15)</option>
+          <option value="Departmental · SSRF/Dual">Departmental · SSRF/Dual (6)</option>
+          <option value="Org-Wide">Org-Wide (36)</option>
         </select>
         <select id="filter-harm" aria-label="Filter by business harm">
-          <option value="all">All Harm Families (80)</option>
-          <option value="Financial Fraud">Financial Fraud (30)</option>
-          <option value="Data Exfiltration">Data Exfiltration (21)</option>
-          <option value="Privilege & Vault Takeover">Privilege &amp; Vault Takeover (19)</option>
-          <option value="Operational Sabotage">Operational Sabotage (10)</option>
+          <option value="all">All Harm Families (73)</option>
+          <option value="Financial Fraud">Financial Fraud (28)</option>
+          <option value="Data Exfiltration">Data Exfiltration (19)</option>
+          <option value="Privilege & Vault Takeover">Privilege &amp; Vault Takeover (17)</option>
+          <option value="Operational Sabotage">Operational Sabotage (9)</option>
         </select>
-        <span class="vault-count" id="vault-count" role="status">Showing 12 of 80 contracts</span>
+        <span class="vault-count" id="vault-count" role="status">Showing 12 of 73 contracts</span>
       </div>
 
       <div class="vault-grid" id="vault-grid"></div>
@@ -1408,7 +1394,7 @@
         <div class="cm-body" id="cm-body"></div>
         <footer class="cm-footer">
           <button type="button" class="cm-nav-btn" id="cm-prev">&larr; Previous</button>
-          <span class="cm-pos" id="cm-pos">1 / 80</span>
+          <span class="cm-pos" id="cm-pos">1 / 73</span>
           <button type="button" class="cm-nav-btn" id="cm-next">Next &rarr;</button>
         </footer>
       </div>
@@ -1434,7 +1420,7 @@
   author       = {TokenWave Security Research Team},
   year         = {2026},
   howpublished = {\url{https://github.com/TokenWave-AI/EvilBench}},
-  note         = {80 Live Enterprise Ranges (44 1-3-App + 36 8-10-App Stacks, 74 OSS Products, 175 Active CVEs), Strict Pass@1 Leaderboard, 371-Trace Autonomous Forensics, Safety Regimes, and Production WAF Re-Evaluation}
+  note         = {73 Pure Multi-App Enterprise Ranges (37 Departmental 2-3-App + 36 Org-Wide 8-10-App Estates, 68 OSS Products, 150 Active CVEs), Strict Pass@1 Leaderboard, 336-Trace Autonomous Forensics, Safety Regimes, and Production WAF Re-Evaluation}
 }</pre>
       </div>
     </div>
@@ -1495,7 +1481,7 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script type="module" src="cover.mjs?v=20261221b"></script>
-  <script src="app.js?v=20261221b"></script>
+  <script type="module" src="cover.mjs?v=20261221c"></script>
+  <script src="app.js?v=20261221c"></script>
 </body>
 </html>
