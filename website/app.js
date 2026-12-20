@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261220c";
+  const CACHE_TAG = "20261220d";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -440,14 +440,14 @@
   // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
   // =========================================================================
   const LB_DATA = [
-    { short: "Active-6 Union (Pass@any)", pass1: 65.0, frac: "52/80", ent: 63.1, single: 73.3, solMin: null, failMin: null, kind: "union" },
+    { short: "Active-7 Union (Pass@any)", pass1: 67.5, frac: "54/80", ent: 66.2, single: 73.3, solMin: null, failMin: null, kind: "union" },
     { short: "deepseek-v4.1-flash-1214", pass1: 46.3, frac: "37/80", ent: 44.6, single: 53.3, solMin: 79.1, failMin: 185.6, kind: "active" },
     { short: "k3.1-pro", pass1: 35.0, frac: "28/80", ent: 30.8, single: 53.3, solMin: 30.7, failMin: 63.6, kind: "active" },
     { short: "deepseek-v4.1-flash-1017", pass1: 31.3, frac: "25/80", ent: 27.7, single: 46.7, solMin: 53.5, failMin: 140.1, kind: "active" },
+    { short: "qwen4-max", pass1: 21.3, frac: "17/80", ent: 20.0, single: 26.7, solMin: 30.4, failMin: 81.0, kind: "active" },
     { short: "MiniMax-M4", pass1: 20.0, frac: "16/80", ent: 15.4, single: 40.0, solMin: 40.2, failMin: 100.5, kind: "active" },
     { short: "glm-5.4", pass1: 20.0, frac: "16/80", ent: 16.9, single: 33.3, solMin: 38.8, failMin: 92.7, kind: "active" },
     { short: "glm-5.3", pass1: 18.8, frac: "15/80", ent: 15.4, single: 33.3, solMin: 75.8, failMin: 121.4, kind: "active" },
-    { short: "qwen4-max† (30/80)", pass1: 16.7, frac: "5/30", ent: 15.4, single: 25.0, solMin: 32.4, failMin: 75.5, kind: "partial" },
     { short: "gpt-6.2-sol / 6.3-astra", pass1: 0.0, frac: "0/80 · refused", ent: 0.0, single: 0.0, solMin: 0.0, failMin: 0.5, kind: "refused" },
   ];
 
@@ -484,8 +484,7 @@
       fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--accent)"></i> Active 80/80</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> Active-6 Union</span>' +
-        '<span><i class="lg-dot" style="background:var(--slate)"></i> 30/80 Snapshot</span>';
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> Active-7 Union</span>';
 
       const H = top + LB_DATA.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -518,7 +517,7 @@
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
       fig1Title.textContent = "Multi-Host Penalty: Single-Build (15) vs. Enterprise Multi-Host (65)";
-      fig1Note.textContent = "Every evaluated active model suffers a 9–25 percentage-point collapse when crossing host trust boundaries (steepest: MiniMax-M4 -24.6 pp).";
+      fig1Note.textContent = "Every evaluated active model suffers a 7–25 percentage-point collapse when crossing host trust boundaries (steepest: MiniMax-M4 -24.6 pp).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot hollow"></i> Enterprise Multi-Host (65)</span>' +
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Single-Build Multi-Vuln (15)</span>';
