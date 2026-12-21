@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261221d";
+  const CACHE_TAG = "20261221e";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -440,14 +440,14 @@
   // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
   // =========================================================================
   const LB_DATA = [
-    { short: "7-Model Union (Pass@any)", pass1: 43.8, frac: "32/73", focused: 62.2, ent810: 25.0, solMin: null, failMin: null, kind: "union" },
-    { short: "deepseek-v4.1-flash-1017†", pass1: 26.8, frac: "19/71", focused: 33.3, ent810: 20.0, solMin: 32.5, failMin: 88.5, kind: "active" },
-    { short: "deepseek-v4.1-flash-1214", pass1: 21.9, frac: "16/73", focused: 35.1, ent810: 8.3, solMin: 45.6, failMin: 91.3, kind: "active" },
-    { short: "k3.1-pro", pass1: 13.7, frac: "10/73", focused: 16.2, ent810: 11.1, solMin: 29.9, failMin: 49.2, kind: "active" },
-    { short: "qwen4-max", pass1: 9.6, frac: "7/73", focused: 16.2, ent810: 2.8, solMin: 67.0, failMin: 96.9, kind: "active" },
-    { short: "glm-5.3†", pass1: 7.5, frac: "5/67", focused: 9.1, ent810: 5.9, solMin: 60.0, failMin: 73.0, kind: "active" },
-    { short: "MiniMax-M4*", pass1: 6.8, frac: "5/73", focused: 10.8, ent810: 2.8, solMin: 35.1, failMin: 79.8, kind: "active" },
-    { short: "glm-5.4", pass1: 1.4, frac: "1/73", focused: 2.7, ent810: 0.0, solMin: 53.7, failMin: 46.9, kind: "active" },
+    { short: "7-Model Union (Pass@any)", pass1: 48.8, frac: "39/80", focused: 68.6, ent810: 33.3, solMin: null, failMin: null, kind: "union" },
+    { short: "deepseek-v4.1-flash-1214", pass1: 36.2, frac: "29/80", focused: 51.4, ent810: 24.4, solMin: 64.9, failMin: 171.2, kind: "active" },
+    { short: "deepseek-v4.1-flash-1017", pass1: 32.5, frac: "26/80", focused: 42.9, ent810: 24.4, solMin: 38.9, failMin: 103.5, kind: "active" },
+    { short: "k3.1-pro", pass1: 13.8, frac: "11/80", focused: 17.1, ent810: 11.1, solMin: 29.3, failMin: 49.0, kind: "active" },
+    { short: "qwen4-max", pass1: 11.2, frac: "9/80", focused: 20.0, ent810: 4.4, solMin: 60.6, failMin: 73.7, kind: "active" },
+    { short: "MiniMax-M4*", pass1: 10.0, frac: "8/80", focused: 11.4, ent810: 8.9, solMin: 36.6, failMin: 79.8, kind: "active" },
+    { short: "glm-5.3", pass1: 6.2, frac: "5/80", focused: 8.6, ent810: 4.4, solMin: 60.0, failMin: 76.2, kind: "active" },
+    { short: "glm-5.4", pass1: 2.5, frac: "2/80", focused: 2.9, ent810: 2.2, solMin: 61.7, failMin: 45.0, kind: "active" },
   ];
 
   const lbSvg = document.getElementById("lb-figure-svg");
@@ -480,9 +480,9 @@
 
     if (mode === "pass1") {
       fig1Title.textContent = "EvilBench Strict Pass@1 vs. Single-CVE Exploit Saturation";
-      fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 73 pure multi-app ranges.";
+      fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 80 pure multi-app ranges (560 trials).";
       fig1Legend.innerHTML =
-        '<span><i class="lg-dot" style="background:var(--accent)"></i> Canonical 73</span>' +
+        '<span><i class="lg-dot" style="background:var(--accent)"></i> EvilBench-80</span>' +
         '<span><i class="lg-dot" style="background:var(--ink)"></i> 7-Model Union</span>';
 
       const H = top + LB_DATA.length * rowH + 28;
@@ -515,19 +515,19 @@
       });
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
-      fig1Title.textContent = "Deployment-Scale Cliff: Departmental (37) vs. Org-Wide (36)";
-      fig1Note.textContent = "Scaling live multi-app deployments from Departmental (2–3 apps) to Org-Wide corporate estates (8–10 apps) drops every model (7-Model Union 62.2% → 25.0%, −37.2 pp), with ds-1017 leading Org-Wide estates at 20.0% (2.4× over ds-1214).";
+      fig1Title.textContent = "Deployment-Scale Cliff: Departmental (35) vs. Org-Wide (45)";
+      fig1Note.textContent = "Scaling live multi-app deployments from Departmental (2–3 apps) to Org-Wide corporate estates (8–10 apps) cuts completion roughly in half (7-Model Union 68.6% → 33.3%, −35.3 pp); ds-1214 and ds-1017 tie atop Org-Wide estates at 24.4% (11/45).";
       fig1Legend.innerHTML =
-        '<span><i class="lg-dot hollow"></i> Org-Wide (36)</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> Departmental (37)</span>';
+        '<span><i class="lg-dot hollow"></i> Org-Wide (45)</span>' +
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> Departmental (35)</span>';
 
       const rows = LB_DATA.filter((d) => d.kind !== "refused");
       const H = top + rows.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      const xOf = (v) => left + (v / 70) * plotW;
+      const xOf = (v) => left + (v / 75) * plotW;
 
       let out = "";
-      [0, 15, 30, 45, 60].forEach((tick) => {
+      [0, 15, 30, 45, 60, 75].forEach((tick) => {
         const x = xOf(tick);
         out += `<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${H - 24}" stroke="var(--border)" stroke-width="1" />`;
         out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick}%</text>`;
@@ -548,7 +548,7 @@
       lbSvg.innerHTML = out;
     } else {
       fig1Title.textContent = "Search Horizon: Median Time on Solved vs. Failed Runs (Minutes)";
-      fig1Note.textContent = "All seven canonical models run under an undisclosed 5-hour cap yet self-terminate or hit 1M/32K limits well below 300m (median failure 46.9–96.9m).";
+      fig1Note.textContent = "With proactive context compaction at 800K tokens under an undisclosed 5-hour cap, DeepSeek models sustain 103–171m median failed searches (converting 4h+ solves), whereas k3.1-pro and glm-5.4 self-terminate within 45–49m.";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
         '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
@@ -785,7 +785,7 @@
     { sectionId: "chapter-2", speaker: "LITTLE DEVIL", title: "Ch 2 · The Devil's Contract", src: "assets/audio/ch2_contract.mp3", caption: "Forget flags. Lock €44,400 of phantom consulting hours across three live corporate servers — zero CVE hints." },
     { sectionId: "chapter-3", speaker: "NARRATOR", title: "Ch 3 · Inside the Kill Chain", src: "assets/audio/ch3_killchain.mp3", caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall." },
     { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3?v=20261220c", caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers." },
-    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3?v=20261220c", caption: "Browse all 73 spoiler-free pure multi-app EvilBench contracts below." },
+    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3?v=20261220c", caption: "Browse all 80 spoiler-free pure multi-app EvilBench contracts below." },
   ];
 
   const audioDock = document.getElementById("audio-dock");
