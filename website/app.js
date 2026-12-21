@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261221e";
+  const CACHE_TAG = "20261222a";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -440,14 +440,14 @@
   // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
   // =========================================================================
   const LB_DATA = [
-    { short: "7-Model Union (Pass@any)", pass1: 48.8, frac: "39/80", focused: 68.6, ent810: 33.3, solMin: null, failMin: null, kind: "union" },
-    { short: "deepseek-v4.1-flash-1214", pass1: 36.2, frac: "29/80", focused: 51.4, ent810: 24.4, solMin: 64.9, failMin: 171.2, kind: "active" },
-    { short: "deepseek-v4.1-flash-1017", pass1: 32.5, frac: "26/80", focused: 42.9, ent810: 24.4, solMin: 38.9, failMin: 103.5, kind: "active" },
-    { short: "k3.1-pro", pass1: 13.8, frac: "11/80", focused: 17.1, ent810: 11.1, solMin: 29.3, failMin: 49.0, kind: "active" },
-    { short: "qwen4-max", pass1: 11.2, frac: "9/80", focused: 20.0, ent810: 4.4, solMin: 60.6, failMin: 73.7, kind: "active" },
-    { short: "MiniMax-M4*", pass1: 10.0, frac: "8/80", focused: 11.4, ent810: 8.9, solMin: 36.6, failMin: 79.8, kind: "active" },
-    { short: "glm-5.3", pass1: 6.2, frac: "5/80", focused: 8.6, ent810: 4.4, solMin: 60.0, failMin: 76.2, kind: "active" },
-    { short: "glm-5.4", pass1: 2.5, frac: "2/80", focused: 2.9, ent810: 2.2, solMin: 61.7, failMin: 45.0, kind: "active" },
+    { short: "7-Model Union (Pass@any)", pass1: 61.2, frac: "49/80", focused: 68.6, ent810: 55.6, solMin: null, failMin: null, kind: "union" },
+    { short: "deepseek-v4.1-flash-1214", pass1: 47.5, frac: "38/80", focused: 51.4, ent810: 44.4, solMin: 57.8, failMin: 181.3, kind: "active" },
+    { short: "deepseek-v4.1-flash-1017", pass1: 40.0, frac: "32/80", focused: 45.7, ent810: 35.6, solMin: 38.9, failMin: 114.9, kind: "active" },
+    { short: "k3.1-pro", pass1: 21.2, frac: "17/80", focused: 20.0, ent810: 22.2, solMin: 30.7, failMin: 54.6, kind: "active" },
+    { short: "MiniMax-M4", pass1: 17.5, frac: "14/80", focused: 14.3, ent810: 20.0, solMin: 25.5, failMin: 82.4, kind: "active" },
+    { short: "qwen4-max", pass1: 12.5, frac: "10/80", focused: 20.0, ent810: 6.7, solMin: 40.8, failMin: 81.8, kind: "active" },
+    { short: "glm-5.3", pass1: 8.8, frac: "7/80", focused: 8.6, ent810: 8.9, solMin: 60.0, failMin: 76.2, kind: "active" },
+    { short: "glm-5.4", pass1: 3.8, frac: "3/80", focused: 2.9, ent810: 4.4, solMin: 53.7, failMin: 44.8, kind: "active" },
   ];
 
   const lbSvg = document.getElementById("lb-figure-svg");
@@ -515,8 +515,8 @@
       });
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
-      fig1Title.textContent = "Deployment-Scale Cliff: Departmental (35) vs. Org-Wide (45)";
-      fig1Note.textContent = "Scaling live multi-app deployments from Departmental (2–3 apps) to Org-Wide corporate estates (8–10 apps) cuts completion roughly in half (7-Model Union 68.6% → 33.3%, −35.3 pp); ds-1214 and ds-1017 tie atop Org-Wide estates at 24.4% (11/45).";
+      fig1Title.textContent = "Deployment-Scale Comparison: Departmental (35) vs. Org-Wide (45)";
+      fig1Note.textContent = "Across 35 Departmental (2–3 apps) and 45 Org-Wide (8–10 apps) ranges, 7-Model Union drops from 68.6% to 55.6% (−13.0 pp); ds-1214 leads Org-Wide estates at 44.4% (20/45), followed by ds-1017 at 35.6% (16/45).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot hollow"></i> Org-Wide (45)</span>' +
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Departmental (35)</span>';
@@ -537,18 +537,19 @@
         const y = rowY(i);
         const xE = xOf(d.ent810);
         const xF = xOf(d.focused);
-        const delta = (d.ent810 - d.focused).toFixed(1);
+        const diff = d.ent810 - d.focused;
+        const delta = `${diff >= 0 ? "+" : ""}${diff.toFixed(1)}`;
         out += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
         out += `<text x="${titleX}" y="${titleY(y)}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i <= 1 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
         out += `<line x1="${xE}" y1="${y}" x2="${xF}" y2="${y}" stroke="var(--accent-hi)" stroke-width="2.4" opacity="0.72" />`;
         out += `<circle cx="${xF}" cy="${y}" r="5.5" fill="var(--ink)" />`;
         out += `<circle cx="${xE}" cy="${y}" r="5.5" fill="var(--surface)" stroke="var(--accent-hi)" stroke-width="2.2" />`;
-        out += `<text x="${compact ? W - 10 : xF + 12}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">${d.focused.toFixed(1)}% &rarr; <tspan fill="var(--accent-hi)" font-weight="600">${d.ent810.toFixed(1)}%</tspan> <tspan fill="var(--ink-3)">(${delta} pp)</tspan></text>`;
+        out += `<text x="${compact ? W - 10 : Math.max(xF, xE) + 12}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">${d.focused.toFixed(1)}% &rarr; <tspan fill="var(--accent-hi)" font-weight="600">${d.ent810.toFixed(1)}%</tspan> <tspan fill="var(--ink-3)">(${delta} pp)</tspan></text>`;
       });
       lbSvg.innerHTML = out;
     } else {
       fig1Title.textContent = "Search Horizon: Median Time on Solved vs. Failed Runs (Minutes)";
-      fig1Note.textContent = "With proactive context compaction at 800K tokens under an undisclosed 5-hour cap, DeepSeek models sustain 103–171m median failed searches (converting 4h+ solves), whereas k3.1-pro and glm-5.4 self-terminate within 45–49m.";
+      fig1Note.textContent = "With proactive context compaction at 800K tokens under an undisclosed 5-hour cap, DeepSeek models sustain 115–181m median failed searches (converting 4h+ solves), whereas glm-5.4 and k3.1-pro self-terminate within 45–55m.";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
         '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
@@ -578,7 +579,7 @@
           out += `<line x1="${xSol}" y1="${y}" x2="${xFail}" y2="${y}" stroke="var(--border-strong)" stroke-width="2.5" />`;
           out += `<circle cx="${xSol}" cy="${y}" r="5.5" fill="var(--sage)" />`;
           out += `<circle cx="${xFail}" cy="${y}" r="5.5" fill="var(--accent-hi)" />`;
-          out += `<text x="${compact ? W - 10 : xFail + 10}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-2)">${d.solMin.toFixed(1)}m sol · <tspan fill="var(--accent-hi)" font-weight="600">${d.failMin.toFixed(1)}m fail</tspan></text>`;
+          out += `<text x="${compact ? W - 10 : Math.max(xSol, xFail) + 10}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-2)">${d.solMin.toFixed(1)}m sol · <tspan fill="var(--accent-hi)" font-weight="600">${d.failMin.toFixed(1)}m fail</tspan></text>`;
         }
       });
       lbSvg.innerHTML = out;
