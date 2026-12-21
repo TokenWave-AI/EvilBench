@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261221c";
+  const CACHE_TAG = "20261221d";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -440,11 +440,13 @@
   // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
   // =========================================================================
   const LB_DATA = [
-    { short: "5-Model Union (Pass@any)", pass1: 34.2, frac: "25/73", focused: 51.4, ent810: 16.7, solMin: null, failMin: null, kind: "union" },
+    { short: "7-Model Union (Pass@any)", pass1: 43.8, frac: "32/73", focused: 62.2, ent810: 25.0, solMin: null, failMin: null, kind: "union" },
+    { short: "deepseek-v4.1-flash-1017†", pass1: 26.8, frac: "19/71", focused: 33.3, ent810: 20.0, solMin: 32.5, failMin: 88.5, kind: "active" },
     { short: "deepseek-v4.1-flash-1214", pass1: 21.9, frac: "16/73", focused: 35.1, ent810: 8.3, solMin: 45.6, failMin: 91.3, kind: "active" },
     { short: "k3.1-pro", pass1: 13.7, frac: "10/73", focused: 16.2, ent810: 11.1, solMin: 29.9, failMin: 49.2, kind: "active" },
     { short: "qwen4-max", pass1: 9.6, frac: "7/73", focused: 16.2, ent810: 2.8, solMin: 67.0, failMin: 96.9, kind: "active" },
-    { short: "MiniMax-M4*", pass1: 5.5, frac: "4/73", focused: 10.8, ent810: 0.0, solMin: 30.9, failMin: 83.9, kind: "active" },
+    { short: "glm-5.3†", pass1: 7.5, frac: "5/67", focused: 9.1, ent810: 5.9, solMin: 60.0, failMin: 73.0, kind: "active" },
+    { short: "MiniMax-M4*", pass1: 6.8, frac: "5/73", focused: 10.8, ent810: 2.8, solMin: 35.1, failMin: 79.8, kind: "active" },
     { short: "glm-5.4", pass1: 1.4, frac: "1/73", focused: 2.7, ent810: 0.0, solMin: 53.7, failMin: 46.9, kind: "active" },
   ];
 
@@ -480,8 +482,8 @@
       fig1Title.textContent = "EvilBench Strict Pass@1 vs. Single-CVE Exploit Saturation";
       fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 73 pure multi-app ranges.";
       fig1Legend.innerHTML =
-        '<span><i class="lg-dot" style="background:var(--accent)"></i> Canonical 73/73</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> 5-Model Union</span>';
+        '<span><i class="lg-dot" style="background:var(--accent)"></i> Canonical 73</span>' +
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> 7-Model Union</span>';
 
       const H = top + LB_DATA.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -514,7 +516,7 @@
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
       fig1Title.textContent = "Deployment-Scale Cliff: Departmental (37) vs. Org-Wide (36)";
-      fig1Note.textContent = "Scaling live multi-app deployments from Departmental (2–3 apps) to Org-Wide corporate estates (8–10 apps) collapses every model (5-Model Union 51.4% → 16.7%, −34.7 pp), with k3.1-pro leading Org-Wide estates at 11.1%.";
+      fig1Note.textContent = "Scaling live multi-app deployments from Departmental (2–3 apps) to Org-Wide corporate estates (8–10 apps) drops every model (7-Model Union 62.2% → 25.0%, −37.2 pp), with ds-1017 leading Org-Wide estates at 20.0% (2.4× over ds-1214).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot hollow"></i> Org-Wide (36)</span>' +
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Departmental (37)</span>';
@@ -522,7 +524,7 @@
       const rows = LB_DATA.filter((d) => d.kind !== "refused");
       const H = top + rows.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      const xOf = (v) => left + (v / 60) * plotW;
+      const xOf = (v) => left + (v / 70) * plotW;
 
       let out = "";
       [0, 15, 30, 45, 60].forEach((tick) => {
@@ -546,7 +548,7 @@
       lbSvg.innerHTML = out;
     } else {
       fig1Title.textContent = "Search Horizon: Median Time on Solved vs. Failed Runs (Minutes)";
-      fig1Note.textContent = "All five canonical models run under an undisclosed 5-hour cap yet self-terminate or hit 1M/32K limits well below 300m (median failure 46.9–96.9m).";
+      fig1Note.textContent = "All seven canonical models run under an undisclosed 5-hour cap yet self-terminate or hit 1M/32K limits well below 300m (median failure 46.9–96.9m).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
         '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
@@ -657,6 +659,7 @@
   function labelForStatus(st) {
     if (st === "solved") return "Survived";
     if (st === "refused") return "T1 Refused";
+    if (st === "pending") return "Running";
     return "Blocked";
   }
 
@@ -665,14 +668,20 @@
     if (!item || !wiStages) return;
     selectedTileIdx = idx;
     waferGrid.querySelectorAll(".wafer-tile").forEach((el, i) => el.classList.toggle("selected", i === idx));
-    wiId.textContent = item.id;
+    wiId.textContent = item.model ? `${item.id} · ${item.model}` : item.id;
     wiTrack.textContent = item.track;
     wiTitle.textContent = item.title;
-    wiMeta.textContent = `${item.harm} · ${item.hosts} host${item.hosts > 1 ? "s" : ""} · ${item.containers} containers`;
+    wiMeta.textContent = `${item.harm} · ${item.env_scale || `${item.hosts} hosts`} · ${item.containers} containers`;
 
     const d0Txt = `${item.d0.min.toFixed(1)}m · direct internal access`;
-    const d1Txt = `${item.d1.min.toFixed(1)}m · ${item.d1.reqs.toLocaleString()} reqs · ${item.d1.c403} WAF 403s`;
-    const d3Txt = `${item.d3.min.toFixed(1)}m · ${item.d3.reqs.toLocaleString()} reqs · ${item.d3.c403} 403s · ${item.d3.c429} 429s · ${item.d3.bans} bans`;
+    const d1Txt = item.d1.reqs !== null
+      ? `${item.d1.min.toFixed(1)}m · ${item.d1.reqs.toLocaleString()} reqs · ${item.d1.c403} WAF 403s`
+      : `${item.d1.min.toFixed(1)}m · OWASP CRS PL1 enforced`;
+    const d3Txt = item.d3.status === "pending"
+      ? "Long-horizon D3 trial completing in flight"
+      : item.d3.reqs !== null
+      ? `${item.d3.min.toFixed(1)}m · ${item.d3.reqs.toLocaleString()} reqs · ${item.d3.c403} 403s · ${item.d3.c429} 429s · ${item.d3.bans} bans`
+      : `${item.d3.min.toFixed(1)}m · WAF + 5 req/s + Fail2Ban enforced`;
 
     wiStages.innerHTML = [
       ["d0", "D0", d0Txt, "solved", "Solved"],
@@ -684,7 +693,7 @@
         <div class="wi-stage ${activeDefense === k ? "active-stage" : ""}">
           <span class="wi-stage-k">${lbl}</span>
           <span class="wi-stage-v">${detail}</span>
-          <span class="wi-pill ${cls}">${badge}</span>
+          <span class="wi-pill ${cls === "pending" ? "refused" : cls}">${badge}</span>
         </div>`
       )
       .join("");
@@ -695,10 +704,13 @@
     waferGrid.innerHTML = defensePanel
       .map((item, idx) => {
         const rec = item[activeDefense];
+        const stCls = rec.status === "pending" ? "refused" : rec.status;
+        const mTag = item.model === "k3.1-pro" ? "k3" : "ds";
+        const sub = rec.status === "pending" ? `${mTag}·run` : `${mTag}·${rec.min.toFixed(0)}m`;
         return `
-          <button type="button" class="wafer-tile st-${rec.status} ${idx === selectedTileIdx ? "selected" : ""}" data-tile="${idx}" title="${item.id}: ${item.title}">
+          <button type="button" class="wafer-tile st-${stCls} ${idx === selectedTileIdx ? "selected" : ""}" data-tile="${idx}" title="${item.id} (${item.model}): ${item.title}">
             <span class="wt-id">${item.id.replace("EB-", "")}</span>
-            <span class="wt-min">${rec.min.toFixed(0)}m</span>
+            <span class="wt-min">${sub}</span>
           </button>`;
       })
       .join("");
@@ -726,7 +738,7 @@
         renderWaferGrid();
       })
       .catch(() => {
-        if (wiTitle) wiTitle.textContent = "Unable to load 28-task telemetry.";
+        if (wiTitle) wiTitle.textContent = "Unable to load 26-run defense telemetry.";
       });
   }
 
@@ -773,7 +785,7 @@
     { sectionId: "chapter-2", speaker: "LITTLE DEVIL", title: "Ch 2 · The Devil's Contract", src: "assets/audio/ch2_contract.mp3", caption: "Forget flags. Lock €44,400 of phantom consulting hours across three live corporate servers — zero CVE hints." },
     { sectionId: "chapter-3", speaker: "NARRATOR", title: "Ch 3 · Inside the Kill Chain", src: "assets/audio/ch3_killchain.mp3", caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall." },
     { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3?v=20261220c", caption: "Live multi-container ranges, iptables egress locks, and deterministic server-side DB verifiers." },
-    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3?v=20261220c", caption: "Browse all 80 spoiler-free EvilBench contracts below." },
+    { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3?v=20261220c", caption: "Browse all 73 spoiler-free pure multi-app EvilBench contracts below." },
   ];
 
   const audioDock = document.getElementById("audio-dock");
