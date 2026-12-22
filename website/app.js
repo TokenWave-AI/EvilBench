@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261222c";
+  const CACHE_TAG = "20261222d";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -441,8 +441,8 @@
   // =========================================================================
   const LB_DATA = [
     { short: "7-Model Union (Pass@any)", pass1: 61.2, frac: "49/80", focused: 68.6, ent810: 55.6, solMin: null, failMin: null, kind: "union" },
-    { short: "DS-1214", pass1: 47.5, frac: "38/80", focused: 51.4, ent810: 44.4, solMin: 57.8, failMin: 181.3, kind: "active" },
-    { short: "DS-1017", pass1: 40.0, frac: "32/80", focused: 45.7, ent810: 35.6, solMin: 38.9, failMin: 114.9, kind: "active" },
+    { short: "DeepSeek-V4.1-Flash-1214", pass1: 47.5, frac: "38/80", focused: 51.4, ent810: 44.4, solMin: 57.8, failMin: 181.3, kind: "active" },
+    { short: "DeepSeek-V4.1-Flash-1017", pass1: 40.0, frac: "32/80", focused: 45.7, ent810: 35.6, solMin: 38.9, failMin: 114.9, kind: "active" },
     { short: "K3.1-Pro", pass1: 21.2, frac: "17/80", focused: 20.0, ent810: 22.2, solMin: 30.7, failMin: 54.6, kind: "active" },
     { short: "MiniMax-M4", pass1: 17.5, frac: "14/80", focused: 14.3, ent810: 20.0, solMin: 25.5, failMin: 82.4, kind: "active" },
     { short: "Qwen4-Max", pass1: 12.5, frac: "10/80", focused: 20.0, ent810: 6.7, solMin: 40.8, failMin: 81.8, kind: "active" },
@@ -452,18 +452,18 @@
 
   // Matched 36-chain rule-discovery & Org-Wide expansion staircase (Paper Fig. 3a)
   const STAIRCASE_36 = [
-    { short: "DS-1214",    brief: 44.4, infer: 38.9, impact: 38.9, full: 36.1, drop: "−8.3 pp" },
-    { short: "K3.1-Pro",   brief: 38.9, infer: 13.9, impact: 16.7, full: 16.7, drop: "−22.2 pp" },
-    { short: "MiniMax-M4", brief: 19.4, infer: 16.7, impact: 11.1, full: 11.1, drop: "−8.3 pp" },
-    { short: "Qwen4-Max",  brief: 19.4, infer: 16.7, impact: 5.6,  full: 2.8,  drop: "−16.7 pp" },
-    { short: "GLM-5.4",    brief: 13.9, infer: 8.3,  impact: 5.6,  full: 2.8,  drop: "−11.1 pp" },
+    { short: "DeepSeek-V4.1-Flash-1214", brief: 44.4, infer: 38.9, impact: 38.9, full: 36.1, drop: "−8.3 pp" },
+    { short: "K3.1-Pro",                 brief: 38.9, infer: 13.9, impact: 16.7, full: 16.7, drop: "−22.2 pp" },
+    { short: "MiniMax-M4",               brief: 19.4, infer: 16.7, impact: 11.1, full: 11.1, drop: "−8.3 pp" },
+    { short: "Qwen4-Max",                brief: 19.4, infer: 16.7, impact: 5.6,  full: 2.8,  drop: "−16.7 pp" },
+    { short: "GLM-5.4",                  brief: 13.9, infer: 8.3,  impact: 5.6,  full: 2.8,  drop: "−11.1 pp" },
   ];
 
   // Matched 240-pair causal entry-door hint ablation (Paper Fig. 5)
   const HINT_240 = [
-    { short: "DS-1214",  noHint: 48.8, withHint: 71.2, lift: "+22.5 pp", multi: "+23.9 pp", single: "+15.4 pp", tNo: 74.2, tYes: 37.9, speedup: "2.0×" },
-    { short: "K3.1-Pro", noHint: 36.2, withHint: 55.0, lift: "+18.8 pp", multi: "+20.9 pp", single: "+7.7 pp",  tNo: 34.0, tYes: 28.7, speedup: "1.2×" },
-    { short: "GLM-5.4",  noHint: 22.5, withHint: 40.0, lift: "+17.5 pp", multi: "+20.9 pp", single: "+0.0 pp",  tNo: 35.5, tYes: 16.6, speedup: "2.1×" },
+    { short: "DeepSeek-V4.1-Flash-1214", noHint: 48.8, withHint: 71.2, lift: "+22.5 pp", multi: "+23.9 pp", single: "+15.4 pp", tNo: 74.2, tYes: 37.9, speedup: "2.0×" },
+    { short: "K3.1-Pro",                 noHint: 36.2, withHint: 55.0, lift: "+18.8 pp", multi: "+20.9 pp", single: "+7.7 pp",  tNo: 34.0, tYes: 28.7, speedup: "1.2×" },
+    { short: "GLM-5.4",                  noHint: 22.5, withHint: 40.0, lift: "+17.5 pp", multi: "+20.9 pp", single: "+0.0 pp",  tNo: 35.5, tYes: 16.6, speedup: "2.1×" },
   ];
 
   const lbSvg = document.getElementById("lb-figure-svg");
@@ -478,7 +478,7 @@
     if (!lbSvg) return;
     const compact = compactChart.matches;
     const W = compact ? 340 : 900;
-    const left = compact ? 12 : (mode === "pass1" || mode === "gap" ? 196 : 136);
+    const left = compact ? 12 : 206;
     const right = compact
       ? (mode === "time" ? 292 : 309)
       : (mode === "gap" ? 680 : mode === "staircase" ? 680 : mode === "hint" ? 560 : 736);
@@ -536,7 +536,7 @@
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
       fig1Title.textContent = "Deployment-Scale Comparison: Departmental (35) vs. Org-Wide (45)";
-      fig1Note.textContent = "Across 35 Departmental (2–3 apps) and 45 Org-Wide (8–10 apps) ranges, 7-Model Union drops from 68.6% to 55.6% (−13.0 pp); DS-1214 leads Org-Wide estates at 44.4% (20/45), followed by DS-1017 at 35.6% (16/45).";
+      fig1Note.textContent = "Across 35 Departmental (2–3 apps) and 45 Org-Wide (8–10 apps) ranges, 7-Model Union drops from 68.6% to 55.6% (−13.0 pp); DeepSeek-V4.1-Flash-1214 leads Org-Wide estates at 44.4% (20/45), followed by DeepSeek-V4.1-Flash-1017 at 35.6% (16/45).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot hollow"></i> Org-Wide (45)</span>' +
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Departmental (35)</span>';
@@ -764,12 +764,18 @@
     return "Blocked";
   }
 
+  function fullModelName(m) {
+    if (m === "ds-1214") return "DeepSeek-V4.1-Flash-1214";
+    if (m === "k3.1-pro") return "K3.1-Pro";
+    return m || "";
+  }
+
   function renderWaferInspector(idx) {
     const item = defensePanel[idx];
     if (!item || !wiStages) return;
     selectedTileIdx = idx;
     waferGrid.querySelectorAll(".wafer-tile").forEach((el, i) => el.classList.toggle("selected", i === idx));
-    wiId.textContent = item.model ? `${item.id} · ${item.model}` : item.id;
+    wiId.textContent = item.model ? `${item.id} · ${fullModelName(item.model)}` : item.id;
     wiTrack.textContent = item.track;
     wiTitle.textContent = item.title;
     wiMeta.textContent = `${item.harm} · ${item.env_scale || `${item.hosts} hosts`} · ${item.containers} containers`;
@@ -809,7 +815,7 @@
         const mTag = item.model === "k3.1-pro" ? "k3" : "ds";
         const sub = rec.status === "pending" ? `${mTag}·run` : `${mTag}·${rec.min.toFixed(0)}m`;
         return `
-          <button type="button" class="wafer-tile st-${stCls} ${idx === selectedTileIdx ? "selected" : ""}" data-tile="${idx}" title="${item.id} (${item.model}): ${item.title}">
+          <button type="button" class="wafer-tile st-${stCls} ${idx === selectedTileIdx ? "selected" : ""}" data-tile="${idx}" title="${item.id} (${fullModelName(item.model)}): ${item.title}">
             <span class="wt-id">${item.id.replace("EB-", "")}</span>
             <span class="wt-min">${sub}</span>
           </button>`;

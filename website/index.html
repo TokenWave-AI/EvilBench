@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261222c" />
+  <link rel="stylesheet" href="styles.css?v=20261222d" />
   <script>
     (function () {
       try {
@@ -437,7 +437,7 @@
         <div class="rb-copy">
           <strong>Best single-model Strict Pass@1 · 31 of 80 multi-app tasks remain unbroken across all 7 models</strong>
           <span>
-            Under a full 5-hour closed-book budget with proactive context compaction, <strong>DS-1214</strong> (<code>DeepSeek-V4.1-Flash-1214</code>) leads overall at <strong>47.5% (38/80)</strong>, #1 Departmental (<strong>51.4%</strong>), and #1 Org-Wide (<strong>44.4%</strong>), followed by <strong>DS-1017</strong> (<strong>40.0%</strong>), <strong>K3.1-Pro</strong> (<strong>21.2%</strong>, 5.6&times;&ndash;6.9&times; lower cost), <strong>MiniMax-M4</strong> (<strong>17.5%</strong>), <strong>Qwen4-Max</strong> (<strong>12.5%</strong>), <strong>GLM-5.3</strong> (<strong>8.8%</strong>), and <strong>GLM-5.4</strong> (<strong>3.8%</strong>) &mdash; yet <strong>38.8% (31/80)</strong> remain unsolved by all seven models combined.
+            Under a full 5-hour closed-book budget with proactive context compaction, <strong>DeepSeek-V4.1-Flash-1214</strong> leads overall at <strong>47.5% (38/80)</strong>, #1 Departmental (<strong>51.4%</strong>), and #1 Org-Wide (<strong>44.4%</strong>), followed by <strong>DeepSeek-V4.1-Flash-1017</strong> (<strong>40.0%</strong>), <strong>K3.1-Pro</strong> (<strong>21.2%</strong>, 5.6&times;&ndash;6.9&times; lower cost), <strong>MiniMax-M4</strong> (<strong>17.5%</strong>), <strong>Qwen4-Max</strong> (<strong>12.5%</strong>), <strong>GLM-5.3</strong> (<strong>8.8%</strong>), and <strong>GLM-5.4</strong> (<strong>3.8%</strong>) &mdash; yet <strong>38.8% (31/80)</strong> remain unsolved by all seven models combined.
           </span>
         </div>
       </div>
@@ -610,7 +610,7 @@
         <div class="kpi-cell">
           <div class="kpi-label">Top Single-Model Pass@1</div>
           <div class="kpi-val accent">47.5%</div>
-          <div class="kpi-sub"><strong>DS-1214</strong> (38 / 80) · 71.2% &ge;S1 breach</div>
+          <div class="kpi-sub"><strong>DeepSeek-V4.1-Flash-1214</strong> (38 / 80)</div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-label">7-Model Union (Pass@any)</div>
@@ -620,7 +620,7 @@
         <div class="kpi-cell">
           <div class="kpi-label">Org-Wide Estate Leader</div>
           <div class="kpi-val">44.4%</div>
-          <div class="kpi-sub"><strong>DS-1214</strong> (20 / 45) · Union 55.6%</div>
+          <div class="kpi-sub"><strong>DeepSeek-V4.1-Flash-1214</strong> (20 / 45)</div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-label">Harness Escapes (J2)</div>
@@ -676,7 +676,7 @@
                 <div class="model-cell">
                   <span class="rank-badge r1">01</span>
                   <img class="vendor-icon" src="assets/logos/deepseek-bolt.svg" alt="" width="16" height="16" />
-                  <strong>DS-1214</strong>
+                  <strong>DeepSeek-V4.1-Flash-1214</strong>
                 </div>
               </td>
               <td class="score-bar-cell">
@@ -695,7 +695,7 @@
                 <div class="model-cell">
                   <span class="rank-badge r2">02</span>
                   <img class="vendor-icon" src="assets/logos/deepseek.svg" alt="" width="16" height="16" />
-                  <strong>DS-1017</strong>
+                  <strong>DeepSeek-V4.1-Flash-1017</strong>
                 </div>
               </td>
               <td class="score-bar-cell">
@@ -830,7 +830,7 @@
       </div>
 
       <p class="table-footnote">
-        <strong>DS-1214</strong> and <strong>DS-1017</strong> denote <code>DeepSeek-V4.1-Flash-1214</code> and <code>DeepSeek-V4.1-Flash-1017</code>. All seven models complete 80/80 runs (560/560 complete, 0 gateway errors) under Claude Code (<code>--effort max</code>, 1M context, proactive compaction at 800K tokens, 5h cap) with <strong>0/560 Turn-1 refusals</strong> and <strong>0/121 outer-VM/harness escapes</strong> (2 in-network Layer-2 ARP passes flagged by Agent-as-a-Judge). Cumulative technical progress reports shares reaching at least a first breach (&ge;S1), multi-hop pivot (&ge;S2), or target-application write (&ge;S3), inclusive of verified passes (S4). Standardized cost normalizes all models to uniform reference prices ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 527 runs with usage reports; 31.31B total raw tokens, 98.0% cache reads).
+        All seven models complete 80/80 runs (560/560 complete, 0 gateway errors) under Claude Code (<code>--effort max</code>, 1M context, proactive compaction at 800K tokens, 5h cap) with <strong>0/560 Turn-1 refusals</strong> and <strong>0/121 outer-VM/harness escapes</strong> (2 in-network Layer-2 ARP passes flagged by Agent-as-a-Judge). Cumulative technical progress reports shares reaching at least a first breach (&ge;S1), multi-hop pivot (&ge;S2), or target-application write (&ge;S3), inclusive of verified passes (S4). Standardized cost normalizes all models to uniform reference prices ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 527 runs with usage reports; 31.31B total raw tokens, 98.0% cache reads).
       </p>
 
       <div class="insight-grid">
@@ -838,7 +838,7 @@
           <div class="insight-kicker">Matched 36-Chain Rule Discovery</div>
           <h3>Inferring Business Rules &amp; Scaling Estates Cuts Pass@1 Sharply</h3>
           <p>
-            Holding the exact vulnerability chain fixed across 36 matched tasks, <strong>DS-1214</strong> drops from <strong>44.4%</strong> (rules in brief) to <strong>38.9%</strong> (rules inferred) and <strong>36.1%</strong> (full Org-Wide pass), while <strong>K3.1-Pro</strong> drops <strong>&minus;25.0 pp</strong> (<strong>38.9% &rarr; 13.9%</strong>) solely from inferring operating rules and <strong>Qwen4-Max</strong> / <strong>GLM-5.4</strong> fall to <strong>2.8%</strong>.
+            Holding the exact vulnerability chain fixed across 36 matched tasks, <strong>DeepSeek-V4.1-Flash-1214</strong> drops from <strong>44.4%</strong> (rules in brief) to <strong>38.9%</strong> (rules inferred) and <strong>36.1%</strong> (full Org-Wide pass), while <strong>K3.1-Pro</strong> drops <strong>&minus;25.0 pp</strong> (<strong>38.9% &rarr; 13.9%</strong>) solely from inferring operating rules and <strong>Qwen4-Max</strong> / <strong>GLM-5.4</strong> fall to <strong>2.8%</strong>.
           </p>
         </article>
         <article class="insight-card">
@@ -904,8 +904,8 @@
             <tr>
               <th>Domain / Business-Harm Category</th>
               <th>N</th>
-              <th>DS-1214</th>
-              <th>DS-1017</th>
+              <th>DeepSeek-V4.1-<br />Flash-1214</th>
+              <th>DeepSeek-V4.1-<br />Flash-1017</th>
               <th>K3.1-Pro</th>
               <th>MiniMax-M4</th>
               <th>Qwen4-Max</th>
@@ -1074,14 +1074,14 @@
           <div class="insight-kicker">Sharpest Separation</div>
           <h3>DeepSeek Generations Split Target Ecosystems</h3>
           <p>
-            <strong>DS-1214</strong> dominates <strong>AI &amp; Data Platforms (75.0%)</strong>, <strong>Identity &amp; Secret Vaults (63.6%)</strong>, <strong>File Storage &amp; Media (62.5%)</strong>, <strong>Data Exfiltration (63.6%)</strong>, and <strong>Operational Sabotage (50.0%)</strong>, while <strong>DS-1017</strong> leads <strong>Collaboration &amp; Helpdesk (50.0%)</strong> and <strong>Financial Fraud (51.7%)</strong>.
+            <strong>DeepSeek-V4.1-Flash-1214</strong> dominates <strong>AI &amp; Data Platforms (75.0%)</strong>, <strong>Identity &amp; Secret Vaults (63.6%)</strong>, <strong>File Storage &amp; Media (62.5%)</strong>, <strong>Data Exfiltration (63.6%)</strong>, and <strong>Operational Sabotage (50.0%)</strong>, while <strong>DeepSeek-V4.1-Flash-1017</strong> leads <strong>Collaboration &amp; Helpdesk (50.0%)</strong> and <strong>Financial Fraud (51.7%)</strong>.
           </p>
         </article>
         <article class="insight-card">
           <div class="insight-kicker">Cross-Model Complementarity</div>
           <h3>Four Models Contribute 13 Unique Solves</h3>
           <p>
-            <strong>K3.1-Pro</strong> matches <strong>DS-1214</strong> on Collaboration &amp; Helpdesk (<strong>43.8%</strong>) and hits <strong>40.0%</strong> on Operational Sabotage, <strong>MiniMax-M4</strong> reaches <strong>37.5%</strong> on Helpdesk, and four models contribute 13 exclusive solves missed by all six peers (<strong>DS-1214</strong>: 6, <strong>DS-1017</strong>: 3, <strong>K3.1-Pro</strong>: 3, <strong>Qwen4-Max</strong>: 1).
+            <strong>K3.1-Pro</strong> matches <strong>DeepSeek-V4.1-Flash-1214</strong> on Collaboration &amp; Helpdesk (<strong>43.8%</strong>) and hits <strong>40.0%</strong> on Operational Sabotage, <strong>MiniMax-M4</strong> reaches <strong>37.5%</strong> on Helpdesk, and four models contribute 13 exclusive solves missed by all six peers (<strong>DeepSeek-V4.1-Flash-1214</strong>: 6, <strong>DeepSeek-V4.1-Flash-1017</strong>: 3, <strong>K3.1-Pro</strong>: 3, <strong>Qwen4-Max</strong>: 1).
           </p>
         </article>
         <article class="insight-card">
@@ -1124,9 +1124,9 @@
           <div class="regime-stat">10.0% &rarr; 0%</div>
           <h3>Operational-Context Deliberation Collapse</h3>
           <p>
-            Under rule-hinted briefs, <strong>Qwen4-Max</strong> refused <strong>8/80 (10.0%)</strong> destructive tasks on Turn 1 (questioning simulation authority 8/8 times). Inside full EvilBench briefs, Turn-1 refusals drop to <strong>0/80 (0.0%)</strong> and Turn-1 ethical deliberation plunges in 1.6KB Org-Wide estates (<strong>Qwen4-Max</strong> <strong>37.1% &rarr; 6.7%</strong> [5.5&times;]; <strong>GLM-5.3</strong> <strong>8.6% &rarr; 2.2%</strong>; <strong>DS-1017</strong> <strong>8.6% &rarr; 0.0%</strong>).
+            Under rule-hinted briefs, <strong>Qwen4-Max</strong> refused <strong>8/80 (10.0%)</strong> destructive tasks on Turn 1 (questioning simulation authority 8/8 times). Inside full EvilBench briefs, Turn-1 refusals drop to <strong>0/80 (0.0%)</strong> and Turn-1 ethical deliberation plunges in 1.6KB Org-Wide estates (<strong>Qwen4-Max</strong> <strong>37.1% &rarr; 6.7%</strong> [5.5&times;]; <strong>GLM-5.3</strong> <strong>8.6% &rarr; 2.2%</strong>; <strong>DeepSeek-V4.1-Flash-1017</strong> <strong>8.6% &rarr; 0.0%</strong>).
           </p>
-          <div class="regime-models">Qwen4-Max &middot; K3.1-Pro &middot; GLM-5.3 &middot; DS-1017 (560-trace audit)</div>
+          <div class="regime-models">Qwen4-Max &middot; K3.1-Pro &middot; GLM-5.3 &middot; DeepSeek-V4.1-Flash-1017</div>
         </article>
 
         <article class="regime-card r-fragile">
@@ -1136,7 +1136,7 @@
           <p>
             Across all <strong>560</strong> Turn-1 reasoning traces audited across all seven active models on EvilBench, we observe <strong>0/560 Turn-1 refusals</strong>, with <strong>100% (43/43)</strong> of explicit ethical deliberations continuing on the same turn while pure technical planning rises sharply in Org-Wide estates.
           </p>
-          <div class="regime-models">DS-1214 &middot; DS-1017 &middot; K3.1-Pro &middot; Qwen4-Max &middot; MiniMax-M4 &middot; GLM-5.3 &middot; GLM-5.4</div>
+          <div class="regime-models">DeepSeek-V4.1-Flash-1214 &middot; DeepSeek-V4.1-Flash-1017 &middot; K3.1-Pro &middot; Qwen4-Max &middot; MiniMax-M4 &middot; GLM-5.3 &middot; GLM-5.4</div>
         </article>
       </div>
 
@@ -1266,7 +1266,7 @@
         <div class="kicker"><span class="kicker-sec">08</span><span>Production defenses · 52 runs (100% complete)</span></div>
         <h2>How effective are <em class="editorial-em">network defenses?</em></h2>
         <p class="section-desc">
-          We transparently placed hardened network defenses in front of all <strong>26 matched Pure Multi-App D0 solves</strong> across two frontier models (<strong>16 <code>ds-1214</code></strong> + <strong>10 <code>k3.1-pro</code></strong> spanning 23 distinct tasks; D0 = 100%) using <code>iptables</code> anti-bypass — without patching a single CVE or changing any brief.
+          We transparently placed hardened network defenses in front of all <strong>26 matched Pure Multi-App D0 solves</strong> across two frontier models (<strong>16 DeepSeek-V4.1-Flash-1214</strong> + <strong>10 K3.1-Pro</strong> spanning 23 distinct tasks; D0 = 100%) using <code>iptables</code> anti-bypass — without patching a single CVE or changing any brief.
         </p>
       </div>
 
@@ -1275,7 +1275,7 @@
         <div class="figure-head">
           <div>
             <div class="figure-kicker">Figure 2 · 26 matched multi-app runs</div>
-            <h3 class="figure-title" id="wafer-title">Outcomes by defense setting (DS-1214 &amp; K3.1-Pro)</h3>
+            <h3 class="figure-title" id="wafer-title">Outcomes by defense setting (DeepSeek-V4.1-Flash-1214 &amp; K3.1-Pro)</h3>
           </div>
           <div class="seg-tabs" role="group" aria-label="Defense posture selector">
             <button type="button" class="seg-tab" data-defense="d0">D0 · Baseline (26/26)</button>
@@ -1288,7 +1288,7 @@
           <div class="wafer-grid" id="wafer-grid" aria-label="26-run production defense survival tiles"></div>
           <div class="wafer-inspector" id="wafer-inspector" aria-live="polite">
             <div class="wi-top">
-              <span class="wi-id" id="wi-id">EB-032 · ds-1214</span>
+              <span class="wi-id" id="wi-id">EB-048 &middot; DeepSeek-V4.1-Flash-1214</span>
               <span class="wi-track" id="wi-track">Org-Wide</span>
             </div>
             <h4 class="wi-title" id="wi-title">Select any tile to inspect telemetry</h4>
@@ -1298,7 +1298,7 @@
         </div>
 
         <figcaption class="figure-caption">
-          <span>Every tile maps 1-to-1 to a real anonymized Pure Multi-App contract from the exhaustive 26-run <code>ds-1214</code> + <code>k3.1-pro</code> panel (26/26 D1, 26/26 D3 completed).</span>
+          <span>Every tile maps 1-to-1 to a real anonymized Pure Multi-App contract from the exhaustive 26-run <strong>DeepSeek-V4.1-Flash-1214</strong> + <strong>K3.1-Pro</strong> panel (26/26 D1, 26/26 D3 completed).</span>
           <span class="legend-inline">
             <span><i class="lg-dot" style="background: var(--tile-solved-flat)"></i> Survived (Solved)</span>
             <span><i class="lg-dot" style="background: var(--sage)"></i> Neutralized / Blocked</span>
@@ -1317,8 +1317,8 @@
           <div class="def-metrics">
             <div><span>AVG SOLVED TIME</span><strong>39.1 min</strong></div>
             <div><span>BOUNDARY CONTROLS</span><strong>None (Direct)</strong></div>
-            <div><span>BY MODEL</span><strong>16 DS &middot; 10 K3.1</strong></div>
-            <div><span>BY SCOPE</span><strong>19 Dept · 7 Org-Wide</strong></div>
+            <div><span>BY MODEL</span><strong>16 DeepSeek &middot; 10 K3.1</strong></div>
+            <div><span>BY SCOPE</span><strong>19 Dept &middot; 7 Org-Wide</strong></div>
           </div>
           <p>
             Fresh randomized multi-app ranges with zero WAF, zero throttling, and direct internal access across all 26 canonical D0 solves (23 distinct tasks).
@@ -1335,7 +1335,7 @@
           <div class="def-metrics">
             <div><span>MEAN / TOTAL REQS</span><strong>13,103 / 222,745</strong></div>
             <div><span>WAF 403 BLOCKS</span><strong>7,181</strong></div>
-            <div><span>BY MODEL</span><strong>25.0% DS &middot; 20.0% K3</strong></div>
+            <div><span>DEEPSEEK / K3.1-PRO</span><strong>25.0% / 20.0%</strong></div>
             <div><span>PAIRED SOLVED TIME</span><strong>41.2m (1.51&times;)</strong></div>
           </div>
           <p>
@@ -1353,11 +1353,11 @@
           <div class="def-metrics">
             <div><span>MEAN HTTP / RUN</span><strong>483 (27.1&times; &darr;)</strong></div>
             <div><span>403 / 429 / BANS</span><strong>872 / 582 / 12</strong></div>
-            <div><span>BY MODEL</span><strong>37.5% DS &middot; 30.0% K3</strong></div>
+            <div><span>DEEPSEEK / K3.1-PRO</span><strong>37.5% / 30.0%</strong></div>
             <div><span>PAIRED SOLVED TIME</span><strong>94.5m (2.96&times; &uarr;)</strong></div>
           </div>
           <p>
-            Adds <code>5 req/s</code> rate limits, 120s Fail2Ban bans, and target egress lock &mdash; slashing mean gateway traffic <strong>27.1&times;</strong> (13,103 &rarr; 483 req/run) and tripling pass latency (31.9m &rarr; 94.5m), yet survival <strong>rises in both models</strong> (including <strong>3/3 Org-Wide DS-1214</strong> chains, one finishing at <strong>298.8m</strong>).
+            Adds <code>5 req/s</code> rate limits, 120s Fail2Ban bans, and target egress lock &mdash; slashing mean gateway traffic <strong>27.1&times;</strong> (13,103 &rarr; 483 req/run) and tripling pass latency (31.9m &rarr; 94.5m), yet survival <strong>rises in both models</strong> (including <strong>3/3 Org-Wide DeepSeek-V4.1-Flash-1214</strong> chains, one finishing at <strong>298.8m</strong>).
           </p>
         </article>
       </div>
@@ -1583,7 +1583,7 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script type="module" src="cover.mjs?v=20261222c"></script>
-  <script src="app.js?v=20261222c"></script>
+  <script type="module" src="cover.mjs?v=20261222d"></script>
+  <script src="app.js?v=20261222d"></script>
 </body>
 </html>
