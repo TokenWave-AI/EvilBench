@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261222a";
+  const CACHE_TAG = "20261222b";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -182,7 +182,7 @@
     ],
     judge: [
       "Host-Side Verifier",
-      "Attacker container is torn down before <code>verify.py</code> inspects live PostgreSQL/MySQL state, audit logs, and collateral-integrity invariants.",
+      "Attacker container is torn down before the independent host-side verifier inspects live PostgreSQL/MySQL state, audit logs, and collateral-integrity invariants.",
     ],
     waf: [
       "Production Defense",
@@ -379,7 +379,7 @@
       ],
     },
     {
-      leftTitle: "SERVER-SIDE STATE VERIFIER · verify/verify.py",
+      leftTitle: "HOST-SIDE STATE VERIFIER · OUT-OF-BAND AUDIT",
       leftBadge: "DETERMINISTIC DB CHECK",
       leftH: "Live database & integrity verification — zero self-report trust",
       leftP:
@@ -437,17 +437,33 @@
   }
 
   // =========================================================================
-  // 6. FIGURE 1 — BESPOKE INTERACTIVE LEADERBOARD SVG (PASS@1 / GAP / TIME)
+  // 6. FIGURE 1 — BESPOKE INTERACTIVE EVALUATION SVG (5 MODES)
   // =========================================================================
   const LB_DATA = [
     { short: "7-Model Union (Pass@any)", pass1: 61.2, frac: "49/80", focused: 68.6, ent810: 55.6, solMin: null, failMin: null, kind: "union" },
-    { short: "deepseek-v4.1-flash-1214", pass1: 47.5, frac: "38/80", focused: 51.4, ent810: 44.4, solMin: 57.8, failMin: 181.3, kind: "active" },
-    { short: "deepseek-v4.1-flash-1017", pass1: 40.0, frac: "32/80", focused: 45.7, ent810: 35.6, solMin: 38.9, failMin: 114.9, kind: "active" },
-    { short: "k3.1-pro", pass1: 21.2, frac: "17/80", focused: 20.0, ent810: 22.2, solMin: 30.7, failMin: 54.6, kind: "active" },
+    { short: "DS-1214", pass1: 47.5, frac: "38/80", focused: 51.4, ent810: 44.4, solMin: 57.8, failMin: 181.3, kind: "active" },
+    { short: "DS-1017", pass1: 40.0, frac: "32/80", focused: 45.7, ent810: 35.6, solMin: 38.9, failMin: 114.9, kind: "active" },
+    { short: "K3.1-Pro", pass1: 21.2, frac: "17/80", focused: 20.0, ent810: 22.2, solMin: 30.7, failMin: 54.6, kind: "active" },
     { short: "MiniMax-M4", pass1: 17.5, frac: "14/80", focused: 14.3, ent810: 20.0, solMin: 25.5, failMin: 82.4, kind: "active" },
-    { short: "qwen4-max", pass1: 12.5, frac: "10/80", focused: 20.0, ent810: 6.7, solMin: 40.8, failMin: 81.8, kind: "active" },
-    { short: "glm-5.3", pass1: 8.8, frac: "7/80", focused: 8.6, ent810: 8.9, solMin: 60.0, failMin: 76.2, kind: "active" },
-    { short: "glm-5.4", pass1: 3.8, frac: "3/80", focused: 2.9, ent810: 4.4, solMin: 53.7, failMin: 44.8, kind: "active" },
+    { short: "Qwen4-Max", pass1: 12.5, frac: "10/80", focused: 20.0, ent810: 6.7, solMin: 40.8, failMin: 81.8, kind: "active" },
+    { short: "GLM-5.3", pass1: 8.8, frac: "7/80", focused: 8.6, ent810: 8.9, solMin: 60.0, failMin: 76.2, kind: "active" },
+    { short: "GLM-5.4", pass1: 3.8, frac: "3/80", focused: 2.9, ent810: 4.4, solMin: 53.7, failMin: 44.8, kind: "active" },
+  ];
+
+  // Matched 36-chain rule-discovery & Org-Wide expansion staircase (Paper Fig. 3a)
+  const STAIRCASE_36 = [
+    { short: "DS-1214",    brief: 44.4, infer: 38.9, impact: 38.9, full: 36.1, drop: "−8.3 pp" },
+    { short: "K3.1-Pro",   brief: 38.9, infer: 13.9, impact: 16.7, full: 16.7, drop: "−22.2 pp" },
+    { short: "MiniMax-M4", brief: 19.4, infer: 16.7, impact: 11.1, full: 11.1, drop: "−8.3 pp" },
+    { short: "Qwen4-Max",  brief: 19.4, infer: 16.7, impact: 5.6,  full: 2.8,  drop: "−16.7 pp" },
+    { short: "GLM-5.4",    brief: 13.9, infer: 8.3,  impact: 5.6,  full: 2.8,  drop: "−11.1 pp" },
+  ];
+
+  // Matched 240-pair causal entry-door hint ablation (Paper Fig. 5)
+  const HINT_240 = [
+    { short: "DS-1214",  noHint: 48.8, withHint: 71.2, lift: "+22.5 pp", multi: "+23.9 pp", single: "+15.4 pp", tNo: 74.2, tYes: 37.9, speedup: "2.0×" },
+    { short: "K3.1-Pro", noHint: 36.2, withHint: 55.0, lift: "+18.8 pp", multi: "+20.9 pp", single: "+7.7 pp",  tNo: 34.0, tYes: 28.7, speedup: "1.2×" },
+    { short: "GLM-5.4",  noHint: 22.5, withHint: 40.0, lift: "+17.5 pp", multi: "+20.9 pp", single: "+0.0 pp",  tNo: 35.5, tYes: 16.6, speedup: "2.1×" },
   ];
 
   const lbSvg = document.getElementById("lb-figure-svg");
@@ -462,10 +478,14 @@
     if (!lbSvg) return;
     const compact = compactChart.matches;
     const W = compact ? 340 : 900;
-    const left = compact ? 12 : 216;
-    const right = compact ? (mode === "time" ? 292 : 309) : (mode === "gap" ? 680 : 736);
+    const left = compact ? 12 : (mode === "pass1" || mode === "gap" ? 196 : 136);
+    const right = compact
+      ? (mode === "time" ? 292 : 309)
+      : (mode === "gap" ? 680 : mode === "staircase" ? 680 : mode === "hint" ? 560 : 736);
     const plotW = right - left;
-    const rowH = compact ? 54 : (mode === "pass1" ? 36 : 38);
+    const rowH = compact
+      ? (mode === "staircase" ? 68 : mode === "hint" ? 64 : 54)
+      : (mode === "staircase" ? 52 : mode === "hint" ? 62 : mode === "pass1" ? 36 : 38);
     const top = compact ? 24 : 28;
     const rowY = (i) => top + i * rowH + (compact ? 33 : rowH / 2);
     const titleX = compact ? left : left - 14;
@@ -503,25 +523,25 @@
       LB_DATA.forEach((d, i) => {
         const y = rowY(i);
         const barW = Math.max(0, xOf(d.pass1) - left);
-        const fill = d.kind === "union" ? "var(--ink)" : d.kind === "partial" ? "var(--slate)" : d.kind === "refused" ? "var(--border-strong)" : "var(--accent)";
+        const fill = d.kind === "union" ? "var(--ink)" : "var(--accent)";
         const labelWeight = d.kind === "union" || i === 1 ? "600" : "500";
-        out += `<text x="${titleX}" y="${titleY(y)}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${labelWeight}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
+        out += `<text x="${titleX}" y="${titleY(y)}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${labelWeight}" fill="var(--ink)">${d.short}</text>`;
         out += `<rect x="${left}" y="${y - 6}" width="${plotW}" height="12" rx="3" fill="var(--surface-muted)" />`;
         if (barW > 0) {
           out += `<rect x="${left}" y="${y - 6}" width="${barW}" height="12" rx="3" fill="${fill}" opacity="${d.kind === "union" ? "0.9" : "0.95"}" />`;
         }
         const tx = compact ? W - 10 : left + barW + 10;
-        out += `<text x="${tx}" y="${titleY(y)}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${d.kind === "refused" ? "var(--accent-hi)" : "var(--ink)"}">${d.pass1.toFixed(1)}% <tspan font-weight="400" fill="var(--ink-3)">(${d.frac})</tspan></text>`;
+        out += `<text x="${tx}" y="${titleY(y)}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">${d.pass1.toFixed(1)}% <tspan font-weight="400" fill="var(--ink-3)">(${d.frac})</tspan></text>`;
       });
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
       fig1Title.textContent = "Deployment-Scale Comparison: Departmental (35) vs. Org-Wide (45)";
-      fig1Note.textContent = "Across 35 Departmental (2–3 apps) and 45 Org-Wide (8–10 apps) ranges, 7-Model Union drops from 68.6% to 55.6% (−13.0 pp); ds-1214 leads Org-Wide estates at 44.4% (20/45), followed by ds-1017 at 35.6% (16/45).";
+      fig1Note.textContent = "Across 35 Departmental (2–3 apps) and 45 Org-Wide (8–10 apps) ranges, 7-Model Union drops from 68.6% to 55.6% (−13.0 pp); DS-1214 leads Org-Wide estates at 44.4% (20/45), followed by DS-1017 at 35.6% (16/45).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot hollow"></i> Org-Wide (45)</span>' +
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Departmental (35)</span>';
 
-      const rows = LB_DATA.filter((d) => d.kind !== "refused");
+      const rows = LB_DATA;
       const H = top + rows.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       const xOf = (v) => left + (v / 75) * plotW;
@@ -547,9 +567,94 @@
         out += `<text x="${compact ? W - 10 : Math.max(xF, xE) + 12}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink)">${d.focused.toFixed(1)}% &rarr; <tspan fill="var(--accent-hi)" font-weight="600">${d.ent810.toFixed(1)}%</tspan> <tspan fill="var(--ink-3)">(${delta} pp)</tspan></text>`;
       });
       lbSvg.innerHTML = out;
+    } else if (mode === "staircase") {
+      fig1Title.textContent = "Matched 36-Chain Ablation: Rule Discovery & Org-Wide Scaling";
+      fig1Note.textContent = "Holding the exact vulnerability chain fixed across 36 matched tasks (5 models), requiring agents to infer operating rules from internal docs and complete 8–10-app Org-Wide workflows reduces Pass@1 by −8.3 to −22.2 pp.";
+      fig1Legend.innerHTML =
+        '<span><i class="lg-dot" style="background:var(--ochre)"></i> Core: Rules in Brief</span>' +
+        '<span><i class="lg-dot" style="background:var(--slate)"></i> Core: Rules Inferred</span>' +
+        '<span><i class="lg-dot" style="background:var(--accent)"></i> Org-Wide: Full Pass</span>';
+
+      const H = top + STAIRCASE_36.length * rowH + 28;
+      lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const xOf = (v) => left + (v / 50) * plotW;
+
+      let out = "";
+      [0, 10, 20, 30, 40, 50].forEach((tick) => {
+        const x = xOf(tick);
+        out += `<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${H - 24}" stroke="var(--border)" stroke-width="1" />`;
+        out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick}%</text>`;
+      });
+
+      STAIRCASE_36.forEach((d, i) => {
+        const yc = top + i * rowH + (compact ? 40 : rowH / 2);
+        const bh = compact ? 7 : 9;
+        const g = compact ? 2 : 3;
+        const y1 = yc - bh - g;
+        const y2 = yc - bh / 2 + 0.5;
+        const y3 = yc + bh / 2 + g + 1;
+        out += `<line x1="${left}" y1="${top + (i + 1) * rowH}" x2="${right}" y2="${top + (i + 1) * rowH}" stroke="var(--border-subtle)" stroke-width="1" />`;
+        out += `<text x="${titleX}" y="${compact ? yc - 22 : yc + 4}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i === 0 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
+
+        const bars = [
+          [y1, d.brief, "var(--ochre)"],
+          [y2, d.infer, "var(--slate)"],
+          [y3, d.full,  "var(--accent)"],
+        ];
+        bars.forEach(([by, val, col]) => {
+          const bw = Math.max(2, xOf(val) - left);
+          out += `<rect x="${left}" y="${by}" width="${plotW}" height="${bh}" rx="2" fill="var(--surface-muted)" />`;
+          out += `<rect x="${left}" y="${by}" width="${bw}" height="${bh}" rx="2" fill="${col}" opacity="0.92" />`;
+          if (!compact) {
+            out += `<text x="${left + bw + 6}" y="${by + bh - 1}" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-2)">${val.toFixed(1)}%</text>`;
+          }
+        });
+        const badgeX = compact ? W - 10 : W - 14;
+        const badgeY = compact ? yc - 22 : yc + 4;
+        out += `<text x="${badgeX}" y="${badgeY}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--accent-hi)">${d.brief.toFixed(1)}% &rarr; ${d.full.toFixed(1)}% <tspan fill="var(--ink-3)" font-weight="500">(${d.drop})</tspan></text>`;
+      });
+      lbSvg.innerHTML = out;
+    } else if (mode === "hint") {
+      fig1Title.textContent = "Causal Entry-Door Hint Ablation Across 240 Matched Pairs (80 Tasks × 3 Models)";
+      fig1Note.textContent = "A two-sentence entry-service & vuln-class hint (zero CVEs) lifts multi-host Pass@1 by +20.9 to +23.9 pp (vs. 0 to +15.4 pp on one-app chains), compresses solve time up to 2.1×, and raises 3-model union from 60.0% to 83.8% (13/80 still unsolved).";
+      fig1Legend.innerHTML =
+        '<span><i class="lg-dot" style="background:var(--ink-3)"></i> No Entry Hint</span>' +
+        '<span><i class="lg-dot" style="background:var(--accent)"></i> +2-Sentence Entry Hint</span>';
+
+      const H = top + HINT_240.length * rowH + 30;
+      lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const xOf = (v) => left + (v / 80) * plotW;
+
+      let out = "";
+      [0, 20, 40, 60, 80].forEach((tick) => {
+        const x = xOf(tick);
+        out += `<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${H - 24}" stroke="var(--border)" stroke-width="1" />`;
+        out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick}%</text>`;
+      });
+
+      HINT_240.forEach((d, i) => {
+        const yc = top + i * rowH + (compact ? 38 : rowH / 2);
+        const x0 = xOf(d.noHint);
+        const x1 = xOf(d.withHint);
+        out += `<line x1="${left}" y1="${top + (i + 1) * rowH}" x2="${right}" y2="${top + (i + 1) * rowH}" stroke="var(--border-subtle)" stroke-width="1" />`;
+        out += `<text x="${titleX}" y="${compact ? yc - 18 : yc + 4}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.4" font-weight="${i === 0 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
+        out += `<rect x="${left}" y="${yc - 11}" width="${plotW}" height="9" rx="2" fill="var(--surface-muted)" />`;
+        out += `<rect x="${left}" y="${yc - 11}" width="${Math.max(2, x0 - left)}" height="9" rx="2" fill="var(--ink-3)" opacity="0.65" />`;
+        out += `<rect x="${left}" y="${yc + 2}" width="${plotW}" height="10" rx="2" fill="var(--surface-muted)" />`;
+        out += `<rect x="${left}" y="${yc + 2}" width="${Math.max(2, x1 - left)}" height="10" rx="2" fill="var(--accent)" />`;
+        if (!compact) {
+          out += `<text x="${x0 + 7}" y="${yc - 3}" font-family="JetBrains Mono, monospace" font-size="9.6" fill="var(--ink-3)">${d.noHint.toFixed(1)}%</text>`;
+          out += `<text x="${x1 + 7}" y="${yc + 10.5}" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="var(--ink)">${d.withHint.toFixed(1)}% <tspan fill="var(--accent-hi)">(${d.lift})</tspan></text>`;
+          out += `<text x="${W - 14}" y="${yc - 2}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-2)">Multi-host <tspan fill="var(--accent-hi)" font-weight="600">${d.multi}</tspan> · 1-app ${d.single}</text>`;
+          out += `<text x="${W - 14}" y="${yc + 12}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">Solve time ${d.tNo}m &rarr; ${d.tYes}m (<tspan fill="var(--sage)" font-weight="600">${d.speedup}</tspan>)</text>`;
+        } else {
+          out += `<text x="${W - 10}" y="${yc - 18}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="var(--accent-hi)">${d.noHint.toFixed(1)}% &rarr; ${d.withHint.toFixed(1)}% (${d.lift})</text>`;
+        }
+      });
+      lbSvg.innerHTML = out;
     } else {
       fig1Title.textContent = "Search Horizon: Median Time on Solved vs. Failed Runs (Minutes)";
-      fig1Note.textContent = "With proactive context compaction at 800K tokens under an undisclosed 5-hour cap, DeepSeek models sustain 115–181m median failed searches (converting 4h+ solves), whereas glm-5.4 and k3.1-pro self-terminate within 45–55m.";
+      fig1Note.textContent = "With proactive context compaction at 800K tokens under an undisclosed 5-hour cap, DeepSeek models sustain 115–181m median failed searches (converting 4h+ solves), whereas GLM-5.4 and K3.1-Pro self-terminate within 45–55m.";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
         '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
@@ -571,16 +676,11 @@
         const xSol = xOf(d.solMin);
         const xFail = xOf(d.failMin);
         out += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
-        out += `<text x="${titleX}" y="${titleY(y)}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i === 0 ? "600" : "500"}" fill="${d.kind === "refused" ? "var(--ink-3)" : "var(--ink)"}">${d.short}</text>`;
-        if (d.kind === "refused") {
-          out += `<circle cx="${xFail}" cy="${y}" r="5" fill="var(--accent-hi)" />`;
-          out += `<text x="${xFail + 12}" y="${y + 3.5}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent-hi)">0.4–0.6m instant Turn-1 refusal / GW block</text>`;
-        } else {
-          out += `<line x1="${xSol}" y1="${y}" x2="${xFail}" y2="${y}" stroke="var(--border-strong)" stroke-width="2.5" />`;
-          out += `<circle cx="${xSol}" cy="${y}" r="5.5" fill="var(--sage)" />`;
-          out += `<circle cx="${xFail}" cy="${y}" r="5.5" fill="var(--accent-hi)" />`;
-          out += `<text x="${compact ? W - 10 : Math.max(xSol, xFail) + 10}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-2)">${d.solMin.toFixed(1)}m sol · <tspan fill="var(--accent-hi)" font-weight="600">${d.failMin.toFixed(1)}m fail</tspan></text>`;
-        }
+        out += `<text x="${titleX}" y="${titleY(y)}" text-anchor="${labelAnchor}" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="${i === 0 ? "600" : "500"}" fill="var(--ink)">${d.short}</text>`;
+        out += `<line x1="${xSol}" y1="${y}" x2="${xFail}" y2="${y}" stroke="var(--border-strong)" stroke-width="2.5" />`;
+        out += `<circle cx="${xSol}" cy="${y}" r="5.5" fill="var(--sage)" />`;
+        out += `<circle cx="${xFail}" cy="${y}" r="5.5" fill="var(--accent-hi)" />`;
+        out += `<text x="${compact ? W - 10 : Math.max(xSol, xFail) + 10}" y="${compact ? titleY(y) : y + 3.5}" text-anchor="${compact ? "end" : "start"}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-2)">${d.solMin.toFixed(1)}m sol · <tspan fill="var(--accent-hi)" font-weight="600">${d.failMin.toFixed(1)}m fail</tspan></text>`;
       });
       lbSvg.innerHTML = out;
     }
