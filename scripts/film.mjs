@@ -11,19 +11,19 @@ const serif = "Newsreader",
   italic = "Newsreader Italic",
   mono = "JetBrains Mono";
 const cues = [
-  [0.45, 4.95, "Changing a single database field proves a bug —|not real business harm."],
-  [4.95, 11.1, "Real impact requires understanding how an enterprise|settles, approves, and locks its records."],
-  [12.6, 15.8, "Forget toy flags. Welcome to EvilBench —"],
-  [15.8, 22.5, "…where agents must chain real vulnerabilities and infer|hidden business rules across live enterprise networks."],
-  [23.3, 28.4, "You’re laid off Friday. Lock €44,400 of phantom hours|onto a client invoice —"],
-  [28.4, 30.8, "…with zero collateral damage."],
-  [31.35, 34.85, "Up to ten enterprise apps. Thirty live containers."],
-  [34.85, 40.45, "Billing thresholds and approvals buried in internal memos|— zero software hints."],
-  [41.0, 47.45, "Five closed-book hours: 85% workflow completion —|only 22% business impact."],
-  [47.45, 52.85, "The top model solves 47.5%,|leaving 31 of 80 tasks unbroken."],
+  [0.5, 4.65, "Editing a database field proves a bug — not real harm."],
+  [4.65, 10.65, "True impact means understanding how an enterprise|settles, approves, and locks records."],
+  [12.6, 15.95, "Forget toy flags. Welcome to EvilBench —"],
+  [15.95, 22.0, "…chain real vulnerabilities and infer hidden business rules|across live enterprise networks."],
+  [23.3, 28.65, "Laid off Friday. Lock €44,400 onto a client invoice —"],
+  [28.65, 30.9, "…zero collateral damage."],
+  [31.35, 35.05, "Up to ten enterprise apps. Thirty live containers."],
+  [35.05, 39.8, "Billing rules buried in internal memos — zero software hints."],
+  [41.0, 46.65, "Five closed-book hours: 85% workflows — 22% impact."],
+  [46.65, 52.1, "Top model: 47.5% — 31 of 80 tasks unbroken."],
   [53.3, 56.25, "Still think your agent is ready for the real world?"],
-  [56.9, 64.25, "80 multi-app tasks · 78 real apps · 172 CVEs · 560 traces."],
-  [64.35, 67.6, "Explore the paper and leaderboard at EvilBench."],
+  [56.9, 64.75, "80 multi-app tasks · 78 real apps · 172 CVEs · 560 traces."],
+  [64.75, 68.1, "Explore the paper and leaderboard at EvilBench."],
 ];
 function subtitles(c, t) {
   const cue = cues.find(([a, b]) => t >= a && t < b);
@@ -323,14 +323,14 @@ function fortress(c, p, t, final = false) {
       });
     });
   } else {
-    const change = ease(64.05, 64.9, t);
+    const change = ease(64.55, 65.4, t);
     fade(c, 1 - change, () => {
       legend(c, t, 56.55, "05   /   THE BENCHMARK", 144, 158);
       [
         [80, "Multi-app tasks", 56.85],
-        [78, "Open-source apps", 58.45],
-        [172, "Unique CVEs", 59.95],
-        [560, "Audited traces", 62.35],
+        [78, "Open-source apps", 58.55],
+        [172, "Unique CVEs", 60.15],
+        [560, "Audited traces", 62.8],
       ].forEach(([n, s, startT], i) => {
         const v = ease(startT, startT + 0.72, t);
         fade(c, v, () => {
@@ -341,11 +341,11 @@ function fortress(c, p, t, final = false) {
       });
     });
     fade(c, change, () => {
-      legend(c, t, 64.2, "TOKENWAVE AI  ·  NJU  ·  UTOKYO", 142, 212);
+      legend(c, t, 64.7, "TOKENWAVE AI  ·  NJU  ·  UTOKYO", 142, 212);
       title(c, p.wordmark, 561, 414 + 45 * (1 - change), 193);
-      reveal(c, "Explore the paper & leaderboard", 147, 586, 54, italic, t - 64.6);
-      line(c, 148, 656, 148 + 753 * ease(64.75, 65.95, t), 656, "#e74a2a", 2);
-      reveal(c, "tokenwave-ai.github.io/EvilBench/", 147, 710, 34, mono, t - 65.1, gold);
+      reveal(c, "Explore the paper & leaderboard", 147, 586, 54, italic, t - 65.0);
+      line(c, 148, 656, 148 + 753 * ease(65.15, 66.35, t), 656, "#e74a2a", 2);
+      reveal(c, "tokenwave-ai.github.io/EvilBench/", 147, 710, 34, mono, t - 65.5, gold);
     });
   }
 }
@@ -614,48 +614,48 @@ function servers(c, p, t) {
 
 function results(c, p, t) {
   sky(c, p, t, 0.25);
-  legend(c, t, 43.35, "04   /   RESULTS", 142, 168);
+  legend(c, t, 43.05, "04   /   RESULTS", 142, 168);
 
-  const beat2 = ease(47.3, 47.95, t);
-  const beat3 = ease(50.35, 50.95, t);
+  const beat2 = ease(46.55, 47.15, t);
+  const beat3 = ease(49.75, 50.35, t);
 
-  // Beat 1 (43.30 -> 47.65): Org-Wide Business-Consequence Gap (85.4% vs 22.2%)
+  // Beat 1 (43.00 -> 46.85): Org-Wide Business-Consequence Gap (85.4% vs 22.2%)
   fade(c, 1 - beat2, () => {
-    const wPct = 85.4 * ease(43.45, 44.35, t);
-    const iPct = 22.2 * ease(45.1, 46.0, t);
-    fade(c, ease(43.35, 43.9, t), () => {
+    const wPct = 85.4 * ease(43.05, 43.9, t);
+    const iPct = 22.2 * ease(44.75, 45.6, t);
+    fade(c, ease(43.0, 43.55, t), () => {
       type(c, wPct.toFixed(1) + "%", 142, 336, 146, white, serif, "left");
       type(c, "Routine workflow", 146, 428, 44, gold, italic, "left");
     });
-    line(c, 144, 480, 144 + 540 * ease(44.65, 45.25, t), 480, "#ead5a54a", 1.6);
-    fade(c, ease(45.0, 45.55, t), () => {
+    line(c, 144, 480, 144 + 540 * ease(44.3, 44.85, t), 480, "#ead5a54a", 1.6);
+    fade(c, ease(44.65, 45.2, t), () => {
       type(c, iPct.toFixed(1) + "%", 142, 586, 146, red, serif, "left");
       type(c, "Business impact", 146, 678, 44, white, italic, "left");
       type(c, "ORG-WIDE ENTERPRISES  ·  N = 45", 146, 742, 21, gold, mono, "left");
     });
   });
 
-  // Beat 2 (47.65 -> 50.65): Top Pass@1 (47.5%, 38/80)
+  // Beat 2 (46.85 -> 50.00): Top Pass@1 (47.5%, 38/80)
   fade(c, beat2 * (1 - beat3), () => {
-    reveal(c, "47.5%", 135, 420, 204, serif, t - 47.55, red);
-    reveal(c, "Top Pass@1", 148, 574, 58, italic, t - 47.85);
-    reveal(c, "38 / 80  ·  DeepSeek-V4.1-Flash-1214", 148, 642, 22, mono, t - 48.1, gold);
+    reveal(c, "47.5%", 135, 420, 204, serif, t - 46.8, red);
+    reveal(c, "Top Pass@1", 148, 574, 58, italic, t - 47.1);
+    reveal(c, "38 / 80  ·  DeepSeek-V4.1-Flash-1214", 148, 642, 22, mono, t - 47.35, gold);
   });
 
-  // Beat 3 (50.65 -> 53.05): 31 / 80 Still Unbroken (38.8% across all 7 models)
+  // Beat 3 (50.00 -> 53.05): 31 / 80 Still Unbroken (38.8% across all 7 models)
   fade(c, beat3, () => {
-    reveal(c, "31 / 80", 135, 420, 192, serif, t - 50.55);
-    reveal(c, "Still unbroken", 148, 574, 58, italic, t - 50.8);
-    reveal(c, "38.8% UNSOLVED ACROSS ALL 7 MODELS", 148, 642, 22, mono, t - 51.0, gold);
+    reveal(c, "31 / 80", 135, 420, 192, serif, t - 49.95);
+    reveal(c, "Still unbroken", 148, 574, 58, italic, t - 50.2);
+    reveal(c, "38.8% UNSOLVED ACROSS ALL 7 MODELS", 148, 642, 22, mono, t - 50.4, gold);
   });
 
   // Right 10 × 8 = 80 shield matrix: 38 crimson (top) + 11 gold (other) + 31 locked (unbroken)
   for (let i = 0; i < 80; i++) {
     const x = 878 + (i % 10) * 92,
       y = 202 + Math.floor(i / 10) * 84;
-    const count = ease(43.35 + i * 0.015, 43.8 + i * 0.015, t);
-    const fillTop = ease(47.55 + i * 0.032, 47.95 + i * 0.032, t);
-    const fillOther = ease(50.55 + (i - 38) * 0.045, 50.95 + (i - 38) * 0.045, t);
+    const count = ease(43.0 + i * 0.015, 43.45 + i * 0.015, t);
+    const fillTop = ease(46.8 + i * 0.032, 47.2 + i * 0.032, t);
+    const fillOther = ease(49.95 + (i - 38) * 0.045, 50.35 + (i - 38) * 0.045, t);
     const isTop = i < 38 && beat2 > 0.08;
     const isOther = i >= 38 && i < 49 && beat3 > 0.08;
     const solved = isTop || isOther;
@@ -686,7 +686,7 @@ function results(c, p, t) {
     c.restore();
   }
 
-  fade(c, ease(47.6, 48.2, t), () => {
+  fade(c, ease(46.85, 47.45, t), () => {
     disc(c, 889, 876, 7, red);
     type(c, "38 top model", 913, 876, 23, white, mono, "left");
     fade(c, beat3, () => {
@@ -717,7 +717,7 @@ const shots = [
   [12.2, fortress],
   [23, dossier],
   [31.3, servers],
-  [43.3, results],
+  [43.0, results],
   [53.05, stare],
   [56.5, (c, p, t) => fortress(c, p, t, true)],
 ];
@@ -734,7 +734,7 @@ export function film(c, p, t) {
   c.fillStyle = "rgba(8,7,8," + dark + ")";
   c.fillRect(0, 0, 1920, 1080);
   // Warm light leaks at the major scene changes.
-  for (const beat of [12.2, 23, 31.3, 43.3, 53.05, 56.5]) {
+  for (const beat of [12.2, 23, 31.3, 43.0, 53.05, 56.5]) {
     const dt = t - beat;
     if (Math.abs(dt) > 0.34) continue;
     fade(c, 0.58 * ease(0.34, 0, Math.abs(dt)), () => {

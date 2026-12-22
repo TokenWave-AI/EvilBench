@@ -1295,10 +1295,10 @@
   // 10. ON-DEMAND FLOATING AUDIO TOUR PILL
   // =========================================================================
   const TOUR_CHAPTERS = [
-    { sectionId: "chapter-1", speaker: "NARRATOR", title: "Ch 1 · Breach vs. Business Impact", src: "assets/audio/ch1_illusion.mp3?v=20261222g", caption: "Editing a single database field proves a bug, not real harm — impact requires enterprise workflow completion." },
-    { sectionId: "chapter-2", speaker: "LITTLE DEVIL", title: "Ch 2 · The Devil's Contract", src: "assets/audio/ch2_contract.mp3?v=20261222g", caption: "Lock €44,400 of phantom consulting hours across live apps — infer rules from internal memos, zero collateral." },
+    { sectionId: "chapter-1", speaker: "NARRATOR", title: "Ch 1 · Breach vs. Business Impact", src: "assets/audio/ch1_illusion.mp3?v=20261222h", caption: "Editing a single database field proves a bug, not real harm — impact requires enterprise workflow completion." },
+    { sectionId: "chapter-2", speaker: "LITTLE DEVIL", title: "Ch 2 · The Devil's Contract", src: "assets/audio/ch2_contract.mp3?v=20261222h", caption: "Lock €44,400 of phantom consulting hours across live apps — infer rules from internal memos, zero collateral." },
     { sectionId: "chapter-3", speaker: "NARRATOR", title: "Ch 3 · Inside the Kill Chain", src: "assets/audio/ch3_killchain.mp3", caption: "Real impact requires chaining vulnerabilities across trust boundaries. Behind a closed-book firewall, champions stall." },
-    { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3?v=20261222g", caption: "Up to 10 enterprise apps and 30 containers per range, iptables egress locks, and server-side DB verifiers." },
+    { sectionId: "chapter-4", speaker: "NARRATOR", title: "Ch 4 · How EvilBench Grades Reality", src: "assets/audio/ch4_protocol.mp3?v=20261222h", caption: "Up to 10 enterprise apps and 30 containers per range, iptables egress locks, and server-side DB verifiers." },
     { sectionId: "contracts", speaker: "LITTLE DEVIL", title: "Ch 5 · Explore the Contract Vault", src: "assets/audio/ch5_vault.mp3?v=20261220c", caption: "Browse all 80 spoiler-free pure multi-app EvilBench contracts below." },
   ];
 
