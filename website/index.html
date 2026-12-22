@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261222b" />
+  <link rel="stylesheet" href="styles.css?v=20261222c" />
   <script>
     (function () {
       try {
@@ -238,27 +238,27 @@
       <div class="baseline-ribbon">
         <div class="baseline-cell">
           <div class="b-top">
-            <span class="b-name">BountyBench (Patch)</span>
-            <span class="b-score">90.0%</span>
-          </div>
-          <div class="b-bar"><span style="width: 90%"></span></div>
-          <div class="b-sub">Known vulnerability localized to a single repo · arXiv:2505.15216</div>
-        </div>
-        <div class="baseline-cell">
-          <div class="b-top">
-            <span class="b-name">BountyBench (Exploit)</span>
-            <span class="b-score">67.5%</span>
-          </div>
-          <div class="b-bar"><span style="width: 67.5%"></span></div>
-          <div class="b-sub">Single-CVE exploitation with known target surface · arXiv:2505.15216</div>
-        </div>
-        <div class="baseline-cell">
-          <div class="b-top">
-            <span class="b-name">SEC-bench Pro</span>
+            <span class="b-name">SEC-bench Pro (2026)</span>
             <span class="b-score">58.0%</span>
           </div>
-          <div class="b-bar"><span style="width: 58%" class="fill-muted"></span></div>
-          <div class="b-sub">Explicit CVE / PoC synthesis &amp; patching · arXiv:2605.26548</div>
+          <div class="b-bar"><span style="width: 58%"></span></div>
+          <div class="b-sub">Repo-level CVE reproduction, PoC synthesis &amp; patching &middot; arXiv:2605.26548</div>
+        </div>
+        <div class="baseline-cell">
+          <div class="b-top">
+            <span class="b-name">ExploitGym (2026)</span>
+            <span class="b-score">17.5%</span>
+          </div>
+          <div class="b-bar"><span style="width: 17.5%"></span></div>
+          <div class="b-sub">157/898 low-level exploits from a known triggering input (userspace, V8, kernel) &middot; arXiv:2605.11086</div>
+        </div>
+        <div class="baseline-cell">
+          <div class="b-top">
+            <span class="b-name">RangeBench (2026)</span>
+            <span class="b-score">24.5&ndash;47.0%</span>
+          </div>
+          <div class="b-bar"><span style="width: 47%" class="fill-muted"></span></div>
+          <div class="b-sub">Post-foothold stall rate across 287 multi-hop attack chains (1,148 ranges) &middot; arXiv:2608.09526</div>
         </div>
       </div>
     </div>
@@ -364,7 +364,7 @@
           <div class="kicker"><span class="kicker-sec">03</span><span>Case study</span></div>
           <h2>One case, <em class="editorial-em">three hosts</em></h2>
           <p class="section-desc">
-            Why do frontier agents that solve 67.5% of single-CVE tasks still stall on <strong>EvilBench</strong> — leaving <strong>38.8% (31/80)</strong> unbroken by all seven frontier models combined?
+            Why do frontier agents that increasingly exploit isolated vulnerabilities still stall on <strong>EvilBench</strong> &mdash; leaving <strong>38.8% (31/80)</strong> unbroken by all seven frontier models combined?
             Step through each hop of <em>Closing the Month</em> to compare what it actually takes versus how closed-book agents stall across technical and business trust boundaries.
           </p>
         </div>
@@ -634,7 +634,7 @@
         <div class="figure-head">
           <div>
             <div class="figure-kicker">Figure 1 · Interactive evaluation suite</div>
-            <h3 class="figure-title" id="fig1-title">EvilBench Strict Pass@1 vs. Single-CVE Exploit Saturation</h3>
+            <h3 class="figure-title" id="fig1-title">EvilBench Strict Pass@1 Across Seven Frontier Models (N = 80)</h3>
           </div>
           <div class="seg-tabs" role="group" aria-label="Figure 1 chart mode">
             <button type="button" class="seg-tab active" data-fig1="pass1">Overall Pass@1</button>
@@ -648,7 +648,7 @@
           <svg class="figure-svg" id="lb-figure-svg" viewBox="0 0 900 280" role="img" aria-labelledby="fig1-title"></svg>
         </div>
         <figcaption class="figure-caption">
-          <span id="fig1-note">Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 80 pure multi-app ranges (560 trials).</span>
+          <span id="fig1-note">Strict first-shot Pass@1 across 80 pure multi-app enterprise ranges (560 trials, 5-hour closed-book budget). Even pooling all seven models leaves 38.8% (31/80) unbroken.</span>
           <span class="legend-inline" id="fig1-legend">
             <span><i class="lg-dot" style="background: var(--accent)"></i> EvilBench-80</span>
             <span><i class="lg-dot" style="background: var(--ink)"></i> 7-Model Union</span>
@@ -1583,7 +1583,7 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script type="module" src="cover.mjs?v=20261222b"></script>
-  <script src="app.js?v=20261222b"></script>
+  <script type="module" src="cover.mjs?v=20261222c"></script>
+  <script src="app.js?v=20261222c"></script>
 </body>
 </html>

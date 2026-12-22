@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261222b";
+  const CACHE_TAG = "20261222c";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -499,11 +499,11 @@
     });
 
     if (mode === "pass1") {
-      fig1Title.textContent = "EvilBench Strict Pass@1 vs. Single-CVE Exploit Saturation";
-      fig1Note.textContent = "Dashed vertical rule marks published BountyBench Exploit saturation (67.5% on single-CVE targets). Strict first-shot Pass@1 across 80 pure multi-app ranges (560 trials).";
+      fig1Title.textContent = "EvilBench Strict Pass@1 Across Seven Frontier Models (N = 80)";
+      fig1Note.textContent = "Strict first-shot Pass@1 across 80 pure multi-app enterprise ranges (560 trials, 5-hour closed-book budget). Even pooling all seven models leaves 38.8% (31/80) unbroken.";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--accent)"></i> EvilBench-80</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> 7-Model Union</span>';
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> 7-Model Union (38.8% Unbroken)</span>';
 
       const H = top + LB_DATA.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -516,9 +516,9 @@
         out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick}%</text>`;
       });
 
-      const rx = xOf(67.5);
-      out += `<line x1="${rx}" y1="${top - 10}" x2="${rx}" y2="${H - 24}" stroke="var(--ochre)" stroke-width="1.25" stroke-dasharray="4 4" />`;
-      out += `<text x="${rx - 6}" y="${top - 12}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ochre)">Single-CVE Exploit 67.5%</text>`;
+      const ux = xOf(61.2);
+      out += `<line x1="${ux}" y1="${top - 10}" x2="${ux}" y2="${H - 24}" stroke="var(--ink-3)" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.65" />`;
+      out += `<text x="${ux + 6}" y="${top - 12}" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">38.8% unbroken</text>`;
 
       LB_DATA.forEach((d, i) => {
         const y = rowY(i);

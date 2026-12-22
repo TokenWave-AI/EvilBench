@@ -1177,8 +1177,9 @@ h2 {
   white-space: nowrap;
 }
 
-.rb-copy strong { display: block; font-size: 0.99rem; font-weight: 600; color: var(--ink); margin-bottom: 0.25rem; }
+.rb-copy > strong { display: block; font-size: 0.99rem; font-weight: 600; color: var(--ink); margin-bottom: 0.25rem; }
 .rb-copy span { color: var(--ink-2); font-size: 0.9rem; line-height: 1.62; }
+.rb-copy span strong { display: inline; font-size: inherit; font-weight: 600; color: var(--ink); margin: 0; }
 
 /* ==========================================================================
    Chapter 4: Open Swiss Hairline Ledger
@@ -1655,7 +1656,8 @@ h2 {
   line-height: 1.6;
 }
 
-.hazard-pill strong { display: block; color: var(--ink); font-size: 0.91rem; font-weight: 600; margin-bottom: 0.3rem; }
+.hazard-pill > strong:first-child { display: block; color: var(--ink); font-size: 0.91rem; font-weight: 600; margin-bottom: 0.3rem; }
+.hazard-pill strong:not(:first-child) { display: inline; font-size: inherit; font-weight: 600; color: var(--ink); margin: 0; }
 
 /* ==========================================================================
    Production Defense Re-Evaluation + Interactive 28-Task Ceramic Wafer Matrix
