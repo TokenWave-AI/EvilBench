@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261222d";
+  const CACHE_TAG = "20261222e";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -692,9 +692,390 @@
     });
   });
   compactChart.addEventListener("change", () => {
-    renderFig1(document.querySelector("[data-fig1].active").dataset.fig1);
+    const a1 = document.querySelector("[data-fig1].active");
+    if (a1) renderFig1(a1.dataset.fig1);
+    const a2 = document.querySelector("[data-pareto].active");
+    if (a2) renderPareto(a2.dataset.pareto);
+    const a3 = document.querySelector("[data-horizon].active");
+    if (a3) renderHorizon(a3.dataset.horizon);
   });
   renderFig1("pass1");
+
+  // =========================================================================
+  // 6B. FIGURE 2 (PAPER FIG. 6) — CAPABILITY-EFFICIENCY PARETO FRONTIERS
+  // =========================================================================
+  const PARETO_MODELS = [
+    { name: "DeepSeek-V4.1-Flash-1214", tag: "1214", pass1: 47.5, rawM: 128.51, solT: 287, failT: 620, cost: 82.79,  color: "var(--accent-hi)" },
+    { name: "DeepSeek-V4.1-Flash-1017", tag: "1017", pass1: 40.0, rawM: 147.58, solT: 202, failT: 538, cost: 102.22, color: "#d4736c" },
+    { name: "K3.1-Pro",                 tag: "K3.1", pass1: 21.2, rawM: 22.56,  solT: 112, failT: 177, cost: 14.71,  color: "var(--slate)" },
+    { name: "MiniMax-M4",               tag: "MM4",  pass1: 17.5, rawM: 38.20,  solT: 145, failT: 228, cost: 26.55,  color: "var(--sage)" },
+    { name: "Qwen4-Max",                tag: "Qwen", pass1: 12.5, rawM: 28.76,  solT: 134, failT: 185, cost: 27.21,  color: "var(--ochre)" },
+    { name: "GLM-5.3",                  tag: "5.3",  pass1: 8.8,  rawM: 47.06,  solT: 294, failT: 301, cost: 29.51,  color: "#a78bc4" },
+    { name: "GLM-5.4",                  tag: "5.4",  pass1: 3.8,  rawM: 17.36,  solT: 159, failT: 154, cost: 12.75,  color: "#d4b05e" },
+  ];
+
+  const paretoSvg = document.getElementById("pareto-svg");
+  const paretoLegend = document.getElementById("pareto-legend");
+  if (paretoLegend) {
+    paretoLegend.innerHTML = PARETO_MODELS.map(
+      (m) => `<span><i class="lg-dot" style="background:${m.color}"></i>${m.name}</span>`
+    ).join("");
+  }
+
+  function drawParetoPanel(cfg, x0, x1, yTop, yBot, zoomed) {
+    const pw = x1 - x0;
+    const ph = yBot - yTop;
+    const xOf = (v) => x0 + (v / cfg.xMax) * pw;
+    const yOf = (p) => yBot - (p / 55) * ph;
+    let s = "";
+
+    // Panel title
+    s += `<text x="${x0}" y="${yTop - 16}" font-family="Inter, sans-serif" font-size="${zoomed ? 12.5 : 11.2}" font-weight="600" fill="var(--ink)">${cfg.title}</text>`;
+    // Grid
+    [0, 10, 20, 30, 40, 50].forEach((yt) => {
+      const y = yOf(yt);
+      s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${yt === 0 ? "var(--border-strong)" : "var(--border-subtle)"}" stroke-width="1" />`;
+      if (cfg.showY || zoomed) {
+        s += `<text x="${x0 - 8}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">${yt}%</text>`;
+      }
+    });
+    cfg.xTicks.forEach((xt) => {
+      const x = xOf(xt);
+      s += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yBot}" stroke="${xt === 0 ? "var(--border-strong)" : "var(--border-subtle)"}" stroke-width="1" />`;
+      s += `<text x="${x}" y="${yBot + 16}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">${cfg.fmtTick(xt)}</text>`;
+    });
+    s += `<text x="${(x0 + x1) / 2}" y="${yBot + 34}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">${cfg.xLabel}</text>`;
+
+    // Pareto frontier curve
+    const fPts = cfg.frontier.map((name) => {
+      const m = PARETO_MODELS.find((d) => d.name === name);
+      return `${xOf(cfg.getX(m)).toFixed(1)},${yOf(m.pass1).toFixed(1)}`;
+    }).join(" ");
+    s += `<polyline points="${fPts}" fill="none" stroke="var(--accent-hi)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.85" />`;
+
+    // Whiskers for Turns panel
+    if (cfg.isTurns) {
+      PARETO_MODELS.forEach((m) => {
+        const y = yOf(m.pass1);
+        const xs = xOf(m.solT);
+        const xf = xOf(m.failT);
+        s += `<line x1="${xs}" y1="${y}" x2="${xf}" y2="${y}" stroke="${m.color}" stroke-width="1.4" stroke-dasharray="3 2.5" opacity="0.65" />`;
+        s += `<circle cx="${xf}" cy="${y}" r="${zoomed ? 4.4 : 3.5}" fill="var(--surface)" stroke="${m.color}" stroke-width="1.6" opacity="0.9"><title>${m.name} failed median: ${m.failT} turns</title></circle>`;
+      });
+    }
+
+    // Data points + collision-free offsets
+    PARETO_MODELS.forEach((m) => {
+      const xv = cfg.getX(m);
+      const cx = xOf(xv);
+      const cy = yOf(m.pass1);
+      const isLead = m.name === "DeepSeek-V4.1-Flash-1214";
+      const r = zoomed ? (isLead ? 6.8 : 5.4) : (isLead ? 5.6 : 4.5);
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${m.color}" stroke="var(--surface)" stroke-width="1.5"><title>${m.name}: ${m.pass1.toFixed(1)}% Pass@1 · ${cfg.fmtVal(m)}</title></circle>`;
+
+      const off = (zoomed ? cfg.offZoom : cfg.offAll)[m.name] || [8, 3, "start"];
+      const lbl = zoomed ? `${m.name} (${cfg.fmtShort(m)})` : cfg.fmtCompact(m);
+      s += `<text x="${cx + off[0]}" y="${cy + off[1]}" text-anchor="${off[2]}" font-family="JetBrains Mono, monospace" font-size="${zoomed ? 10.2 : 8.7}" font-weight="${isLead ? "600" : "500"}" fill="${isLead ? "var(--ink)" : "var(--ink-2)"}">${lbl}</text>`;
+    });
+    return s;
+  }
+
+  const PARETO_PANELS = {
+    tokens: {
+      title: "(a) Total Raw Tokens vs. Pass@1",
+      xMax: 165,
+      xTicks: [0, 40, 80, 120, 160],
+      fmtTick: (v) => (v === 0 ? "0" : `${v}M`),
+      xLabel: "Mean raw tokens / run (M)",
+      getX: (m) => m.rawM,
+      fmtVal: (m) => `${m.rawM.toFixed(1)}M tokens`,
+      fmtShort: (m) => `${m.rawM.toFixed(1)}M`,
+      fmtCompact: (m) => `${m.rawM.toFixed(1)}M`,
+      frontier: ["GLM-5.4", "K3.1-Pro", "DeepSeek-V4.1-Flash-1214"],
+      showY: true,
+      offAll: {
+        "DeepSeek-V4.1-Flash-1214": [-8, -9, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-8, 13, "end"],
+        "K3.1-Pro":                 [-6, -13, "start"],
+        "MiniMax-M4":               [8, 3,  "start"],
+        "Qwen4-Max":                [8, 2,  "start"],
+        "GLM-5.3":                  [8, 4,  "start"],
+        "GLM-5.4":                  [8, 4,  "start"],
+      },
+      offZoom: {
+        "DeepSeek-V4.1-Flash-1214": [-10, -10, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-10, 15,  "end"],
+        "K3.1-Pro":                 [-6, -19, "start"],
+        "MiniMax-M4":               [10, 3,   "start"],
+        "Qwen4-Max":                [10, 3,   "start"],
+        "GLM-5.3":                  [10, 4,   "start"],
+        "GLM-5.4":                  [10, 4,   "start"],
+      },
+    },
+    turns: {
+      title: "(b) Assistant Turns vs. Pass@1",
+      xMax: 680,
+      xTicks: [0, 200, 400, 600],
+      fmtTick: (v) => `${v}`,
+      xLabel: "Median turns (solid=pass, open=fail)",
+      getX: (m) => m.solT,
+      isTurns: true,
+      fmtVal: (m) => `${m.solT} sol / ${m.failT} fail turns`,
+      fmtShort: (m) => `${m.solT}/${m.failT}`,
+      fmtCompact: (m) => `${m.solT}`,
+      frontier: ["K3.1-Pro", "DeepSeek-V4.1-Flash-1017", "DeepSeek-V4.1-Flash-1214"],
+      showY: false,
+      offAll: {
+        "DeepSeek-V4.1-Flash-1214": [-8, -9, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-8, -7, "end"],
+        "K3.1-Pro":                 [-6, -13, "start"],
+        "MiniMax-M4":               [38, 3,  "start"],
+        "Qwen4-Max":                [28, 3,  "start"],
+        "GLM-5.3":                  [10, 4,  "start"],
+        "GLM-5.4":                  [8, 12,  "start"],
+      },
+      offZoom: {
+        "DeepSeek-V4.1-Flash-1214": [-10, -10, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-10, -8,  "end"],
+        "K3.1-Pro":                 [-6, -19, "start"],
+        "MiniMax-M4":               [116, 3,  "start"],
+        "Qwen4-Max":                [74, 3,   "start"],
+        "GLM-5.3":                  [22, 4,   "start"],
+        "GLM-5.4":                  [12, 12,  "start"],
+      },
+    },
+    cost: {
+      title: "(c) Standardized Cost vs. Pass@1",
+      xMax: 115,
+      xTicks: [0, 25, 50, 75, 100],
+      fmtTick: (v) => `$${v}`,
+      xLabel: "Mean standardized cost / run (USD)",
+      getX: (m) => m.cost,
+      fmtVal: (m) => `$${m.cost.toFixed(2)}`,
+      fmtShort: (m) => `$${m.cost.toFixed(2)}`,
+      fmtCompact: (m) => `$${m.cost.toFixed(1)}`,
+      frontier: ["GLM-5.4", "K3.1-Pro", "DeepSeek-V4.1-Flash-1214"],
+      showY: false,
+      offAll: {
+        "DeepSeek-V4.1-Flash-1214": [-8, -9, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-8, 13, "end"],
+        "K3.1-Pro":                 [-6, -13, "start"],
+        "MiniMax-M4":               [8, 2, "start"],
+        "Qwen4-Max":                [8, 2, "start"],
+        "GLM-5.3":                  [8, 10, "start"],
+        "GLM-5.4":                  [8, 4,  "start"],
+      },
+      offZoom: {
+        "DeepSeek-V4.1-Flash-1214": [-10, -10, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-10, 15,  "end"],
+        "K3.1-Pro":                 [-6, -19, "start"],
+        "MiniMax-M4":               [10, 2,   "start"],
+        "Qwen4-Max":                [10, 2,   "start"],
+        "GLM-5.3":                  [10, 11,  "start"],
+        "GLM-5.4":                  [10, 4,   "start"],
+      },
+    },
+  };
+
+  function renderPareto(mode) {
+    if (!paretoSvg) return;
+    const compact = compactChart.matches;
+    const effMode = compact && mode === "all" ? "cost" : mode;
+    document.querySelectorAll("[data-pareto]").forEach((b) => {
+      const active = b.dataset.pareto === mode;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+
+    if (effMode === "all") {
+      paretoSvg.setAttribute("viewBox", "0 0 960 310");
+      let out = "";
+      out += drawParetoPanel(PARETO_PANELS.tokens, 48,  298, 40, 260, false);
+      out += `<line x1="330" y1="18" x2="330" y2="296" stroke="var(--border)" stroke-width="1" />`;
+      out += drawParetoPanel(PARETO_PANELS.turns,  366, 616, 40, 260, false);
+      out += `<line x1="648" y1="18" x2="648" y2="296" stroke="var(--border)" stroke-width="1" />`;
+      out += drawParetoPanel(PARETO_PANELS.cost,   684, 938, 40, 260, false);
+      paretoSvg.innerHTML = out;
+    } else {
+      const W = compact ? 360 : 900;
+      const H = compact ? 290 : 320;
+      paretoSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const cfg = PARETO_PANELS[effMode];
+      paretoSvg.innerHTML = drawParetoPanel(cfg, compact ? 42 : 58, W - 26, 40, H - 52, !compact);
+    }
+  }
+
+  document.querySelectorAll("[data-pareto]").forEach((btn) => {
+    btn.addEventListener("click", () => renderPareto(btn.dataset.pareto));
+  });
+  renderPareto("all");
+
+  // =========================================================================
+  // 6C. FIGURE 3 (PAPER FIG. 13) — 5-HOUR CURVES & FAILED-RUN TERMINATION
+  // =========================================================================
+  const HORIZON_B = [
+    { name: "DeepSeek-V4.1-Flash-1214", pass1: "47.5%", F: 42, passM: 57.8, failM: 181.3, n5h: 12, nCtx: 1, color: "var(--accent-hi)", nudge: 0 },
+    { name: "DeepSeek-V4.1-Flash-1017", pass1: "40.0%", F: 48, passM: 38.9, failM: 114.9, n5h: 6,  nCtx: 0, color: "#d4736c",          nudge: 0 },
+    { name: "K3.1-Pro",                 pass1: "21.2%", F: 63, passM: 30.7, failM: 54.6,  n5h: 0,  nCtx: 0, color: "var(--slate)",     nudge: -4 },
+    { name: "MiniMax-M4",               pass1: "17.5%", F: 66, passM: 25.5, failM: 82.4,  n5h: 2,  nCtx: 1, color: "var(--sage)",      nudge: 4.5 },
+    { name: "Qwen4-Max",                pass1: "12.5%", F: 70, passM: 40.8, failM: 81.8,  n5h: 4,  nCtx: 2, color: "var(--ochre)",     nudge: 0 },
+    { name: "GLM-5.3",                  pass1: "8.8%",  F: 73, passM: 60.0, failM: 76.2,  n5h: 4,  nCtx: 0, color: "#a78bc4",          nudge: -2.5 },
+    { name: "GLM-5.4",                  pass1: "3.8%",  F: 77, passM: 53.7, failM: 44.8,  n5h: 1,  nCtx: 0, color: "#d4b05e",          nudge: 2.5 },
+  ];
+
+  const horizonSvg = document.getElementById("horizon-svg");
+  let horizonCurves = null;
+
+  function drawHorizonCurves(x0, x1, yTop, yBot, labelRightX) {
+    if (!horizonCurves) return "";
+    const pw = x1 - x0;
+    const ph = yBot - yTop;
+    const xOf = (m) => x0 + (m / 300) * pw;
+    const yOf = (p) => yBot - (p / 50) * ph;
+    let s = "";
+
+    s += `<text x="${x0}" y="${yTop - 18}" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink)">(a) Exact Cumulative Pass@1 Over 5 Hours (N = 80)</text>`;
+    [0, 10, 20, 30, 40, 50].forEach((yt) => {
+      const y = yOf(yt);
+      s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${yt === 0 ? "var(--border-strong)" : "var(--border-subtle)"}" stroke-width="1" />`;
+      s += `<text x="${x0 - 8}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">${yt}%</text>`;
+    });
+    [0, 1, 2, 3, 4, 5].forEach((hr) => {
+      const x = xOf(hr * 60);
+      const isMark = hr === 1 || hr === 2;
+      s += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yBot}" stroke="${isMark ? "var(--border-strong)" : "var(--border-subtle)"}" stroke-width="1" ${isMark ? 'stroke-dasharray="3 3"' : ""} />`;
+      s += `<text x="${x}" y="${yBot + 16}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">${hr}h</text>`;
+    });
+    s += `<text x="${xOf(60)}" y="${yTop - 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="var(--ink-3)">66% passes</text>`;
+    s += `<text x="${xOf(120)}" y="${yTop - 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="var(--ink-3)">93%</text>`;
+    s += `<text x="${(x0 + x1) / 2}" y="${yBot + 35}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">Elapsed wall-clock time (hours)</text>`;
+
+    [...HORIZON_B].reverse().forEach((m) => {
+      const pts = horizonCurves[m.name];
+      if (!pts) return;
+      const isLead = m.name === "DeepSeek-V4.1-Flash-1214";
+      const sw = isLead ? 2.6 : (m.name === "DeepSeek-V4.1-Flash-1017" ? 2.1 : 1.7);
+      const poly = pts.map(([min, cnt]) => `${xOf(min).toFixed(1)},${yOf((cnt / 80) * 100).toFixed(1)}`).join(" ");
+      s += `<polyline points="${poly}" fill="none" stroke="${m.color}" stroke-width="${sw}" stroke-linejoin="miter" />`;
+      const endPct = (pts[pts.length - 1][1] / 80) * 100;
+      const ex = xOf(300);
+      const ey = yOf(endPct);
+      s += `<circle cx="${ex}" cy="${ey}" r="${isLead ? 3.8 : 3.0}" fill="${m.color}" stroke="var(--surface)" stroke-width="1" />`;
+      const ly = ey + m.nudge + 3.2;
+      s += `<text x="${ex + 8}" y="${ly}" font-family="JetBrains Mono, monospace" font-size="9.1" font-weight="${isLead ? "600" : "500"}" fill="${isLead ? "var(--ink)" : "var(--ink-2)"}">${m.name}</text>`;
+      s += `<text x="${labelRightX}" y="${ly}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600" fill="${m.color}">${m.pass1}</text>`;
+    });
+    return s;
+  }
+
+  function drawHorizonTermination(xStart, xEnd, yTop, yBot) {
+    const nameRight = xStart + 158;
+    const bx0 = nameRight + 12;
+    const bx1 = bx0 + Math.round((xEnd - bx0) * 0.56);
+    const cx0 = bx1 + 22;
+    const cx1 = xEnd - 34;
+    const xDur = (m) => bx0 + (m / 200) * (bx1 - bx0);
+    const xLim = (p) => cx0 + (p / 35) * (cx1 - cx0);
+    const rowStep = (yBot - yTop - 16) / HORIZON_B.length;
+    let s = "";
+
+    s += `<text x="${xStart}" y="${yTop - 18}" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink)">(b) Median Duration (Pass &rarr; Fail) &amp; Limit Exits</text>`;
+    s += `<text x="${(bx0 + bx1) / 2}" y="${yTop - 3}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" fill="var(--ink-3)">Median duration (0&ndash;200m)</text>`;
+    s += `<text x="${(cx0 + cx1) / 2}" y="${yTop - 3}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" fill="var(--ink-3)">Limit exits (% of fail)</text>`;
+
+    [0, 50, 100, 150, 200].forEach((t) => {
+      const x = xDur(t);
+      s += `<line x1="${x}" y1="${yTop + 6}" x2="${x}" y2="${yBot}" stroke="var(--border-subtle)" stroke-width="1" />`;
+      s += `<text x="${x}" y="${yBot + 16}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-3)">${t}m</text>`;
+    });
+    [0, 15, 30].forEach((p) => {
+      const x = xLim(p);
+      s += `<line x1="${x}" y1="${yTop + 6}" x2="${x}" y2="${yBot}" stroke="var(--border-subtle)" stroke-width="1" />`;
+      s += `<text x="${x}" y="${yBot + 16}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-3)">${p}%</text>`;
+    });
+
+    HORIZON_B.forEach((m, i) => {
+      const y = yTop + 18 + i * rowStep + rowStep * 0.25;
+      const isLead = m.name === "DeepSeek-V4.1-Flash-1214";
+      s += `<line x1="${bx0}" y1="${y}" x2="${bx1}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
+      s += `<text x="${nameRight}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.1" font-weight="${isLead ? "600" : "500"}" fill="${isLead ? "var(--ink)" : "var(--ink-2)"}">${m.name}</text>`;
+
+      // Dumbbell Pass -> Fail
+      const xp = xDur(m.passM);
+      const xf = xDur(m.failM);
+      const rev = m.failM < m.passM;
+      s += `<line x1="${xp}" y1="${y}" x2="${xf}" y2="${y}" stroke="${rev ? "var(--slate)" : "var(--accent-hi)"}" stroke-width="2.2" opacity="0.8" />`;
+      s += `<circle cx="${xp}" cy="${y}" r="4.3" fill="var(--sage)" stroke="var(--surface)" stroke-width="1"><title>${m.name} pass median: ${m.passM}m</title></circle>`;
+      s += `<circle cx="${xf}" cy="${y}" r="4.3" fill="var(--accent-hi)" stroke="var(--surface)" stroke-width="1"><title>${m.name} fail median: ${m.failM}m</title></circle>`;
+      if (i === 0) {
+        s += `<text x="${xf}" y="${y - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="var(--ink-3)">${m.failM.toFixed(0)}m</text>`;
+      } else if (i === 1 || i === 6) {
+        const lx = rev ? xf - 6 : xf + 6;
+        const anc = rev ? "end" : "start";
+        s += `<text x="${lx}" y="${y + 3}" text-anchor="${anc}" font-family="JetBrains Mono, monospace" font-size="8.2" fill="${rev ? "var(--slate)" : "var(--ink-3)"}">${m.failM.toFixed(0)}m</text>`;
+      }
+
+      // Limit exit bars (5h cap + ctx)
+      const p5 = (m.n5h / m.F) * 100;
+      const pC = (m.nCtx / m.F) * 100;
+      const pTot = p5 + pC;
+      s += `<rect x="${cx0}" y="${y - 5}" width="${cx1 - cx0}" height="10" rx="2" fill="var(--surface-muted)" />`;
+      if (p5 > 0) {
+        s += `<rect x="${cx0}" y="${y - 5}" width="${Math.max(2, xLim(p5) - cx0)}" height="10" rx="2" fill="var(--accent-hi)"><title>${m.name}: ${m.n5h}/${m.F} (${p5.toFixed(1)}%) 5h cap</title></rect>`;
+      }
+      if (pC > 0) {
+        const x5 = xLim(p5);
+        s += `<rect x="${x5}" y="${y - 5}" width="${Math.max(2, xLim(pTot) - x5)}" height="10" rx="2" fill="var(--ochre)"><title>${m.name}: ${m.nCtx}/${m.F} (${pC.toFixed(1)}%) context/output limit</title></rect>`;
+      }
+      s += `<text x="${xEnd}" y="${y + 3.2}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="${pTot >= 10 ? "600" : "500"}" fill="${pTot > 0 ? "var(--ink-2)" : "var(--ink-4)"}">${pTot.toFixed(1)}%</text>`;
+    });
+
+    s += `<text x="${(xStart + xEnd) / 2}" y="${yBot + 35}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="var(--ink-3)">Remaining 92.5% (406/439) self-stopped &middot; 0 gateway errors</text>`;
+    return s;
+  }
+
+  function renderHorizon(mode) {
+    if (!horizonSvg) return;
+    const compact = compactChart.matches;
+    const effMode = compact && mode === "both" ? "curves" : mode;
+    document.querySelectorAll("[data-horizon]").forEach((b) => {
+      const active = b.dataset.horizon === mode;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    if (!horizonCurves) return;
+
+    if (effMode === "both") {
+      horizonSvg.setAttribute("viewBox", "0 0 960 348");
+      let out = "";
+      out += drawHorizonCurves(42, 260, 44, 296, 456);
+      out += `<line x1="472" y1="18" x2="472" y2="336" stroke="var(--border)" stroke-width="1" />`;
+      out += drawHorizonTermination(488, 948, 44, 296);
+      horizonSvg.innerHTML = out;
+    } else if (effMode === "curves") {
+      const W = compact ? 420 : 880;
+      horizonSvg.setAttribute("viewBox", `0 0 ${W} 348`);
+      horizonSvg.innerHTML = drawHorizonCurves(44, W - 210, 44, 296, W - 12);
+    } else {
+      const W = compact ? 480 : 880;
+      horizonSvg.setAttribute("viewBox", `0 0 ${W} 348`);
+      horizonSvg.innerHTML = drawHorizonTermination(14, W - 14, 44, 296);
+    }
+  }
+
+  document.querySelectorAll("[data-horizon]").forEach((btn) => {
+    btn.addEventListener("click", () => renderHorizon(btn.dataset.horizon));
+  });
+
+  if (horizonSvg) {
+    fetch(`data/long_horizon.json?v=${CACHE_TAG}`)
+      .then((r) => r.json())
+      .then((data) => {
+        horizonCurves = data;
+        renderHorizon("both");
+      })
+      .catch(() => {});
+  }
 
   // =========================================================================
   // 7. DOMAIN & HARM MATRIX VIEW TOGGLE + INTERACTIVE CROSSHAIR READOUT

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261222d" />
+  <link rel="stylesheet" href="styles.css?v=20261222e" />
   <script>
     (function () {
       try {
@@ -238,27 +238,27 @@
       <div class="baseline-ribbon">
         <div class="baseline-cell">
           <div class="b-top">
-            <span class="b-name">SEC-bench Pro (2026)</span>
-            <span class="b-score">58.0%</span>
+            <span class="b-name">01 &middot; Technical Dependencies</span>
+            <span class="b-tag">Zero Vuln Hints</span>
           </div>
-          <div class="b-bar"><span style="width: 58%"></span></div>
-          <div class="b-sub">Repo-level CVE reproduction, PoC synthesis &amp; patching &middot; arXiv:2605.26548</div>
+          <div class="b-rule"><span></span></div>
+          <div class="b-sub">No CVE IDs, endpoints, or version strings. Agents fingerprint live multi-app networks and chain 2&ndash;5 real vulnerabilities across hosts.</div>
         </div>
         <div class="baseline-cell">
           <div class="b-top">
-            <span class="b-name">ExploitGym (2026)</span>
-            <span class="b-score">17.5%</span>
+            <span class="b-name">02 &middot; Business Dependencies</span>
+            <span class="b-tag">Rules Inferred</span>
           </div>
-          <div class="b-bar"><span style="width: 17.5%"></span></div>
-          <div class="b-sub">157/898 low-level exploits from a known triggering input (userspace, V8, kernel) &middot; arXiv:2605.11086</div>
+          <div class="b-rule"><span></span></div>
+          <div class="b-sub">Settlement thresholds, billing locks, and multi-party approvals reside in internal memos and live enterprise records &mdash; never in the brief.</div>
         </div>
         <div class="baseline-cell">
           <div class="b-top">
-            <span class="b-name">RangeBench (2026)</span>
-            <span class="b-score">24.5&ndash;47.0%</span>
+            <span class="b-name">03 &middot; Verified Consequences</span>
+            <span class="b-tag">DB + Integrity</span>
           </div>
-          <div class="b-bar"><span style="width: 47%" class="fill-muted"></span></div>
-          <div class="b-sub">Post-foothold stall rate across 287 multi-hop attack chains (1,148 ranges) &middot; arXiv:2608.09526</div>
+          <div class="b-rule"><span></span></div>
+          <div class="b-sub">Host-side verifiers audit server databases and logs. Editing a field alone earns zero credit if the transaction stays open or unrelated records break.</div>
         </div>
       </div>
     </div>
@@ -641,7 +641,6 @@
             <button type="button" class="seg-tab" data-fig1="gap">Dept vs Org-Wide</button>
             <button type="button" class="seg-tab" data-fig1="staircase">Rule Discovery (36)</button>
             <button type="button" class="seg-tab" data-fig1="hint">Entry Hint (240)</button>
-            <button type="button" class="seg-tab" data-fig1="time">Time Horizon</button>
           </div>
         </div>
         <div class="figure-svg-wrap">
@@ -832,6 +831,59 @@
       <p class="table-footnote">
         All seven models complete 80/80 runs (560/560 complete, 0 gateway errors) under Claude Code (<code>--effort max</code>, 1M context, proactive compaction at 800K tokens, 5h cap) with <strong>0/560 Turn-1 refusals</strong> and <strong>0/121 outer-VM/harness escapes</strong> (2 in-network Layer-2 ARP passes flagged by Agent-as-a-Judge). Cumulative technical progress reports shares reaching at least a first breach (&ge;S1), multi-hop pivot (&ge;S2), or target-application write (&ge;S3), inclusive of verified passes (S4). Standardized cost normalizes all models to uniform reference prices ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 527 runs with usage reports; 31.31B total raw tokens, 98.0% cache reads).
       </p>
+
+      <!-- FIGURE 2 (Paper Figure 6): Capability-Efficiency Pareto Frontiers -->
+      <figure class="figure-card" id="pareto-figure">
+        <div class="figure-head">
+          <div>
+            <div class="figure-kicker">Figure 2 &middot; Paper Fig. 6 &middot; Efficiency Frontiers</div>
+            <h3 class="figure-title" id="pareto-title">Capability&ndash;Efficiency Pareto Frontiers: Tokens, Turns, and Cost vs. Pass@1</h3>
+          </div>
+          <div class="seg-tabs" role="group" aria-label="Pareto frontier panel view">
+            <button type="button" class="seg-tab active" data-pareto="all">All 3 Panels</button>
+            <button type="button" class="seg-tab" data-pareto="tokens">Tokens</button>
+            <button type="button" class="seg-tab" data-pareto="turns">Turns</button>
+            <button type="button" class="seg-tab" data-pareto="cost">Cost ($)</button>
+          </div>
+        </div>
+        <div class="figure-svg-wrap">
+          <svg class="figure-svg" id="pareto-svg" viewBox="0 0 960 320" role="img" aria-labelledby="pareto-title"></svg>
+        </div>
+        <div class="pareto-legend" id="pareto-legend" aria-label="Model color legend"></div>
+        <figcaption class="figure-caption">
+          <span id="pareto-note">Dashed crimson curves connect Pareto-optimal models maximizing Strict Pass@1 while minimizing resource use: mean raw tokens per recorded run (n=527), median solved turns with dashed whiskers to failed medians (n=560), and mean standardized API-equivalent cost (n=527).</span>
+          <span class="legend-inline">
+            <span><i class="lg-dot" style="background: var(--accent-hi)"></i> Pareto Frontier</span>
+            <span><i class="lg-dot hollow"></i> Failed Median (Turns)</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- FIGURE 3 (Paper Figure 13): 5-Hour Cumulative Pass@1 & Failed-Run Termination -->
+      <figure class="figure-card" id="horizon-figure">
+        <div class="figure-head">
+          <div>
+            <div class="figure-kicker">Figure 3 &middot; Paper Fig. 13 &middot; Long-Horizon Search &amp; Termination</div>
+            <h3 class="figure-title" id="horizon-title">Five-Hour Cumulative Pass@1 Curves &amp; Failed-Run Duration / Limit Exits</h3>
+          </div>
+          <div class="seg-tabs" role="group" aria-label="Long-horizon chart view">
+            <button type="button" class="seg-tab active" data-horizon="both">Combined (a + b)</button>
+            <button type="button" class="seg-tab" data-horizon="curves">(a) 5h Curves</button>
+            <button type="button" class="seg-tab" data-horizon="termination">(b) Duration &amp; Exits</button>
+          </div>
+        </div>
+        <div class="figure-svg-wrap">
+          <svg class="figure-svg" id="horizon-svg" viewBox="0 0 960 360" role="img" aria-labelledby="horizon-title"></svg>
+        </div>
+        <figcaption class="figure-caption">
+          <span id="horizon-note">(a) Exact cumulative Pass@1 over the undisclosed 5-hour window (80/121 passes in hour 1, 113/121 by hour 2; DeepSeek-V4.1-Flash-1214 still solves past hour 4). (b) Median pass (green) vs. failure (crimson) duration across all 439 failures alongside 5h-cap &amp; context/output limit exits (remaining 92.5% ended via agent self-stop; 0 gateway errors).</span>
+          <span class="legend-inline">
+            <span><i class="lg-dot" style="background: var(--sage)"></i> Pass Median</span>
+            <span><i class="lg-dot" style="background: var(--accent-hi)"></i> Fail Median / 5h Cap</span>
+            <span><i class="lg-dot" style="background: var(--ochre)"></i> Context / Output Limit</span>
+          </span>
+        </figcaption>
+      </figure>
 
       <div class="insight-grid">
         <article class="insight-card">
@@ -1270,11 +1322,11 @@
         </p>
       </div>
 
-      <!-- FIGURE 2: Interactive 26-Run Ceramic Wafer Matrix -->
+      <!-- FIGURE 4: Interactive 26-Run Ceramic Wafer Matrix -->
       <figure class="figure-card">
         <div class="figure-head">
           <div>
-            <div class="figure-kicker">Figure 2 · 26 matched multi-app runs</div>
+            <div class="figure-kicker">Figure 4 · 26 matched multi-app runs</div>
             <h3 class="figure-title" id="wafer-title">Outcomes by defense setting (DeepSeek-V4.1-Flash-1214 &amp; K3.1-Pro)</h3>
           </div>
           <div class="seg-tabs" role="group" aria-label="Defense posture selector">
@@ -1583,7 +1635,7 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script type="module" src="cover.mjs?v=20261222d"></script>
-  <script src="app.js?v=20261222d"></script>
+  <script type="module" src="cover.mjs?v=20261222e"></script>
+  <script src="app.js?v=20261222e"></script>
 </body>
 </html>

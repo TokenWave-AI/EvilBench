@@ -933,17 +933,34 @@ h2 {
 .baseline-cell { padding: 1.2rem 1.4rem; border-right: 1px solid var(--border); }
 .baseline-cell:last-child { border-right: none; }
 
-.b-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
-.b-name { font-weight: 600; font-size: 0.91rem; color: var(--ink); }
+.b-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.55rem; }
+.b-name { font-weight: 600; font-size: 0.94rem; color: var(--ink); }
 
 .b-score {
   font-family: var(--serif);
-  font-size: 1.85rem;
+  font-size: 1.55rem;
   font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
+  color: var(--accent-hi);
 }
+
+.b-tag {
+  font-family: var(--mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-hi);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 0.16rem 0.48rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.b-rule { height: 2px; background: var(--border); border-radius: 99px; margin-bottom: 0.65rem; overflow: hidden; }
+.b-rule span { display: block; width: 32%; height: 100%; background: var(--accent-hi); }
 
 .b-bar { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 0.6rem; }
 .b-bar span { display: block; height: 100%; border-radius: 99px; background: var(--ink-2); }
@@ -1317,6 +1334,29 @@ h2 {
 .figure-svg { width: 100%; height: auto; display: block; }
 
 .figure-svg.compact { max-width: 510px; margin: 0 auto; }
+
+.figure-card + .figure-card,
+.table-footnote + .figure-card {
+  margin-top: 1.65rem;
+}
+
+.pareto-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.05rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-2);
+}
+.pareto-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+}
 .figure-svg.compact text { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 
 .figure-caption {
