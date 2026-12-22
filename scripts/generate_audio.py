@@ -263,14 +263,17 @@ R = soft_clip(R / peak_m * 0.85, 1.2)
 # ==============================================================================
 # MIX DUAL-VOICE NEURAL VOICEOVER WITH SMOOTH SIDECHAIN DUCKING
 # ==============================================================================
+VO_DIR = os.environ.get("VO_DIR", "/tmp/evilbench_vo")
+FFMPEG_BIN = os.environ.get("FFMPEG", "ffmpeg")
+
 vo_schedule = [
-    (0.50,  "/tmp/evilbench_vo/v1_comfort.mp3",        1.15),
-    (12.80, "/tmp/evilbench_vo/v2_devil_enter.mp3",    1.18),
-    (23.40, "/tmp/evilbench_vo/v3a_devil_brief.mp3",   1.18),
-    (31.40, "/tmp/evilbench_vo/v3b_narrator_topo.mp3", 1.15),
-    (41.40, "/tmp/evilbench_vo/v4a_narrator_fail.mp3", 1.15),
-    (53.10, "/tmp/evilbench_vo/v4b_devil_taunt.mp3",   1.20),
-    (57.00, "/tmp/evilbench_vo/v5_outro.mp3",          1.15),
+    (0.50,  os.path.join(VO_DIR, "v1_gap.mp3"),         1.18),
+    (12.65, os.path.join(VO_DIR, "v2_enter.mp3"),       1.20),
+    (23.35, os.path.join(VO_DIR, "v3a_brief.mp3"),      1.20),
+    (31.40, os.path.join(VO_DIR, "v3b_enterprise.mp3"), 1.18),
+    (41.05, os.path.join(VO_DIR, "v4a_results.mp3"),    1.18),
+    (53.35, os.path.join(VO_DIR, "v4b_taunt.mp3"),      1.22),
+    (56.95, os.path.join(VO_DIR, "v5_outro.mp3"),       1.18),
 ]
 
 VO = np.zeros(N, dtype=np.float64)
@@ -278,7 +281,7 @@ duck_mask = np.zeros(N, dtype=np.float64)
 
 
 def load_mp3_mono_48k(path):
-    cmd = ["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
+    cmd = [FFMPEG_BIN, "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
     raw = subprocess.check_output(cmd)
     arr = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
     # Peak normalize voice clip cleanly
@@ -324,7 +327,7 @@ tail = int(0.8 * SR)
 mix_l[-tail:] *= np.linspace(1.0, 0.0, tail)
 mix_r[-tail:] *= np.linspace(1.0, 0.0, tail)
 
-out_path = "/tmp/evilbench_soundtrack_vo.wav"
+out_path = os.environ.get("OUT_WAV", "/tmp/evilbench_soundtrack_vo.wav")
 interleaved = np.empty((N * 2,), dtype=np.int16)
 interleaved[0::2] = np.clip(mix_l * 32767.0, -32768, 32767).astype(np.int16)
 interleaved[1::2] = np.clip(mix_r * 32767.0, -32768, 32767).astype(np.int16)

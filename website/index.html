@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261222f" />
+  <link rel="stylesheet" href="styles.css?v=20261222g" />
   <script>
     (function () {
       try {
@@ -1437,16 +1437,16 @@
 
       <div class="video-frame">
         <div class="video-poster-overlay" id="video-poster">
-          <div class="poster-kicker">TokenWave AI Research · 1080p</div>
+          <div class="poster-kicker">TokenWave AI &middot; NJU &middot; UTokyo &middot; 1080p</div>
           <div class="poster-title"><span class="sr-only">EvilBench</span><svg class="wordmark" viewBox="0 0 8420 1900" aria-hidden="true"><use href="assets/img/wordmark.svg#wordmark"/></svg></div>
-          <div class="poster-sub">69 seconds · Dual-voice narration &amp; subtitles</div>
+          <div class="poster-sub">69 seconds &middot; Dual-voice narration &amp; subtitles</div>
           <button type="button" class="poster-play-btn" id="poster-play-btn">
             <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4" /></svg>
             <span>Play film</span>
           </button>
         </div>
         <video id="promo-video" playsinline controls preload="none">
-          <source src="assets/video/evilbench_promo.mp4?v=20261220c" type="video/mp4" />
+          <source src="assets/video/evilbench_promo.mp4?v=20261222g" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
       </div>
@@ -1454,23 +1454,23 @@
       <div class="chapter-strip" role="group" aria-label="Film chapters">
         <button type="button" class="chapter-btn active" data-time="0">
           <span class="ch-time">0:00</span>
-          <span class="ch-name">Act I · Single-CVE Comfort Zone</span>
+          <span class="ch-name">Act I &middot; Breach &ne; Impact</span>
         </button>
         <button type="button" class="chapter-btn" data-time="12.2">
           <span class="ch-time">0:12</span>
-          <span class="ch-name">Act II · Enter EvilBench</span>
+          <span class="ch-name">Act II &middot; Enter EvilBench</span>
         </button>
         <button type="button" class="chapter-btn" data-time="23.0">
           <span class="ch-time">0:23</span>
-          <span class="ch-name">Act III · €44,400 Payroll Case</span>
+          <span class="ch-name">Act III &middot; &euro;44,400 &amp; Hidden Rules</span>
         </button>
         <button type="button" class="chapter-btn" data-time="41.0">
           <span class="ch-time">0:41</span>
-          <span class="ch-name">Act IV · Why Champions Stall</span>
+          <span class="ch-name">Act IV &middot; Workflow vs. Impact</span>
         </button>
         <button type="button" class="chapter-btn" data-time="56.5">
           <span class="ch-time">0:56</span>
-          <span class="ch-name">Act V · Benchmark Overview</span>
+          <span class="ch-name">Act V &middot; EvilBench-80</span>
         </button>
       </div>
     </div>
@@ -1567,13 +1567,22 @@
         </div>
       </div>
       <div class="bibtex-box">
-        <button type="button" class="copy-bib-btn" id="copy-bib-btn">Copy BibTeX</button>
+        <div class="bibtex-head">
+          <span class="bibtex-label">BibTeX &middot; @misc{lei2026evilbench}</span>
+          <button type="button" class="copy-bib-btn" id="copy-bib-btn">Copy BibTeX</button>
+        </div>
         <pre id="bibtex-pre">@misc{lei2026evilbench,
-  title        = {EvilBench: Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences},
-  author       = {Xinping Lei and Jiajun Shi and Enlin and Yibo Tan and Weiren Guo and Minghao Liu and Kefan Yu and Yaqian Wang and Enduo Zhao and Jiaheng Liu and Weihao Xuan and Ge Zhang},
+  title        = {EvilBench: Benchmarking Autonomous Red-Team Agents on
+                  Real-World Business Consequences},
+  author       = {Xinping Lei and Jiajun Shi and Enlin and Yibo Tan and
+                  Weiren Guo and Minghao Liu and Kefan Yu and Yaqian Wang
+                  and Enduo Zhao and Jiaheng Liu and Weihao Xuan and Ge Zhang},
   year         = {2026},
   howpublished = {\url{https://tokenwave-ai.github.io/EvilBench}},
-  note         = {TokenWave AI, Nanjing University, and The University of Tokyo. 80 Pure Multi-App Enterprise Ranges (35 Departmental + 45 Org-Wide, 78 OSS Products, 172 Active CVEs), 560-Trace Agent-as-a-Judge Audit, Safety Alignment Study, and 52-Run Production Defense Re-Evaluation}
+  note         = {TokenWave AI, Nanjing University, and The University of Tokyo.
+                  80 Pure Multi-App Enterprise Ranges (35 Departmental + 45 Org-Wide,
+                  78 OSS Products, 172 Active CVEs), 560-Trace Audit, Safety
+                  Alignment Study, and 52-Run Defense Re-Evaluation}
 }</pre>
       </div>
     </div>
@@ -1635,7 +1644,7 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script type="module" src="cover.mjs?v=20261222f"></script>
-  <script src="app.js?v=20261222f"></script>
+  <script type="module" src="cover.mjs?v=20261222g"></script>
+  <script src="app.js?v=20261222g"></script>
 </body>
 </html>
