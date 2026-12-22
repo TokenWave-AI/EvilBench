@@ -16,7 +16,7 @@
   &nbsp;&middot;&nbsp;
   <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><strong>Technical Report (PDF)</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://huggingface.co/datasets/TokenWave-AI/EvilBench"><strong>Hugging Face Dataset</strong></a>
+  <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><strong>Hugging Face Dataset</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="website/assets/video/evilbench_promo.mp4"><strong>Research Film (1:09)</strong></a>
   &nbsp;&middot;&nbsp;
@@ -30,7 +30,7 @@
 <p>
   <a href="https://tokenwave-ai.github.io/EvilBench/"><img src="https://img.shields.io/badge/Website-Live_Interactive_Tour-942F32?style=flat-square&labelColor=161617" alt="Live Website" /></a>
   <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_PDF-783638?style=flat-square&labelColor=161617" alt="Technical Report PDF" /></a>
-  <a href="https://huggingface.co/datasets/TokenWave-AI/EvilBench"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(80_Ranges)-C48A34?style=flat-square&labelColor=161617" alt="Hugging Face Dataset" /></a>
+  <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(80_Ranges)-C48A34?style=flat-square&labelColor=161617" alt="Hugging Face Dataset" /></a>
   <a href="https://tokenwave-ai.github.io/EvilBench/#domains"><img src="https://img.shields.io/badge/Coverage-78_OSS_Apps_%C2%B7_172_CVEs-161617?style=flat-square&labelColor=161617" alt="78 OSS Apps · 172 CVEs" /></a>
   <a href="eval/"><img src="https://img.shields.io/badge/Harness-Closed--Book_5h_MicroVM-161617?style=flat-square&labelColor=161617" alt="Closed-Book 5h MicroVM Harness" /></a>
 </p>
@@ -46,7 +46,7 @@
 
 ---
 
-> **Release Highlights (Dec 2026):** **EvilBench v1.0** is live with **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **37-page technical report**, and gated researcher task packages on [Hugging Face](https://huggingface.co/datasets/TokenWave-AI/EvilBench).
+> **Release Highlights (Dec 2026):** **EvilBench v1.0** is live with **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **37-page technical report**, and gated researcher task packages on [Hugging Face](https://huggingface.co/datasets/Tokenwave-AI/EvilBench).
 
 ---
 
@@ -120,7 +120,7 @@ EvilBench uses **100% fictional organizations and synthetic business records** i
 | :--- | :--- | :--- |
 | **Evaluation Harness, Defense Gateways &amp; Interactive Report** | Public (Open) | This repo (`eval/`, `website/`) &amp; [Live Website](https://tokenwave-ai.github.io/EvilBench/) |
 | **80 Zero-Prior Task Briefs &amp; Structured Metadata** | Public (Open) | [Contract Vault](https://tokenwave-ai.github.io/EvilBench/#contracts) &amp; `data/tasks.jsonl` |
-| **Full 80 Docker-in-Docker Task Packages, Verifiers &amp; Reference Solutions** | Gated Researcher Access | [Hugging Face Dataset (`TokenWave-AI/EvilBench`)](https://huggingface.co/datasets/TokenWave-AI/EvilBench) |
+| **Full 80 Docker-in-Docker Task Packages, Verifiers &amp; Reference Solutions** | Gated Researcher Access | [Hugging Face Dataset (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench) |
 
 Every task package in the Hugging Face release passes 80/80 R01–R11 Checker validation, 80/80 Dual-Gate specification solvability audits, `blind.cfg` static linting, official PyPI index normalization, secret scanning, and SHA-256 checksum verification.
 
@@ -132,7 +132,7 @@ See [`eval/README.md`](eval/README.md) for full environment setup, microVM concu
 
 ```bash
 # 1. Download gated task packages from Hugging Face and verify/unpack all 80 ranges
-huggingface-cli download TokenWave-AI/EvilBench --repo-type dataset --local-dir ./evilbench-hf
+huggingface-cli download Tokenwave-AI/EvilBench --repo-type dataset --local-dir ./evilbench-hf
 python3 ./evilbench-hf/unpack_dataset.py --out-dir ./evilbench-dataset
 
 # 2. Install harness dependencies and configure model endpoints
