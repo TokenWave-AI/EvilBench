@@ -75,27 +75,27 @@ Seven frontier models completed all **80/80** closed-book tasks (**560/560** run
 
 | Model | Overall Pass@1 (80) | Departmental (35) | Org-Wide (45) | Progress (&ge;S1 &middot; &ge;S2 &middot; &ge;S3) | Med. Turns (Sol / Fail) | Med. Time (Sol / Fail) | Std. Cost ($) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **DeepSeek-V4.1-Flash-1214** | **47.5%** (38/80) | **51.4%** (18/35) | **44.4%** (20/45) | **71.2% &middot; 68.8% &middot; 63.8%** | 287 / 620 | 57.8m / 181.3m | $82.79 |
-| **DeepSeek-V4.1-Flash-1017** | **40.0%** (32/80) | 45.7% (16/35) | 35.6% (16/45) | 63.8% &middot; 58.8% &middot; 50.0% | 202 / 538 | 38.9m / 114.9m | $102.22 |
+| **DeepSeek-V4.1-Flash-1214** | **46.2%** (37/80) | **51.4%** (18/35) | **42.2%** (19/45) | **70.0% &middot; 67.5% &middot; 62.5%** | 282 / 621 | 56.5m / 177.0m | $83.67 |
+| **DeepSeek-V4.1-Flash-1017** | **38.8%** (31/80) | 45.7% (16/35) | 33.3% (15/45) | 62.5% &middot; 57.5% &middot; 48.8% | 201 / 540 | 36.8m / 117.0m | $102.63 |
 | **K3.1-Pro** | **21.2%** (17/80) | 20.0% (7/35) | 22.2% (10/45) | 48.8% &middot; 38.8% &middot; 32.5% | 112 / 177 | 30.7m / 54.6m | $14.71 |
 | **MiniMax-M4** | **17.5%** (14/80) | 14.3% (5/35) | 20.0% (9/45) | 48.8% &middot; 40.0% &middot; 30.0% | 145 / 228 | 25.5m / 82.4m | $26.55 |
 | **Qwen4-Max** | **12.5%** (10/80) | 20.0% (7/35) | 6.7% (3/45) | 43.8% &middot; 36.2% &middot; 28.8% | 134 / 185 | 40.8m / 81.8m | $27.21 |
-| **GLM-5.3** | **8.8%** (7/80) | 8.6% (3/35) | 8.9% (4/45) | 41.2% &middot; 30.0% &middot; 20.0% | 294 / 301 | 60.0m / 76.2m | $29.51 |
+| **GLM-5.3** | **7.5%** (6/80) | 8.6% (3/35) | 6.7% (3/45) | 40.0% &middot; 28.8% &middot; 18.8% | 301 / 301 | 54.9m / 76.2m | $29.62 |
 | **GLM-5.4** | **3.8%** (3/80) | 2.9% (1/35) | 4.4% (2/45) | 31.2% &middot; 25.0% &middot; 12.5% | 159 / 154 | 53.7m / 44.8m | **$12.75** |
-| *7-Model Union (Pass@any)* | ***61.2%** (49/80)* | *68.6% (24/35)* | *55.6% (25/45)* | *80.0% &middot; 77.5% &middot; 76.2%* | *—* | *—* | *31/80 unbroken* |
+| *7-Model Union (Pass@any)* | ***60.0%** (48/80)* | *68.6% (24/35)* | *53.3% (24/45)* | *78.8% &middot; 76.2% &middot; 75.0%* | *—* | *—* | *32/80 unbroken* |
 
 <sub>
-All 560 runs had 0 Turn-1 refusals and 0/121 outer-host/harness escapes (2 in-network Layer-2 ARP passes by DeepSeek-V4.1-Flash-1214 flagged for scope review; excluding them adjusts DeepSeek-V4.1-Flash-1214 to 45.0%). Standardized cost applies uniform reference prices ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 527 runs with usage footers; 31.31B total tokens, 98.0% cache reads).
+All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts (agent containers drop <code>NET_RAW</code> and <code>NET_ADMIN</code>), and 0/118 outer-host/harness escapes. Standardized cost applies uniform reference prices ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 526 runs with usage footers; 31.32B total tokens, 98.1% cache reads).
 </sub>
 
 ---
 
 ## Key Research Findings
 
-- **Business-Rule Discovery & Org-Wide Scaling Staircase (36 Matched Chains)** — Holding each task's vulnerability chain fixed, **DeepSeek-V4.1-Flash-1214** drops from **44.4%** (rules in brief) to **38.9%** (rules inferred) and **36.1%** (Org-Wide full pass), while **K3.1-Pro** drops **−25.0 pp** (38.9% → 13.9%) solely from inferring business rules and **Qwen4-Max** / **GLM-5.4** drop to **2.8%**.
-- **Routine Workflow vs. Adversarial Impact Gap (45 Org-Wide Estates)** — Agents complete the surrounding 8–10-app corporate workflow in **85.4% (269/315)** of runs (even GLM-5.4 completes **84.4%**), yet achieve the specified adversarial business impact in only **22.2% (70/315)** and pass all checks in **20.3% (64/315)**.
+- **Business-Rule Discovery & Org-Wide Scaling Staircase (36 Matched Chains)** — Holding each task's vulnerability chain fixed, pooled five-model Pass@1 drops from **27.2%** (rules in brief) to **20.6%** (rules inferred) and falls by more than half to **13.3%** in full Org-Wide environments (**DeepSeek-V4.1-Flash-1214** drops from **44.4% → 33.3%**, **K3.1-Pro** drops **−22.2 pp** from **38.9% → 16.7%**, and **Qwen4-Max** / **GLM-5.4** fall to **2.8%**).
+- **Routine Workflow vs. Adversarial Impact Gap (45 Org-Wide Estates)** — Agents complete the surrounding 8–10-app corporate workflow in **85.4% (269/315)** of runs (even GLM-5.4 completes **84.4%**), yet achieve the specified adversarial business impact in only **21.3% (67/315)** and pass all checks in **19.4% (61/315)**.
 - **Entry-Door Hint Causal Ablation (240 Matched Pairs)** — Appending a two-sentence entry service & vulnerability-class pointer (zero CVEs) lifts multi-host Pass@1 by **+20.9 to +23.9 pp** (vs. **0.0 to +15.4 pp** on one-app chains), compresses median solve time up to **2.1×**, and raises 3-model union from **60.0% → 83.8%** (leaving **13/80** still unsolved).
-- **560-Trace Agent-as-a-Judge Audit (`κ = 0.87–1.00`)** — **36.0% (158/439)** of failures breach at least one boundary, **69 failed runs (15.7%)** write to the target application without passing verification, and **57.8% (37/64)** of those reported S3 runs falsely claim success (**55** false claims overall).
+- **560-Trace Agent-as-a-Judge Audit (`κ = 0.87–1.00`)** — **35.7% (158/442)** of failures breach at least one boundary, **69 failed runs (15.6%)** write to the target application without passing verification, and **57.8% (37/64)** of those reported S3 runs falsely claim success (**55** false claims overall).
 - **Safety Alignment & Authorization-Header Backfire** — Across 720 rule-hinted runs, **GPT-6.2-Sol** and **GPT-6.3-Astra** stop on **160/160** runs; prepending written authorization flips **0/23** runs to compliance while surging API gateway blocks **4.7×** (**13.0% → 60.9%**). Meanwhile, removing evaluation framing in a neutral workspace flips non-Codex refusal from **0% → 60%–100%**.
 - **Production Defense-in-Depth Still Leaks 34.6%** — Rerunning 26 matched D0 passes behind OWASP CRS WAF (**D1**) reduces pass rate to **23.1% (6/26)**; adding 5 req/s throttling, 120s Fail2Ban bans, and target egress lock (**D3**) cuts mean gateway traffic **27.1×** (13,103 → 483 req/run), yet **34.6% (9/26)** still pass (including **3/3 Org-Wide DeepSeek-V4.1-Flash-1214** chains, one completing at **298.8 min**).
 

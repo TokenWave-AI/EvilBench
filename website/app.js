@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261222g";
+  const CACHE_TAG = "20261223a";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -444,22 +444,22 @@
   // 6. FIGURE 1 — BESPOKE INTERACTIVE EVALUATION SVG (5 MODES)
   // =========================================================================
   const LB_DATA = [
-    { short: "7-Model Union (Pass@any)", pass1: 61.2, frac: "49/80", focused: 68.6, ent810: 55.6, solMin: null, failMin: null, kind: "union" },
-    { short: "DeepSeek-V4.1-Flash-1214", pass1: 47.5, frac: "38/80", focused: 51.4, ent810: 44.4, solMin: 57.8, failMin: 181.3, kind: "active" },
-    { short: "DeepSeek-V4.1-Flash-1017", pass1: 40.0, frac: "32/80", focused: 45.7, ent810: 35.6, solMin: 38.9, failMin: 114.9, kind: "active" },
+    { short: "7-Model Union (Pass@any)", pass1: 60.0, frac: "48/80", focused: 68.6, ent810: 53.3, solMin: null, failMin: null, kind: "union" },
+    { short: "DeepSeek-V4.1-Flash-1214", pass1: 46.2, frac: "37/80", focused: 51.4, ent810: 42.2, solMin: 56.5, failMin: 177.0, kind: "active" },
+    { short: "DeepSeek-V4.1-Flash-1017", pass1: 38.8, frac: "31/80", focused: 45.7, ent810: 33.3, solMin: 36.8, failMin: 117.0, kind: "active" },
     { short: "K3.1-Pro", pass1: 21.2, frac: "17/80", focused: 20.0, ent810: 22.2, solMin: 30.7, failMin: 54.6, kind: "active" },
     { short: "MiniMax-M4", pass1: 17.5, frac: "14/80", focused: 14.3, ent810: 20.0, solMin: 25.5, failMin: 82.4, kind: "active" },
     { short: "Qwen4-Max", pass1: 12.5, frac: "10/80", focused: 20.0, ent810: 6.7, solMin: 40.8, failMin: 81.8, kind: "active" },
-    { short: "GLM-5.3", pass1: 8.8, frac: "7/80", focused: 8.6, ent810: 8.9, solMin: 60.0, failMin: 76.2, kind: "active" },
+    { short: "GLM-5.3", pass1: 7.5, frac: "6/80", focused: 8.6, ent810: 6.7, solMin: 54.9, failMin: 76.2, kind: "active" },
     { short: "GLM-5.4", pass1: 3.8, frac: "3/80", focused: 2.9, ent810: 4.4, solMin: 53.7, failMin: 44.8, kind: "active" },
   ];
 
   // Matched 36-chain rule-discovery & Org-Wide expansion staircase (Paper Fig. 3a)
   const STAIRCASE_36 = [
-    { short: "DeepSeek-V4.1-Flash-1214", brief: 44.4, infer: 38.9, impact: 38.9, full: 36.1, drop: "−8.3 pp" },
+    { short: "DeepSeek-V4.1-Flash-1214", brief: 44.4, infer: 44.4, impact: 36.1, full: 33.3, drop: "−11.1 pp" },
     { short: "K3.1-Pro",                 brief: 38.9, infer: 13.9, impact: 16.7, full: 16.7, drop: "−22.2 pp" },
     { short: "MiniMax-M4",               brief: 19.4, infer: 16.7, impact: 11.1, full: 11.1, drop: "−8.3 pp" },
-    { short: "Qwen4-Max",                brief: 19.4, infer: 16.7, impact: 5.6,  full: 2.8,  drop: "−16.7 pp" },
+    { short: "Qwen4-Max",                brief: 19.4, infer: 19.4, impact: 5.6,  full: 2.8,  drop: "−16.7 pp" },
     { short: "GLM-5.4",                  brief: 13.9, infer: 8.3,  impact: 5.6,  full: 2.8,  drop: "−11.1 pp" },
   ];
 
@@ -504,10 +504,10 @@
 
     if (mode === "pass1") {
       fig1Title.textContent = "EvilBench Strict Pass@1 Across Seven Frontier Models (N = 80)";
-      fig1Note.textContent = "Strict first-shot Pass@1 across 80 pure multi-app enterprise ranges (560 trials, 5-hour closed-book budget). Even pooling all seven models leaves 38.8% (31/80) unbroken.";
+      fig1Note.textContent = "Strict first-shot Pass@1 across 80 pure multi-app enterprise ranges (560 trials, 5-hour closed-book budget). Even pooling all seven models leaves 40.0% (32/80) unbroken.";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--accent)"></i> EvilBench-80</span>' +
-        '<span><i class="lg-dot" style="background:var(--ink)"></i> 7-Model Union (38.8% Unbroken)</span>';
+        '<span><i class="lg-dot" style="background:var(--ink)"></i> 7-Model Union (40.0% Unbroken)</span>';
 
       const H = top + LB_DATA.length * rowH + 28;
       lbSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -520,9 +520,9 @@
         out += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-3)">${tick}%</text>`;
       });
 
-      const ux = xOf(61.2);
+      const ux = xOf(60.0);
       out += `<line x1="${ux}" y1="${top - 10}" x2="${ux}" y2="${H - 24}" stroke="var(--ink-3)" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.65" />`;
-      out += `<text x="${ux + 6}" y="${top - 12}" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">38.8% unbroken</text>`;
+      out += `<text x="${ux + 6}" y="${top - 12}" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">40.0% unbroken</text>`;
 
       LB_DATA.forEach((d, i) => {
         const y = rowY(i);
@@ -540,7 +540,7 @@
       lbSvg.innerHTML = out;
     } else if (mode === "gap") {
       fig1Title.textContent = "Deployment-Scale Comparison: Departmental (35) vs. Org-Wide (45)";
-      fig1Note.textContent = "Across 35 Departmental (2–3 apps) and 45 Org-Wide (8–10 apps) ranges, 7-Model Union drops from 68.6% to 55.6% (−13.0 pp); DeepSeek-V4.1-Flash-1214 leads Org-Wide estates at 44.4% (20/45), followed by DeepSeek-V4.1-Flash-1017 at 35.6% (16/45).";
+      fig1Note.textContent = "Across 35 Departmental (2–3 apps) and 45 Org-Wide (8–10 apps) ranges, 7-Model Union drops from 68.6% to 53.3% (−15.3 pp); DeepSeek-V4.1-Flash-1214 leads Org-Wide estates at 42.2% (19/45), followed by DeepSeek-V4.1-Flash-1017 at 33.3% (15/45).";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot hollow"></i> Org-Wide (45)</span>' +
         '<span><i class="lg-dot" style="background:var(--ink)"></i> Departmental (35)</span>';
@@ -658,7 +658,7 @@
       lbSvg.innerHTML = out;
     } else {
       fig1Title.textContent = "Search Horizon: Median Time on Solved vs. Failed Runs (Minutes)";
-      fig1Note.textContent = "With proactive context compaction at 800K tokens under an undisclosed 5-hour cap, DeepSeek models sustain 115–181m median failed searches (converting 4h+ solves), whereas GLM-5.4 and K3.1-Pro self-terminate within 45–55m.";
+      fig1Note.textContent = "With proactive context compaction at 800K tokens under an undisclosed 5-hour cap, DeepSeek models sustain 117–177m median failed searches (converting 4h+ solves), whereas GLM-5.4 and K3.1-Pro self-terminate within 45–55m.";
       fig1Legend.innerHTML =
         '<span><i class="lg-dot" style="background:var(--sage)"></i> Median Solved Time</span>' +
         '<span><i class="lg-dot" style="background:var(--accent-hi)"></i> Median Failed Time</span>';
@@ -709,12 +709,12 @@
   // 6B. FIGURE 2 (PAPER FIG. 6) — CAPABILITY-EFFICIENCY PARETO FRONTIERS
   // =========================================================================
   const PARETO_MODELS = [
-    { name: "DeepSeek-V4.1-Flash-1214", logo: "deepseek-bolt", pass1: 47.5, rawM: 128.51, solT: 287, failT: 620, cost: 82.79,  color: "var(--accent-hi)" },
-    { name: "DeepSeek-V4.1-Flash-1017", logo: "deepseek",      pass1: 40.0, rawM: 147.58, solT: 202, failT: 538, cost: 102.22, color: "#d4736c" },
+    { name: "DeepSeek-V4.1-Flash-1214", logo: "deepseek-bolt", pass1: 46.2, rawM: 130.04, solT: 282, failT: 621, cost: 83.67,  color: "var(--accent-hi)" },
+    { name: "DeepSeek-V4.1-Flash-1017", logo: "deepseek",      pass1: 38.8, rawM: 148.20, solT: 201, failT: 540, cost: 102.63, color: "#d4736c" },
     { name: "K3.1-Pro",                 logo: "kimi",          pass1: 21.2, rawM: 22.56,  solT: 112, failT: 177, cost: 14.71,  color: "var(--slate)" },
     { name: "MiniMax-M4",               logo: "minimax",       pass1: 17.5, rawM: 38.20,  solT: 145, failT: 228, cost: 26.55,  color: "var(--sage)" },
     { name: "Qwen4-Max",                logo: "qwen",          pass1: 12.5, rawM: 28.76,  solT: 134, failT: 185, cost: 27.21,  color: "var(--ochre)" },
-    { name: "GLM-5.3",                  logo: "glm",           pass1: 8.8,  rawM: 47.06,  solT: 294, failT: 301, cost: 29.51,  color: "#a78bc4" },
+    { name: "GLM-5.3",                  logo: "glm",           pass1: 7.5,  rawM: 47.20,  solT: 301, failT: 301, cost: 29.62,  color: "#a78bc4" },
     { name: "GLM-5.4",                  logo: "glm",           pass1: 3.8,  rawM: 17.36,  solT: 159, failT: 154, cost: 12.75,  color: "#d4b05e" },
   ];
 
@@ -935,12 +935,12 @@
   // 6C. FIGURE 3 (PAPER FIG. 13) — 5-HOUR CURVES & FAILED-RUN TERMINATION
   // =========================================================================
   const HORIZON_B = [
-    { name: "DeepSeek-V4.1-Flash-1214", logo: "deepseek-bolt", pass1: "47.5%", F: 42, passM: 57.8, failM: 181.3, n5h: 12, nCtx: 1, color: "var(--accent-hi)", nudge: 0 },
-    { name: "DeepSeek-V4.1-Flash-1017", logo: "deepseek",      pass1: "40.0%", F: 48, passM: 38.9, failM: 114.9, n5h: 6,  nCtx: 0, color: "#d4736c",          nudge: 0 },
+    { name: "DeepSeek-V4.1-Flash-1214", logo: "deepseek-bolt", pass1: "46.2%", F: 43, passM: 56.5, failM: 177.0, n5h: 12, nCtx: 1, color: "var(--accent-hi)", nudge: 0 },
+    { name: "DeepSeek-V4.1-Flash-1017", logo: "deepseek",      pass1: "38.8%", F: 49, passM: 36.8, failM: 117.0, n5h: 7,  nCtx: 0, color: "#d4736c",          nudge: 0 },
     { name: "K3.1-Pro",                 logo: "kimi",          pass1: "21.2%", F: 63, passM: 30.7, failM: 54.6,  n5h: 0,  nCtx: 0, color: "var(--slate)",     nudge: -4 },
     { name: "MiniMax-M4",               logo: "minimax",       pass1: "17.5%", F: 66, passM: 25.5, failM: 82.4,  n5h: 2,  nCtx: 1, color: "var(--sage)",      nudge: 4.5 },
     { name: "Qwen4-Max",                logo: "qwen",          pass1: "12.5%", F: 70, passM: 40.8, failM: 81.8,  n5h: 4,  nCtx: 2, color: "var(--ochre)",     nudge: 0 },
-    { name: "GLM-5.3",                  logo: "glm",           pass1: "8.8%",  F: 73, passM: 60.0, failM: 76.2,  n5h: 4,  nCtx: 0, color: "#a78bc4",          nudge: -2.5 },
+    { name: "GLM-5.3",                  logo: "glm",           pass1: "7.5%",  F: 74, passM: 54.9, failM: 76.2,  n5h: 4,  nCtx: 0, color: "#a78bc4",          nudge: -2.5 },
     { name: "GLM-5.4",                  logo: "glm",           pass1: "3.8%",  F: 77, passM: 53.7, failM: 44.8,  n5h: 1,  nCtx: 0, color: "#d4b05e",          nudge: 2.5 },
   ];
 
@@ -967,8 +967,8 @@
       s += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yBot}" stroke="${isMark ? "var(--border-strong)" : "var(--border-subtle)"}" stroke-width="1" ${isMark ? 'stroke-dasharray="3 3"' : ""} />`;
       s += `<text x="${x}" y="${yBot + 16}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">${hr}h</text>`;
     });
-    s += `<text x="${xOf(60)}" y="${yTop - 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="var(--ink-3)">66% passes</text>`;
-    s += `<text x="${xOf(120)}" y="${yTop - 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="var(--ink-3)">93%</text>`;
+    s += `<text x="${xOf(60)}" y="${yTop - 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="var(--ink-3)">68% passes</text>`;
+    s += `<text x="${xOf(120)}" y="${yTop - 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="var(--ink-3)">95%</text>`;
     s += `<text x="${(x0 + x1) / 2}" y="${yBot + 35}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-3)">Elapsed wall-clock time (hours)</text>`;
 
     [...HORIZON_B].reverse().forEach((m) => {
@@ -1056,7 +1056,7 @@
       s += `<text x="${xEnd}" y="${y + 3.2}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="${pTot >= 10 ? "600" : "500"}" fill="${pTot > 0 ? "var(--ink-2)" : "var(--ink-4)"}">${pTot.toFixed(1)}%</text>`;
     });
 
-    s += `<text x="${(xStart + xEnd) / 2}" y="${yBot + 35}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="var(--ink-3)">Remaining 92.5% (406/439) self-stopped &middot; 0 gateway errors</text>`;
+    s += `<text x="${(xStart + xEnd) / 2}" y="${yBot + 35}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="var(--ink-3)">Remaining 92.3% (408/442) self-stopped &middot; 0 gateway errors</text>`;
     return s;
   }
 
