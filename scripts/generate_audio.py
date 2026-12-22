@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-Procedural Kakegurui-inspired Dark Electro-Jazz & Volcanic Bass Soundtrack
+Procedural Dark Electro-Jazz & Volcanic Bass Soundtrack
 + Dual-Voice Neural Voiceover Sidechain Mixer for the 69s EvilBench Trailer.
+
+Run scripts/generate_vo.py first to populate /tmp/evilbench_vo/*.mp3, then run
+this script. The final master is loudness-normalized to -14 LUFS (EBU R128).
 """
 import math
 import os
@@ -21,9 +24,13 @@ R = np.zeros(N, dtype=np.float64)
 def add_stereo(start_s, sig_l, sig_r=None, gain=1.0):
     if sig_r is None:
         sig_r = sig_l
-    i0 = int(start_s * SR)
+    i0 = int(round(start_s * SR))
     if i0 >= N:
         return
+    if i0 < 0:
+        sig_l = sig_l[-i0:]
+        sig_r = sig_r[-i0:]
+        i0 = 0
     i1 = min(N, i0 + len(sig_l))
     ln = i1 - i0
     if ln <= 0:
@@ -40,31 +47,45 @@ def soft_clip(x, drive=1.5):
     return np.tanh(x * drive) / np.tanh(drive)
 
 
+def fft_filter(x, cutoff, highpass=False, order=2):
+    """Zero-phase Butterworth-shaped magnitude filter via FFT (clean, no ringing tail)."""
+    n = len(x)
+    if n < 8:
+        return x
+    spec = np.fft.rfft(x)
+    f = np.fft.rfftfreq(n, 1.0 / SR)
+    mag = 1.0 / np.sqrt(1.0 + (f / max(cutoff, 1.0)) ** (2 * order))
+    if highpass:
+        mag = 1.0 - mag
+    return np.fft.irfft(spec * mag, n=n)
+
+
 def synth_kick(dur=0.35, f0=145.0, f1=38.0, punch=1.0):
     tt = np.arange(int(dur * SR)) / SR
     freq = f1 + (f0 - f1) * np.exp(-tt * 28.0)
     phase = 2 * np.pi * np.cumsum(freq) / SR
-    env = np.exp(-tt * 9.5) * np.minimum(1.0, tt / 0.003)
-    click = np.exp(-tt * 140.0) * rng.normal(0, 0.25, len(tt))
-    return soft_clip(np.sin(phase) * env + click * 0.4, 1.8) * punch
+    env = np.exp(-tt * 9.5) * np.minimum(1.0, tt / 0.0025)
+    click = np.exp(-tt * 160.0) * rng.normal(0, 0.22, len(tt))
+    body = np.sin(phase) * env + 0.25 * np.sin(2 * phase) * env * np.exp(-tt * 12)
+    return soft_clip(body + click * 0.45, 1.9) * punch
 
 
 def synth_snare(dur=0.22):
     tt = np.arange(int(dur * SR)) / SR
     noise = rng.normal(0, 1.0, len(tt))
-    hp = np.diff(noise, prepend=0.0)
+    hp = fft_filter(noise, 1200.0, highpass=True, order=2)
     tone = np.sin(2 * np.pi * 195.0 * tt) * np.exp(-tt * 24.0)
-    env = np.exp(-tt * 18.0) * np.minimum(1.0, tt / 0.002)
-    return soft_clip(hp * env * 0.65 + tone * 0.55, 1.4)
+    env = np.exp(-tt * 19.0) * np.minimum(1.0, tt / 0.0015)
+    return soft_clip(hp * env * 0.62 + tone * 0.55, 1.4)
 
 
 def synth_hat(dur=0.07, open_hat=False):
     tt = np.arange(int(dur * SR)) / SR
     noise = rng.normal(0, 1.0, len(tt))
-    hp = np.diff(np.diff(noise, prepend=0.0), prepend=0.0)
-    decay = 16.0 if open_hat else 65.0
+    hp = fft_filter(noise, 6500.0, highpass=True, order=2)
+    decay = 17.0 if open_hat else 68.0
     env = np.exp(-tt * decay) * np.minimum(1.0, tt / 0.001)
-    return hp * env * 0.14
+    return hp * env * 0.13
 
 
 def synth_bass(midi, dur, grit=1.8):
@@ -72,12 +93,10 @@ def synth_bass(midi, dur, grit=1.8):
     f = midi_hz(midi)
     saw = 2.0 * ((tt * f) % 1.0) - 1.0
     sub = np.sin(2 * np.pi * f * tt)
-    raw = 0.55 * saw + 0.65 * sub
-    env = np.minimum(1.0, tt / 0.008) * np.exp(-tt * 3.8)
-    # Vectorized smoothing approximation for speed
-    kernel = np.exp(-np.arange(18) / 5.0)
-    kernel /= kernel.sum()
-    lp = np.convolve(raw, kernel, mode="same")
+    raw = 0.5 * saw + 0.72 * sub
+    # Clean zero-phase low-pass removes harsh aliasing from the saw harmonics.
+    lp = fft_filter(raw, 1150.0, order=2)
+    env = np.minimum(1.0, tt / 0.007) * np.exp(-tt * 3.4)
     return soft_clip(lp * env, grit)
 
 
@@ -92,9 +111,12 @@ def synth_brass_stab(midis, dur=0.38):
         pan = (k / max(1, len(midis) - 1)) * 0.6 + 0.2
         sig_l += (s1 * 0.6 + s2 * 0.4) * (1.0 - pan * 0.4)
         sig_r += (s1 * 0.4 + s2 * 0.6) * (0.6 + pan * 0.4)
-    env = np.minimum(1.0, tt / 0.018) * np.exp(-tt * 5.2)
-    sig_l = soft_clip(sig_l * env / len(midis), 1.6)
-    sig_r = soft_clip(sig_r * env / len(midis), 1.6)
+    env = np.minimum(1.0, tt / 0.016) * np.exp(-tt * 5.0)
+    # Warm brass: steep low-pass at 2.6 kHz, gentle high shelf roll-off.
+    sig_l = fft_filter(sig_l * env / len(midis), 2600.0, order=3)
+    sig_r = fft_filter(sig_r * env / len(midis), 2600.0, order=3)
+    sig_l = soft_clip(sig_l, 1.5)
+    sig_r = soft_clip(sig_r, 1.5)
     return sig_l, sig_r
 
 
@@ -103,8 +125,8 @@ def synth_chime(midi, dur=0.45):
     f = midi_hz(midi)
     s = (
         np.sin(2 * np.pi * f * tt)
-        + 0.45 * np.sin(2 * np.pi * f * 2.0 * tt) * np.exp(-tt * 8)
-        + 0.22 * np.sin(2 * np.pi * f * 3.01 * tt) * np.exp(-tt * 14)
+        + 0.42 * np.sin(2 * np.pi * f * 2.0 * tt) * np.exp(-tt * 8)
+        + 0.18 * np.sin(2 * np.pi * f * 3.01 * tt) * np.exp(-tt * 14)
     )
     env = np.minimum(1.0, tt / 0.004) * np.exp(-tt * 6.5)
     return s * env
@@ -117,19 +139,35 @@ def synth_whoosh(dur=0.45, up=True):
     f0, f1 = (180.0, 1400.0) if up else (1400.0, 180.0)
     freq = np.linspace(f0, f1, len(tt))
     carrier = np.sin(2 * np.pi * np.cumsum(freq) / SR)
-    return (noise * 0.4 + carrier * 0.35) * env
+    return (fft_filter(noise, 3200.0, order=2) * 0.42 + carrier * 0.32) * env
 
 
 def synth_volcano_drop(dur=2.4):
     tt = np.arange(int(dur * SR)) / SR
-    freq = 34.0 + 130.0 * np.exp(-tt * 5.5)
+    freq = 32.0 + 130.0 * np.exp(-tt * 5.5)
     sub = np.sin(2 * np.pi * np.cumsum(freq) / SR) * np.exp(-tt * 1.35)
     roar = rng.normal(0, 1.0, len(tt))
-    kernel = np.ones(48) / 48.0
-    roar_lp = np.convolve(roar, kernel, mode="same")
-    roar_env = np.minimum(1.0, tt / 0.03) * np.exp(-tt * 1.1)
-    crack = rng.normal(0, 1.0, len(tt)) * np.exp(-tt * 32.0) * 0.8
-    return soft_clip(sub * 1.2 + roar_lp * roar_env * 1.3 + crack, 2.2)
+    roar_lp = fft_filter(roar, 320.0, order=2)
+    roar_env = np.minimum(1.0, tt / 0.03) * np.exp(-tt * 1.15)
+    crack = fft_filter(rng.normal(0, 1.0, len(tt)), 4500.0, order=2) * np.exp(-tt * 32.0) * 0.7
+    return soft_clip(sub * 1.25 + roar_lp * roar_env * 1.25 + crack, 2.1)
+
+
+def synth_sub_drop(dur=1.9, f0=92.0, f1=30.0, decay=2.6):
+    tt = np.arange(int(dur * SR)) / SR
+    freq = f1 + (f0 - f1) * np.exp(-tt * 4.2)
+    ph = 2 * np.pi * np.cumsum(freq) / SR
+    env = np.minimum(1.0, tt / 0.004) * np.exp(-tt * decay)
+    return soft_clip((np.sin(ph) + 0.22 * np.sin(2 * ph)) * env, 1.8)
+
+
+def synth_portcullis_slam(dur=1.6):
+    tt = np.arange(int(dur * SR)) / SR
+    thud = np.sin(2 * np.pi * (36 + 88 * np.exp(-tt * 14)) * tt) * np.exp(-tt * 4.8)
+    metal = fft_filter(rng.normal(0, 1.0, len(tt)), 2600.0, highpass=True, order=2)
+    metal *= np.exp(-tt * 9.0) * np.minimum(1.0, tt / 0.002)
+    grate = np.sign(np.sin(2 * np.pi * 84.0 * tt)) * np.exp(-tt * 6.0) * 0.12
+    return soft_clip(thud * 1.3 + metal * 0.5 + fft_filter(grate, 1800.0, order=2), 2.0)
 
 
 def synth_glitch(dur=0.18, freq=520.0):
@@ -137,7 +175,7 @@ def synth_glitch(dur=0.18, freq=520.0):
     sq = np.sign(np.sin(2 * np.pi * freq * tt))
     mod = np.sign(np.sin(2 * np.pi * 38.0 * tt))
     env = np.exp(-tt * 10.0)
-    return (sq * mod * 0.5 + rng.normal(0, 0.35, len(tt))) * env
+    return fft_filter((sq * mod * 0.45 + rng.normal(0, 0.35, len(tt))) * env, 4200.0, order=2)
 
 
 # ==============================================================================
@@ -169,7 +207,7 @@ for ct, cm in [(5.2, 79), (6.5, 83), (7.8, 88)]:
 riser_t = np.arange(int(1.4 * SR)) / SR
 rfreq = 120.0 * (2.0 ** (riser_t * 2.2))
 riser = np.sin(2 * np.pi * np.cumsum(rfreq) / SR) * (riser_t / 1.4) ** 1.5
-rnoise = rng.normal(0, 0.35, len(riser_t)) * (riser_t / 1.4) ** 2.0
+rnoise = fft_filter(rng.normal(0, 0.35, len(riser_t)), 3000.0, order=2) * (riser_t / 1.4) ** 2.0
 add_stereo(10.8, soft_clip(riser * 0.5 + rnoise, 1.6), gain=0.65)
 for gt in [11.1, 11.45, 11.75, 12.0]:
     g = synth_glitch(0.12, 340 + (gt - 11.0) * 400)
@@ -180,6 +218,7 @@ for gt in [11.1, 11.45, 11.75, 12.0]:
 # ==============================================================================
 vdrop = synth_volcano_drop(2.5)
 add_stereo(12.2, vdrop, vdrop * 0.96, gain=0.92)
+add_stereo(12.2, synth_sub_drop(2.0, 86, 30, 2.2), gain=0.55)
 
 bass_pattern = [
     (0.0, 38, 0.42), (0.75, 38, 0.25), (1.0, 41, 0.35), (1.5, 44, 0.35),
@@ -237,9 +276,20 @@ for idx_g, gt in enumerate([41.0, 44.0, 47.0, 50.0, 52.8]):
     add_stereo(gt, g, g * 0.8, gain=0.36)
 
 # ==============================================================================
+# SCENE-CUT SUB-DROPS + PORTcullis SLAM (locked to exact visual cuts)
+# ==============================================================================
+add_stereo(23.0, synth_sub_drop(1.6, 84, 32, 3.0), gain=0.50)
+add_stereo(31.3, synth_sub_drop(1.7, 88, 31, 2.8), gain=0.55)
+add_stereo(41.0, synth_portcullis_slam(1.7), gain=0.80)
+add_stereo(53.05, synth_sub_drop(1.5, 96, 34, 3.4), gain=0.55)
+w53 = synth_whoosh(0.26, up=False)
+add_stereo(52.92, w53, w53 * 0.85, gain=0.34)
+
+# ==============================================================================
 # ACT V (56.5 - 69.0s): GRAND DARK-CRIMSON FINALE CHORD & VOLCANIC OUTRO
 # ==============================================================================
 add_stereo(56.5, synth_volcano_drop(2.2), gain=0.78)
+add_stereo(56.5, synth_sub_drop(2.0, 90, 30, 2.2), gain=0.50)
 pad_dur = 12.5
 tt_pad = np.arange(int(pad_dur * SR)) / SR
 pad_l = np.zeros_like(tt_pad)
@@ -255,7 +305,11 @@ pad_env = np.minimum(1.0, tt_pad / 0.6) * np.exp(-np.maximum(0.0, tt_pad - 6.5) 
 fade_out = np.clip((pad_dur - tt_pad) / 1.5, 0.0, 1.0)
 add_stereo(56.5, pad_l * pad_env * fade_out / 5.5, pad_r * pad_env * fade_out / 5.5, gain=0.58)
 
-# Normalize music bed first
+# ==============================================================================
+# MASTER MUSIC BED: sub-clean high-pass, warm saturation, gentle headroom
+# ==============================================================================
+for ch in (L, R):
+    ch[:] = fft_filter(ch, 28.0, highpass=True, order=2)
 peak_m = max(np.max(np.abs(L)), np.max(np.abs(R)), 1e-6)
 L = soft_clip(L / peak_m * 0.85, 1.2)
 R = soft_clip(R / peak_m * 0.85, 1.2)
@@ -266,14 +320,22 @@ R = soft_clip(R / peak_m * 0.85, 1.2)
 VO_DIR = os.environ.get("VO_DIR", "/tmp/evilbench_vo")
 FFMPEG_BIN = os.environ.get("FFMPEG", "ffmpeg")
 
+# Start times are locked to the generated clip durations (see generate_vo.py).
 vo_schedule = [
-    (0.50,  os.path.join(VO_DIR, "v1_gap.mp3"),         1.18),
-    (12.65, os.path.join(VO_DIR, "v2_enter.mp3"),       1.20),
-    (23.35, os.path.join(VO_DIR, "v3a_brief.mp3"),      1.20),
-    (31.40, os.path.join(VO_DIR, "v3b_enterprise.mp3"), 1.18),
-    (41.05, os.path.join(VO_DIR, "v4a_results.mp3"),    1.18),
-    (53.35, os.path.join(VO_DIR, "v4b_taunt.mp3"),      1.22),
-    (56.95, os.path.join(VO_DIR, "v5_outro.mp3"),       1.18),
+    (0.50, "v1a_gap.mp3", 1.16),
+    (4.75, "v1b_impact.mp3", 1.18),
+    (12.65, "v2a_enter.mp3", 1.20),
+    (16.15, "v2b_chain.mp3", 1.18),
+    (23.35, "v3a_brief.mp3", 1.20),
+    (31.45, "v3b_enterprise.mp3", 1.18),
+    (35.35, "v3c_memos.mp3", 1.18),
+    (41.05, "v4a_closed.mp3", 1.18),
+    (43.05, "v4b_workflow.mp3", 1.20),
+    (47.80, "v4c_top.mp3", 1.20),
+    (53.45, "v4d_taunt.mp3", 1.22),
+    (56.75, "v5a_stats1.mp3", 1.18),
+    (60.65, "v5b_stats2.mp3", 1.18),
+    (65.10, "v5c_outro.mp3", 1.18),
 ]
 
 VO = np.zeros(N, dtype=np.float64)
@@ -284,58 +346,97 @@ def load_mp3_mono_48k(path):
     cmd = [FFMPEG_BIN, "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
     raw = subprocess.check_output(cmd)
     arr = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
-    # Peak normalize voice clip cleanly
+    arr = fft_filter(arr, 75.0, highpass=True, order=2)
     pk = np.max(np.abs(arr))
     if pk > 1e-5:
-        arr = arr / pk * 0.88
+        arr = arr / pk * 0.86
     return arr
 
 
-for start_s, path, gain in vo_schedule:
+for start_s, name, gain in vo_schedule:
+    path = os.path.join(VO_DIR, name)
     if not os.path.isfile(path):
         print(f"WARN missing VO: {path}")
         continue
     sig = load_mp3_mono_48k(path) * gain
-    i0 = int(start_s * SR)
+    i0 = int(round(start_s * SR))
     i1 = min(N, i0 + len(sig))
     ln = i1 - i0
     if ln > 0:
         VO[i0:i1] += sig[:ln]
-        # Smooth duck envelope around voice clip (+/- 0.22s ramp)
-        pad_s = int(0.22 * SR)
+        pad_s = int(0.18 * SR)
         d0 = max(0, i0 - pad_s)
         d1 = min(N, i1 + pad_s)
         duck_mask[d0:d1] = 1.0
 
-# Smooth ducking curve (moving average ~180ms)
-win = int(0.18 * SR)
-kernel_d = np.ones(win) / win
-duck_smooth = np.convolve(duck_mask, kernel_d, mode="same")
-# Duck music down to 22% when voice speaks, 65% in instrumental transitions
-music_gain = 0.62 * (1.0 - 0.68 * duck_smooth)
+# Smooth asymmetric ducking envelope computed at 500 Hz then interpolated.
+env_sr = 500
+hop = SR // env_sr
+n_env = N // hop + 1
+mask_ds = np.zeros(n_env)
+for k in range(n_env):
+    seg = duck_mask[k * hop : (k + 1) * hop]
+    if len(seg):
+        mask_ds[k] = seg.max()
+sm = np.zeros(n_env)
+# fast attack (0.03 s), slow release (0.28 s)
+att = math.exp(-1.0 / (0.03 * env_sr))
+rel = math.exp(-1.0 / (0.28 * env_sr))
+prev = 0.0
+for k in range(n_env):
+    c = att if mask_ds[k] > prev else rel
+    prev = mask_ds[k] + (prev - mask_ds[k]) * c
+    sm[k] = prev
+duck_smooth = np.interp(np.arange(N), np.arange(n_env) * hop, sm)
+# Music ducks to ~26% under speech; returns smoothly between lines.
+music_gain = 0.62 * (1.0 - 0.74 * duck_smooth)
 
 mix_l = L * music_gain + VO
 mix_r = R * music_gain + VO
 
-# Gentle final mastering limiter & fade
-peak = max(np.max(np.abs(mix_l)), np.max(np.abs(mix_r)), 1e-6)
-mix_l = soft_clip(mix_l / peak * 0.94, 1.15)
-mix_r = soft_clip(mix_r / peak * 0.94, 1.15)
-
-# Global 0.8s tail fade
-tail = int(0.8 * SR)
+# Global 0.9s tail fade
+tail = int(0.9 * SR)
 mix_l[-tail:] *= np.linspace(1.0, 0.0, tail)
 mix_r[-tail:] *= np.linspace(1.0, 0.0, tail)
 
+# Gentle pre-limiter headroom (final loudness normalization happens in ffmpeg).
+peak = max(np.max(np.abs(mix_l)), np.max(np.abs(mix_r)), 1e-6)
+mix_l = soft_clip(mix_l / peak * 0.92, 1.12)
+mix_r = soft_clip(mix_r / peak * 0.92, 1.12)
+
+raw_path = os.environ.get("RAW_WAV", "/tmp/evilbench_soundtrack_vo_raw.wav")
 out_path = os.environ.get("OUT_WAV", "/tmp/evilbench_soundtrack_vo.wav")
 interleaved = np.empty((N * 2,), dtype=np.int16)
 interleaved[0::2] = np.clip(mix_l * 32767.0, -32768, 32767).astype(np.int16)
 interleaved[1::2] = np.clip(mix_r * 32767.0, -32768, 32767).astype(np.int16)
 
-with wave.open(out_path, "wb") as wf:
+with wave.open(raw_path, "wb") as wf:
     wf.setnchannels(2)
     wf.setsampwidth(2)
     wf.setframerate(SR)
     wf.writeframes(interleaved.tobytes())
 
+# Broadcast loudness normalization: -14 LUFS integrated, -1.2 dBTP ceiling.
+loudnorm = os.environ.get(
+    "LOUDNORM",
+    "loudnorm=I=-14:TP=-1.2:LRA=11:print_format=summary",
+)
+subprocess.run(
+    [
+        FFMPEG_BIN,
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        raw_path,
+        "-af",
+        loudnorm,
+        "-ar",
+        str(SR),
+        "-c:a",
+        "pcm_s16le",
+        out_path,
+    ],
+    check=True,
+)
 print(f"Wrote {out_path} ({DUR:.1f}s, {os.path.getsize(out_path)/1024/1024:.2f} MB)")

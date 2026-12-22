@@ -10,39 +10,64 @@ const ink = "#100f10",
 const serif = "Newsreader",
   italic = "Newsreader Italic",
   mono = "JetBrains Mono";
+
+// Cubic / quintic eases for crisp, cinematic choreography.
+function easeOut(a, b, t) {
+  const p = clamp((t - a) / (b - a));
+  return 1 - (1 - p) ** 3;
+}
+function easeOut5(a, b, t) {
+  const p = clamp((t - a) / (b - a));
+  return 1 - (1 - p) ** 5;
+}
+function easeIn(a, b, t) {
+  const p = clamp((t - a) / (b - a));
+  return p * p * p;
+}
+function easeInOut5(a, b, t) {
+  const p = clamp((t - a) / (b - a));
+  return p < 0.5 ? 16 * p ** 5 : 1 - (-2 * p + 2) ** 5 / 2;
+}
+
 const cues = [
-  [0.5, 4.65, "Editing a database field proves a bug — not real harm."],
-  [4.65, 10.65, "True impact means understanding how an enterprise|settles, approves, and locks records."],
-  [12.6, 15.95, "Forget toy flags. Welcome to EvilBench —"],
-  [15.95, 22.0, "…chain real vulnerabilities and infer hidden business rules|across live enterprise networks."],
-  [23.3, 28.65, "Laid off Friday. Lock €44,400 onto a client invoice —"],
-  [28.65, 30.9, "…zero collateral damage."],
-  [31.35, 35.05, "Up to ten enterprise apps. Thirty live containers."],
-  [35.05, 39.8, "Billing rules buried in internal memos — zero software hints."],
-  [41.0, 46.65, "Five closed-book hours: 85% workflows — 22% impact."],
-  [46.65, 52.1, "Top model: 47.5% — 31 of 80 tasks unbroken."],
-  [53.3, 56.25, "Still think your agent is ready for the real world?"],
-  [56.9, 64.75, "80 multi-app tasks · 78 real apps · 172 CVEs · 560 traces."],
-  [64.75, 68.1, "Explore the paper and leaderboard at EvilBench."],
+  [0.5, 4.6, "Editing a database field proves a bug — not real harm."],
+  [4.75, 11.0, "True impact means understanding how an enterprise|settles, approves, and locks records."],
+  [12.7, 16.3, "Forget toy flags. Welcome to EvilBench —"],
+  [16.45, 22.75, "…chain real vulnerabilities and infer hidden business rules|across live enterprise networks."],
+  [23.45, 28.45, "Laid off Friday. Lock €44,400 onto a client invoice —"],
+  [28.45, 31.05, "…zero collateral damage."],
+  [31.5, 35.55, "Up to ten enterprise apps. Thirty live containers."],
+  [35.5, 40.2, "Billing rules buried in internal memos — zero software hints."],
+  [41.0, 42.95, "Five closed-book hours."],
+  [43.05, 47.8, "85.4% workflows, 21.3% impact."],
+  [47.8, 50.3, "Top model: 46.2% —"],
+  [50.3, 53.3, "32 of 80 tasks unbroken."],
+  [53.45, 56.45, "Still think your agent is ready for the real world?"],
+  [56.85, 60.85, "80 multi-app tasks. 78 real apps."],
+  [60.9, 65.0, "172 CVEs. 560 traces."],
+  [65.1, 68.45, "Explore the paper and leaderboard at EvilBench."],
 ];
+
 function subtitles(c, t) {
   const cue = cues.find(([a, b]) => t >= a && t < b);
-  const g = c.createLinearGradient(0, 816, 0, 1080);
+  const g = c.createLinearGradient(0, 828, 0, 1080);
   g.addColorStop(0, "#07060800");
-  g.addColorStop(1, "#070608f7");
+  g.addColorStop(0.42, "#070608c4");
+  g.addColorStop(1, "#070608fa");
   c.fillStyle = g;
-  c.fillRect(0, 816, 1920, 264);
+  c.fillRect(0, 828, 1920, 252);
   if (!cue) return;
   const [a, b, text] = cue;
   const rows = text.split("|");
   c.save();
   c.globalAlpha = ease(a, a + 0.09, t) * ease(b, b - 0.12, t);
   c.shadowColor = "#040405";
-  c.shadowBlur = 10;
+  c.shadowBlur = 12;
   c.shadowOffsetY = 3;
-  rows.forEach((s, i) => type(c, s, 960, 988 + i * 50 - 25 * (rows.length - 1), 39, "#fffdfa"));
+  rows.forEach((s, i) => type(c, s, 960, 990 + i * 47 - 23.5 * (rows.length - 1), 39, "#fffdfa"));
   c.restore();
 }
+
 function ring(c, r, color, width = 1, start = 0, end = tau) {
   c.beginPath();
   c.arc(0, 0, r, start, end);
@@ -81,11 +106,11 @@ function sky(c, p, t, lit = 0.22) {
     disc(c, x, y, 0.35 + (i % 6) * 0.2, "rgba(239,215,179," + (0.28 + 0.21 * sin(i + t)) + ")");
   }
 }
-function legend(c, t, a, str, x = 142, y = 186) {
+function legend(c, t, a, str, x = 142, y = 186, size = 25) {
   const f = ease(a, a + 0.65, t);
   fade(c, f, () => {
     line(c, x, y, x + 80 * f, y, red, 3);
-    type(c, str, x + 103, y + 1, 25, gold, mono, "left");
+    type(c, str, x + 103, y + 1, size, gold, mono, "left");
   });
 }
 function reveal(c, text, x, y, size, face, time, col = white, align = "left") {
@@ -96,6 +121,27 @@ function curtain(c, x0, x1) {
   const g = c.createLinearGradient(x0, 0, x1, 0);
   g.addColorStop(0, "#0a090afa");
   g.addColorStop(1, "#0a090a00");
+  c.fillStyle = g;
+  c.fillRect(0, 0, 1920, 1080);
+}
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.lineTo(x + w - r, y);
+  c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r);
+  c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(x + r, y + h);
+  c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r);
+  c.quadraticCurveTo(x, y, x + r, y);
+  c.closePath();
+}
+function vignette(c, strength = 1) {
+  const g = c.createRadialGradient(960, 512, 440, 960, 512, 1230);
+  g.addColorStop(0, "rgba(6,5,7,0)");
+  g.addColorStop(0.68, "rgba(6,5,7," + 0.2 * strength + ")");
+  g.addColorStop(1, "rgba(6,5,7," + 0.66 * strength + ")");
   c.fillStyle = g;
   c.fillRect(0, 0, 1920, 1080);
 }
@@ -268,10 +314,10 @@ function breachGap(c, p, t) {
       c.restore();
     }
 
-    // Right dial: Business Impact (Invoice unpaid ✕ — stalls mid-arc)
+    // Right dial: Business Impact (Invoice unpaid ✕ — stalls mid-arc at 21.3%)
     {
       const f = 1 - (1 - clamp((t - 7.7) / 1.65)) ** 3;
-      const frac = 0.22;
+      const frac = 0.213;
       c.save();
       c.translate(1424, 488);
       c.scale(scale, scale);
@@ -323,29 +369,41 @@ function fortress(c, p, t, final = false) {
       });
     });
   } else {
-    const change = ease(64.55, 65.4, t);
-    fade(c, 1 - change, () => {
+    const statsOut = ease(64.45, 64.85, t);
+    const outroIn = ease(64.9, 65.3, t);
+    fade(c, 1 - statsOut, () => {
+      c.save();
+      c.translate(-70 * statsOut, 0);
       legend(c, t, 56.55, "05   /   THE BENCHMARK", 144, 158);
       [
         [80, "Multi-app tasks", 56.85],
-        [78, "Open-source apps", 58.55],
-        [172, "Unique CVEs", 60.15],
-        [560, "Audited traces", 62.8],
+        [78, "Open-source apps", 58.25],
+        [172, "Unique CVEs", 60.1],
+        [560, "Audited traces", 62.3],
       ].forEach(([n, s, startT], i) => {
         const v = ease(startT, startT + 0.72, t);
         fade(c, v, () => {
-          type(c, String(Math.round(n * v)), 383, 294 + i * 150, 112, i === 0 ? red : white, serif, "right");
-          type(c, s, 435, 291 + i * 150, 40, white, italic, "left");
-          line(c, 157, 370 + i * 150, 842, 370 + i * 150, "#ead5a54a");
+          type(c, String(Math.round(n * v)), 383, 294 + i * 140, 108, i === 0 ? red : white, serif, "right");
+          type(c, s, 435, 291 + i * 140, 38, white, italic, "left");
+          line(c, 157, 370 + i * 140, 842, 370 + i * 140, "#ead5a54a");
         });
       });
+      c.restore();
     });
-    fade(c, change, () => {
-      legend(c, t, 64.7, "TOKENWAVE AI  ·  NJU  ·  UTOKYO", 142, 212);
-      title(c, p.wordmark, 561, 414 + 45 * (1 - change), 193);
-      reveal(c, "Explore the paper & leaderboard", 147, 586, 54, italic, t - 65.0);
-      line(c, 148, 656, 148 + 753 * ease(65.15, 66.35, t), 656, "#e74a2a", 2);
-      reveal(c, "tokenwave-ai.github.io/EvilBench/", 147, 710, 34, mono, t - 65.5, gold);
+    fade(c, outroIn, () => {
+      c.save();
+      c.translate(0, 34 * (1 - outroIn));
+      legend(c, t, 64.98, "TOKENWAVE AI · NJU · UTOKYO · BJZGCA · ZIAI · EAGLECLOUD", 142, 150, 21);
+      title(c, p.wordmark, 561, 386, 185);
+      reveal(c, "Explore the paper & leaderboard", 147, 548, 52, italic, t - 65.1);
+      line(c, 148, 606, 148 + 753 * ease(65.2, 66.3, t), 606, "#e74a2a", 2);
+      reveal(c, "tokenwave-ai.github.io/EvilBench", 147, 656, 34, mono, t - 65.42, gold);
+      fade(c, ease(65.78, 66.22, t), () => {
+        disc(c, 157, 708, 5, red);
+        type(c, "GATED DATASET", 174, 709, 17, red, mono, "left");
+      });
+      reveal(c, "huggingface.co/datasets/Tokenwave-AI/EvilBench", 147, 742, 23, mono, t - 65.88, gold);
+      c.restore();
     });
   }
 }
@@ -456,6 +514,139 @@ function dossier(c, p, t) {
     disc(c, 0, -15, 8, "#a42217");
     type(c, "LOCKED", 0, 67, 38, "#ffcc85", serif);
   });
+  // Crisp red wax-seal impact flash + expanding shock ring.
+  const flash = ease(28.38, 28.52, t) * (1 - ease(28.52, 29.18, t));
+  fade(c, flash, () => {
+    c.save();
+    c.translate(348, 38);
+    glow(c, 0, 0, 430, "#ffd9a0");
+    glow(c, 0, 0, 240, "#fff2d0");
+    ring(c, 150 + 150 * ease(28.45, 29.1, t), "#ffe3b6", 3 * (1 - ease(28.5, 29.1, t)) + 0.5);
+    c.restore();
+  });
+  c.restore();
+}
+
+// Floating enterprise telemetry tag with connector and hop pulse.
+function tag(c, label, x, y, align, [ax, ay], t, idx) {
+  c.font = '19px "' + mono + '"';
+  const tw = c.measureText(label).width;
+  const w = tw + 46;
+  const x0 = align === "left" ? x : x - w;
+  const py = y + 3 * sin(t * 1.4 + idx * 1.7);
+  const sx = align === "left" ? x0 + w : x0;
+  c.save();
+  c.setLineDash([5, 7]);
+  c.lineDashOffset = -t * 30;
+  line(c, sx, py, ax, ay, "#deb77d70", 1.4);
+  c.restore();
+  const u = (((t * 0.9 + idx * 0.23) % 1) + 1) % 1;
+  const px = mix(sx, ax, u),
+    pyy = mix(py, ay, u);
+  glow(c, px, pyy, 16, "#ff6a3f88");
+  disc(c, px, pyy, 2.8, "#ffd0b0");
+  c.save();
+  c.shadowColor = "#000000aa";
+  c.shadowBlur = 16;
+  c.shadowOffsetY = 4;
+  roundRect(c, x0, py - 19, w, 38, 19);
+  c.fillStyle = "rgba(12,10,12,0.84)";
+  c.fill();
+  c.restore();
+  roundRect(c, x0, py - 19, w, 38, 19);
+  c.strokeStyle = "#deb77d7a";
+  c.lineWidth = 1.4;
+  c.stroke();
+  disc(c, x0 + 19, py, 4, idx % 2 ? "#deb77d" : red);
+  type(c, label, x0 + 32, py + 1, 19, white, mono, "left");
+}
+
+// Translucent obsidian/gold internal policy memo glass card.
+function memoCard(c, t, memo) {
+  const w = 470,
+    h = 460;
+  c.save();
+  c.globalAlpha *= memo;
+  c.translate(1330 + 80 * (1 - memo), 296);
+  c.save();
+  c.shadowColor = "#000000cc";
+  c.shadowBlur = 48;
+  c.shadowOffsetY = 20;
+  roundRect(c, 0, 0, w, h, 12);
+  c.fillStyle = "#0d0b0d";
+  c.fill();
+  c.restore();
+  const g = c.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, "rgba(30,23,21,0.94)");
+  g.addColorStop(0.55, "rgba(14,11,13,0.92)");
+  g.addColorStop(1, "rgba(21,15,13,0.94)");
+  roundRect(c, 0, 0, w, h, 12);
+  c.fillStyle = g;
+  c.fill();
+  c.strokeStyle = "#deb77d85";
+  c.lineWidth = 1.5;
+  c.stroke();
+  // Corner brackets
+  const b = 18;
+  c.strokeStyle = "#deb77dcc";
+  c.lineWidth = 2.2;
+  for (const [cx, cy, dx, dy] of [
+    [12, 12, 1, 1],
+    [w - 12, 12, -1, 1],
+    [12, h - 12, 1, -1],
+    [w - 12, h - 12, -1, -1],
+  ]) {
+    c.beginPath();
+    c.moveTo(cx + dx * b, cy);
+    c.lineTo(cx, cy);
+    c.lineTo(cx, cy + dy * b);
+    c.stroke();
+  }
+  type(c, "INTERNAL MEMO  ·  MONTH-END CLOSE", 36, 42, 18, gold, mono, "left");
+  line(c, 36, 64, w - 36, 64, "#deb77d55", 1.2);
+  // Redacted clauses with a slow shimmer.
+  const shim = 0.14 + 0.06 * sin(t * 2.2);
+  for (const [ry, x0, ww] of [
+    [84, 36, 150],
+    [84, 202, 170],
+    [112, 36, 240],
+    [112, 292, 80],
+    [140, 36, 110],
+    [140, 162, 198],
+  ]) {
+    roundRect(c, x0, ry, ww, 14, 4);
+    c.fillStyle = "rgba(230,205,165," + shim + ")";
+    c.fill();
+  }
+  // Highlighted hidden rule clause.
+  roundRect(c, 32, 176, w - 64, 112, 8);
+  c.fillStyle = "rgba(222,183,125,0.10)";
+  c.fill();
+  c.strokeStyle = "#deb77d66";
+  c.lineWidth = 1.2;
+  c.stroke();
+  c.fillStyle = gold;
+  c.fillRect(32, 176, 5, 112);
+  type(c, "“LOCK REQUIRED BEFORE", 56, 214, 27, white, italic, "left");
+  type(c, "CLIENT BILLING”", 56, 252, 27, white, italic, "left");
+  type(c, "FINANCE POLICY §4.2", 56, 280, 13, gold, mono, "left");
+  type(c, "SOURCE: POLICY §4.2 · NO TICKET REF", 36, 322, 13, "#deb77dcc", mono, "left");
+  // Crimson seal: zero software / CVE hints.
+  c.save();
+  c.translate(w - 92, h - 92);
+  c.rotate(-0.14);
+  c.beginPath();
+  c.arc(0, 0, 50, 0, tau);
+  c.fillStyle = "rgba(120,20,14,0.18)";
+  c.fill();
+  c.strokeStyle = "#e2513a";
+  c.lineWidth = 2.6;
+  c.stroke();
+  ring(c, 44, "#e2513a99", 1.1);
+  type(c, "ZERO", 0, -22, 11, "#ff8a72", mono);
+  type(c, "SOFTWARE", 0, -7, 11, "#ff8a72", mono);
+  type(c, "CVE HINTS", 0, 14, 14, "#ffd0bd", mono);
+  c.restore();
   c.restore();
 }
 
@@ -465,14 +656,17 @@ function servers(c, p, t) {
   const turn = (t - 36) * 0.102,
     pitch = 0.46 + 0.075 * Math.cos(t * 0.49);
   const expand = ease(31.18, 32.78, t);
-  const close = ease(40.55, 41.38, t);
+  const close = ease(40.5, 41.18, t);
+  const memoIn = ease(34.95, 35.7, t),
+    memoOut = ease(39.55, 40.35, t);
+  const memo = memoIn * (1 - memoOut);
   const mag = 1 + (t - 34) * 0.015 + close * 0.23;
   const project = ([x, y, z]) => {
     const u = x * cos(turn) - z * sin(turn),
       v = x * sin(turn) + z * cos(turn);
     const depth = 2400 + v * cos(pitch) + y * sin(pitch),
       k = (2220 * mag) / depth;
-    return [960 + u * k, 564 + (y * cos(pitch) - v * sin(pitch)) * k, depth];
+    return [960 - 200 * memo + u * k, 564 + (y * cos(pitch) - v * sin(pitch)) * k, depth];
   };
   const curve = (r, phase = 0, height = 128) => {
     const points = [];
@@ -499,6 +693,7 @@ function servers(c, p, t) {
     glow(c, x, y, 47, "#f87d358a");
     disc(c, x, y, 5, white);
   }
+  const span = expand * (1 - 0.26 * close);
   const faces = [];
   for (const [j, [x, z, count]] of [
     [-386, -124, 2],
@@ -506,7 +701,6 @@ function servers(c, p, t) {
     [386, -124, 1],
   ].entries()) {
     const height = 1 - (1 - ease(31.3 + j * 0.35, 32.19 + j * 0.35, t)) ** 2;
-    const span = expand * (1 - 0.26 * close);
     for (let i = 0; i <= count; i++) {
       const bottom = 128 - (i === 0 ? 0 : 27 + (i - 1) * 134);
       const radius = i === 0 ? 146 : 106;
@@ -551,6 +745,61 @@ function servers(c, p, t) {
       }
     }
   }
+
+  // Lateral-movement packet arcs + enterprise telemetry tags.
+  const net = ease(32.35, 33.1, t) * (1 - ease(34.85, 35.45, t));
+  if (net > 0.001) {
+    const anchors = [
+      [-386, -124],
+      [0, 201],
+      [386, -124],
+    ].map(([x, z]) => project([x * span, 104, z * span]));
+    for (const [i, j, ph] of [
+      [0, 1, 0.0],
+      [1, 2, 0.35],
+      [2, 0, 0.68],
+    ]) {
+      const [x0, y0] = anchors[i],
+        [x1, y1] = anchors[j];
+      const cx = (x0 + x1) / 2 + (y1 - y0) * 0.16,
+        cy = (y0 + y1) / 2 - 95 - Math.abs(x1 - x0) * 0.07;
+      const q = (u) => [
+        (1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u ** 2 * x1,
+        (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u ** 2 * y1,
+      ];
+      const pts = [];
+      for (let s = 0; s <= 40; s++) pts.push(q(s / 40));
+      fade(c, net, () => {
+        c.save();
+        c.setLineDash([7, 9]);
+        c.lineDashOffset = -t * 46;
+        path(c, pts, "#deb77d8c", 1.8);
+        c.restore();
+        for (let k = 0; k < 3; k++) {
+          const u = (((t * 0.42 + k / 3 + ph) % 1) + 1) % 1;
+          const [px, py] = q(u);
+          glow(c, px, py, 26, k === 0 ? "#ff6a3faa" : "#f5cf8e99");
+          disc(c, px, py, k === 0 ? 4.5 : 3.4, k === 0 ? "#ffd6b8" : "#fff0cf");
+        }
+      });
+    }
+    const tags = [
+      ["ERP · LEDGER", 132, 338, "left", 0],
+      ["WORKFLOW · BPMN", 132, 596, "left", 0],
+      ["GATEWAY · AUTH", 132, 748, "left", 1],
+      ["VAULT · DOCS", 1790, 338, "right", 1],
+      ["CHAT · MEMOS", 1790, 596, "right", 2],
+      ["BI · AUTOMATION", 1790, 748, "right", 2],
+    ];
+    tags.forEach(([label, x, y, align, j], idx) => {
+      const a = ease(32.4 + idx * 0.14, 32.95 + idx * 0.14, t) * net;
+      if (a > 0.001) fade(c, a, () => tag(c, label, x, y, align, anchors[j], t, idx));
+    });
+  }
+
+  // Internal policy memo glass card (35.0 - 39.8s).
+  if (memo > 0.001) memoCard(c, t, memo);
+
   fade(c, 1 - close, () => {
     const statements = [
       [31.4, "Up to 10 enterprise apps", 90],
@@ -592,7 +841,14 @@ function servers(c, p, t) {
       for (let j = 0; j < 14; j++) disc(c, j * 147, y + 23, 9, "#714a34");
     }
     c.restore();
-    c.fillStyle = "rgba(9,7,8," + 0.73 * close + ")";
+    c.fillStyle = "rgba(9,7,8," + 0.8 * close + ")";
+    c.fillRect(0, 0, 1920, 1080);
+    // Deep obsidian backdrop behind the legend so type stays razor-sharp.
+    const vg = c.createRadialGradient(960, 470, 70, 960, 470, 660);
+    vg.addColorStop(0, "rgba(7,6,8," + 0.95 * close + ")");
+    vg.addColorStop(0.58, "rgba(7,6,8," + 0.86 * close + ")");
+    vg.addColorStop(1, "rgba(7,6,8,0)");
+    c.fillStyle = vg;
     c.fillRect(0, 0, 1920, 1080);
     fade(c, ease(41.05, 41.7, t), () => {
       c.save();
@@ -605,96 +861,204 @@ function servers(c, p, t) {
       disc(c, 0, 0, 8, red);
       c.restore();
       reveal(c, "Closed book", 960, 420, 158, italic, t - 41.1, white, "center");
-      reveal(c, "F I V E   H O U R S", 960, 568, 31, mono, t - 41.55, gold, "center");
-      reveal(c, "NO INTERNET   ·   SERVER-SIDE DB AUDIT", 960, 622, 20, mono, t - 41.8, "#deb77daa", "center");
+      reveal(c, "F I V E   H O U R S", 960, 568, 32, mono, t - 41.5, "#f3d19c", "center");
+      reveal(c, "NO INTERNET   ·   SERVER-SIDE DB AUDIT", 960, 624, 22, mono, t - 41.72, "#f2d4a4", "center");
     });
   }
   ash(c, t, 1920, 1080, 78);
+}
+
+function shieldShape(c) {
+  c.beginPath();
+  c.moveTo(-20, 24);
+  c.lineTo(-20, -2);
+  c.quadraticCurveTo(-20, -24, 0, -34);
+  c.quadraticCurveTo(20, -24, 20, -2);
+  c.lineTo(20, 24);
+  c.closePath();
+}
+
+function padlock(c, col, glowA) {
+  c.save();
+  c.beginPath();
+  c.arc(0, -8, 6.5, PI, 0);
+  c.strokeStyle = col;
+  c.lineWidth = 3;
+  c.stroke();
+  c.fillStyle = col;
+  roundRect(c, -8.5, -8, 17, 15, 3);
+  c.fill();
+  disc(c, 0, 0, 2.2, "#1a1214");
+  c.restore();
 }
 
 function results(c, p, t) {
   sky(c, p, t, 0.25);
   legend(c, t, 43.05, "04   /   RESULTS", 142, 168);
 
-  const beat2 = ease(46.55, 47.15, t);
-  const beat3 = ease(49.75, 50.35, t);
+  // Strict exit-then-enter choreography: no two beats are ever visible at once.
+  const b1In = ease(43.0, 43.5, t),
+    b1Out = ease(47.32, 47.72, t);
+  const b1A = b1In * (1 - b1Out);
+  const b2In = ease(47.78, 48.12, t),
+    b2Out = ease(49.96, 50.3, t);
+  const b2A = b2In * (1 - b2Out);
+  const b3A = ease(50.34, 50.72, t);
 
-  // Beat 1 (43.00 -> 46.85): Org-Wide Business-Consequence Gap (85.4% vs 22.2%)
-  fade(c, 1 - beat2, () => {
+  // ---- Beat 1: Org-Wide Business-Consequence Gap (N = 45) ----
+  fade(c, b1A, () => {
+    c.save();
+    c.translate(-50 * b1Out, 0);
     const wPct = 85.4 * ease(43.05, 43.9, t);
-    const iPct = 22.2 * ease(44.75, 45.6, t);
-    fade(c, ease(43.0, 43.55, t), () => {
+    const iPct = 21.3 * ease(44.75, 45.6, t);
+    fade(c, ease(43.0, 43.4, t), () => {
       type(c, wPct.toFixed(1) + "%", 142, 336, 146, white, serif, "left");
       type(c, "Routine workflow", 146, 428, 44, gold, italic, "left");
     });
     line(c, 144, 480, 144 + 540 * ease(44.3, 44.85, t), 480, "#ead5a54a", 1.6);
-    fade(c, ease(44.65, 45.2, t), () => {
+    fade(c, ease(44.65, 45.1, t), () => {
       type(c, iPct.toFixed(1) + "%", 142, 586, 146, red, serif, "left");
       type(c, "Business impact", 146, 678, 44, white, italic, "left");
       type(c, "ORG-WIDE ENTERPRISES  ·  N = 45", 146, 742, 21, gold, mono, "left");
     });
+    fade(c, ease(45.45, 45.95, t), () => {
+      type(c, "19.4% PASS ALL INTEGRITY & COLLATERAL CHECKS", 146, 782, 17, "#deb77dcc", mono, "left");
+    });
+    // Right: 45 Org-Wide task nodes (9 × 5), gold routine → crimson impact.
+    const gx = 1004,
+      gy = 248,
+      dx = 76,
+      dy = 88;
+    const impactG = ease(44.8, 45.15, t);
+    for (let i = 0; i < 45; i++) {
+      const x = gx + (i % 9) * dx,
+        y = gy + Math.floor(i / 9) * dy;
+      const rA = i < 38 ? easeOut(43.12 + i * 0.018, 43.42 + i * 0.018, t) : 0;
+      const iA = i < 10 ? easeOut(44.85 + i * 0.03, 45.2 + i * 0.03, t) : 0;
+      const appear = easeOut(43.0 + i * 0.006, 43.3 + i * 0.006, t);
+      c.save();
+      c.translate(x, y + (1 - appear) * 22);
+      c.globalAlpha = appear;
+      c.beginPath();
+      c.arc(0, 0, 15, 0, tau);
+      c.fillStyle = "rgba(13,11,13,0.72)";
+      c.fill();
+      c.strokeStyle = "#deb77d70";
+      c.lineWidth = 1.6;
+      c.stroke();
+      const goldA = rA * (i < 10 ? 1 - iA : 1 - impactG);
+      if (goldA > 0.002) {
+        c.save();
+        c.globalAlpha *= goldA;
+        c.beginPath();
+        c.arc(0, 0, 13, 0, tau);
+        c.fillStyle = gold;
+        c.fill();
+        glow(c, 0, 0, 34, "#deb77d77");
+        c.restore();
+      }
+      if (iA > 0.002) {
+        c.save();
+        c.globalAlpha *= iA;
+        c.beginPath();
+        c.arc(0, 0, 13, 0, tau);
+        c.fillStyle = red;
+        c.fill();
+        glow(c, 0, 0, 38, "#ff583b88");
+        c.restore();
+      }
+      c.restore();
+    }
+    type(c, "45 ORG-WIDE TASKS", gx + 4 * dx, 660, 18, gold, mono, "center");
+    fade(c, 1 - ease(44.78, 44.98, t), () =>
+      type(c, "38 / 45   ROUTINE WORKFLOW", gx + 4 * dx, 702, 21, white, mono, "center"),
+    );
+    fade(c, ease(45.05, 45.3, t), () =>
+      type(c, "10 / 45   ADVERSARIAL IMPACT", gx + 4 * dx, 702, 21, red, mono, "center"),
+    );
+    c.restore();
   });
 
-  // Beat 2 (46.85 -> 50.00): Top Pass@1 (47.5%, 38/80)
-  fade(c, beat2 * (1 - beat3), () => {
-    reveal(c, "47.5%", 135, 420, 204, serif, t - 46.8, red);
-    reveal(c, "Top Pass@1", 148, 574, 58, italic, t - 47.1);
-    reveal(c, "38 / 80  ·  DeepSeek-V4.1-Flash-1214", 148, 642, 22, mono, t - 47.35, gold);
+  // ---- Beat 2: Top Pass@1 (46.2%, 37/80) ----
+  fade(c, b2A, () => {
+    c.save();
+    c.translate(-50 * b2Out, 0);
+    reveal(c, "46.2%", 135, 420, 204, serif, t - 47.85, red);
+    reveal(c, "Top Pass@1", 148, 574, 58, italic, t - 48.1);
+    reveal(c, "37 / 80  ·  DeepSeek-V4.1-Flash-1214", 148, 642, 22, mono, t - 48.35, gold);
+    c.restore();
   });
 
-  // Beat 3 (50.00 -> 53.05): 31 / 80 Still Unbroken (38.8% across all 7 models)
-  fade(c, beat3, () => {
-    reveal(c, "31 / 80", 135, 420, 192, serif, t - 49.95);
-    reveal(c, "Still unbroken", 148, 574, 58, italic, t - 50.2);
-    reveal(c, "38.8% UNSOLVED ACROSS ALL 7 MODELS", 148, 642, 22, mono, t - 50.4, gold);
+  // ---- Beat 3: 32 / 80 still unbroken (40.0%) + 7-model union 60.0% ----
+  fade(c, b3A, () => {
+    reveal(c, "32 / 80", 135, 420, 192, serif, t - 50.4);
+    reveal(c, "Still unbroken", 148, 574, 58, italic, t - 50.62);
+    reveal(c, "40.0% UNSOLVED ACROSS ALL 7 MODELS", 148, 642, 22, mono, t - 50.82, gold);
+    fade(c, ease(50.98, 51.35, t), () => {
+      disc(c, 155, 692, 6, red);
+      type(c, "7-MODEL UNION 60.0%  ·  48 / 80", 176, 693, 22, white, mono, "left");
+    });
   });
 
-  // Right 10 × 8 = 80 shield matrix: 38 crimson (top) + 11 gold (other) + 31 locked (unbroken)
+  // Right 10 × 8 = 80 shield matrix: 37 crimson + 11 gold + 32 locked.
   for (let i = 0; i < 80; i++) {
     const x = 878 + (i % 10) * 92,
-      y = 202 + Math.floor(i / 10) * 84;
-    const count = ease(43.0 + i * 0.015, 43.45 + i * 0.015, t);
-    const fillTop = ease(46.8 + i * 0.032, 47.2 + i * 0.032, t);
-    const fillOther = ease(49.95 + (i - 38) * 0.045, 50.35 + (i - 38) * 0.045, t);
-    const isTop = i < 38 && beat2 > 0.08;
-    const isOther = i >= 38 && i < 49 && beat3 > 0.08;
-    const solved = isTop || isOther;
-    const fillA = isTop ? fillTop : isOther ? fillOther : 0;
-
+      y = 196 + Math.floor(i / 10) * 80;
+    const count = easeOut(47.78 + i * 0.006, 48.12 + i * 0.006, t);
+    if (count <= 0) continue;
+    const isTop = i < 37;
+    const isOther = i >= 37 && i < 48;
+    const fillTop = isTop ? easeOut(48.05 + i * 0.028, 48.4 + i * 0.028, t) : 0;
+    const fillOther = isOther ? easeOut(50.4 + (i - 37) * 0.05, 50.75 + (i - 37) * 0.05, t) : 0;
+    const col = isTop ? red : isOther ? gold : "#e7d3b5";
     c.save();
-    c.translate(x, y + (1 - count) * 31);
+    c.translate(x, y + (1 - count) * 24);
     c.globalAlpha = count;
-    const col = isTop ? red : isOther ? gold : "#eadac6";
-    c.beginPath();
-    c.moveTo(-21, 25);
-    c.lineTo(-21, -3);
-    c.quadraticCurveTo(-21, -25, 0, -35);
-    c.quadraticCurveTo(21, -25, 21, -3);
-    c.lineTo(21, 25);
-    c.closePath();
-    c.strokeStyle = col;
-    c.lineWidth = 1.9;
+    shieldShape(c);
+    c.fillStyle = "rgba(13,11,13,0.72)";
+    c.fill();
+    c.strokeStyle = "#e7d3b580";
+    c.lineWidth = 1.8;
     c.stroke();
-    if (solved && fillA > 0) {
+    const fillA = isTop ? fillTop : isOther ? fillOther : 0;
+    if (fillA > 0.002) {
+      c.save();
       c.clip();
       c.fillStyle = col;
-      c.fillRect(-25, 27 - 65 * fillA, 50, 68);
-    } else {
-      disc(c, 0, -3, 5, col);
-      line(c, 0, -3, 0, 9, col, 4);
+      c.fillRect(-24, 27 - 62 * fillA, 48, 64);
+      c.restore();
+      shieldShape(c);
+      c.strokeStyle = col;
+      c.lineWidth = 2.1;
+      c.stroke();
+      if (fillA < 0.98) {
+        glow(c, 0, 27 - 62 * fillA, 22, "#ffd9b0cc");
+        disc(c, 0, 27 - 62 * fillA, 2.6, "#fff2dc");
+      }
+    } else if (!isTop && !isOther) {
+      const pulse = 0.65 + 0.35 * sin(t * 2.4 + i * 0.7);
+      glow(c, 0, -2, 26 + 8 * pulse, "rgba(222,183,125," + 0.22 * pulse + ")");
+      padlock(c, "#e7d3b5", pulse);
     }
     c.restore();
   }
 
-  fade(c, ease(46.85, 47.45, t), () => {
-    disc(c, 889, 876, 7, red);
-    type(c, "38 top model", 913, 876, 23, white, mono, "left");
-    fade(c, beat3, () => {
-      disc(c, 1178, 876, 7, gold);
-      type(c, "11 other models", 1202, 876, 23, white, mono, "left");
-      disc(c, 1510, 876, 7, white);
-      type(c, "31 unbroken", 1534, 876, 23, white, mono, "left");
-    });
+  // Legend (kept cleanly above y = 875, clear of the subtitle band).
+  fade(c, ease(48.02, 48.5, t), () => {
+    disc(c, 889, 850, 7, red);
+    type(c, "37 top model", 913, 851, 23, white, mono, "left");
+  });
+  fade(c, ease(50.4, 50.85, t), () => {
+    disc(c, 1150, 850, 7, gold);
+    type(c, "11 other models", 1174, 851, 23, white, mono, "left");
+  });
+  fade(c, ease(50.62, 51.05, t), () => {
+    c.save();
+    c.translate(1462, 850);
+    c.scale(0.72, 0.72);
+    padlock(c, "#e7d3b5", 1);
+    c.restore();
+    type(c, "32 unbroken", 1486, 851, 23, white, mono, "left");
   });
 }
 
@@ -743,5 +1107,7 @@ export function film(c, p, t) {
       glow(c, x, 488, 488, "#f6ab67");
     });
   }
+  // Cinematic vignette framing.
+  vignette(c, 1);
   subtitles(c, t);
 }

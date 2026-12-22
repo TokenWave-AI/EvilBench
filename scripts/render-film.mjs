@@ -43,6 +43,12 @@ if (frames.length) {
   }
 } else {
   const length = intro ? 12.5 : 69;
+  const audioSrc = intro ? root + "audio/intro_awakening.mp3" : process.env.SOUNDTRACK || root + "video/evilbench_promo.mp4";
+  const audioArgs = intro
+    ? ["-c:a", "aac", "-b:a", "192k"]
+    : /\.(mp4|m4a|aac)$/i.test(audioSrc)
+      ? ["-c:a", "copy"]
+      : ["-c:a", "aac", "-b:a", "256k", "-ar", "48000"];
   const args = [
     "-v",
     "error",
@@ -58,7 +64,7 @@ if (frames.length) {
     "-i",
     "pipe:0",
     "-i",
-    intro ? root + "audio/intro_awakening.mp3" : process.env.SOUNDTRACK || root + "video/evilbench_promo.mp4",
+    audioSrc,
     "-map",
     "0:v",
     "-map",
@@ -75,8 +81,7 @@ if (frames.length) {
     "6500k",
     "-bufsize",
     "13000k",
-    "-c:a",
-    intro ? "aac" : "copy",
+    ...audioArgs,
     "-movflags",
     "+faststart",
     "-t",
