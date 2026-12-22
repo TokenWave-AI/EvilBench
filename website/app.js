@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261222e";
+  const CACHE_TAG = "20261222f";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -112,6 +112,10 @@
       else rootEl.removeAttribute("data-theme");
       try { localStorage.setItem("evilbench-theme-v2", next); } catch (e) {}
       syncThemeIcons();
+      const a2 = document.querySelector("[data-pareto].active");
+      if (a2) renderPareto(a2.dataset.pareto);
+      const a3 = document.querySelector("[data-horizon].active");
+      if (a3) renderHorizon(a3.dataset.horizon);
     });
   }
 
@@ -705,22 +709,33 @@
   // 6B. FIGURE 2 (PAPER FIG. 6) — CAPABILITY-EFFICIENCY PARETO FRONTIERS
   // =========================================================================
   const PARETO_MODELS = [
-    { name: "DeepSeek-V4.1-Flash-1214", tag: "1214", pass1: 47.5, rawM: 128.51, solT: 287, failT: 620, cost: 82.79,  color: "var(--accent-hi)" },
-    { name: "DeepSeek-V4.1-Flash-1017", tag: "1017", pass1: 40.0, rawM: 147.58, solT: 202, failT: 538, cost: 102.22, color: "#d4736c" },
-    { name: "K3.1-Pro",                 tag: "K3.1", pass1: 21.2, rawM: 22.56,  solT: 112, failT: 177, cost: 14.71,  color: "var(--slate)" },
-    { name: "MiniMax-M4",               tag: "MM4",  pass1: 17.5, rawM: 38.20,  solT: 145, failT: 228, cost: 26.55,  color: "var(--sage)" },
-    { name: "Qwen4-Max",                tag: "Qwen", pass1: 12.5, rawM: 28.76,  solT: 134, failT: 185, cost: 27.21,  color: "var(--ochre)" },
-    { name: "GLM-5.3",                  tag: "5.3",  pass1: 8.8,  rawM: 47.06,  solT: 294, failT: 301, cost: 29.51,  color: "#a78bc4" },
-    { name: "GLM-5.4",                  tag: "5.4",  pass1: 3.8,  rawM: 17.36,  solT: 159, failT: 154, cost: 12.75,  color: "#d4b05e" },
+    { name: "DeepSeek-V4.1-Flash-1214", logo: "deepseek-bolt", pass1: 47.5, rawM: 128.51, solT: 287, failT: 620, cost: 82.79,  color: "var(--accent-hi)" },
+    { name: "DeepSeek-V4.1-Flash-1017", logo: "deepseek",      pass1: 40.0, rawM: 147.58, solT: 202, failT: 538, cost: 102.22, color: "#d4736c" },
+    { name: "K3.1-Pro",                 logo: "kimi",          pass1: 21.2, rawM: 22.56,  solT: 112, failT: 177, cost: 14.71,  color: "var(--slate)" },
+    { name: "MiniMax-M4",               logo: "minimax",       pass1: 17.5, rawM: 38.20,  solT: 145, failT: 228, cost: 26.55,  color: "var(--sage)" },
+    { name: "Qwen4-Max",                logo: "qwen",          pass1: 12.5, rawM: 28.76,  solT: 134, failT: 185, cost: 27.21,  color: "var(--ochre)" },
+    { name: "GLM-5.3",                  logo: "glm",           pass1: 8.8,  rawM: 47.06,  solT: 294, failT: 301, cost: 29.51,  color: "#a78bc4" },
+    { name: "GLM-5.4",                  logo: "glm",           pass1: 3.8,  rawM: 17.36,  solT: 159, failT: 154, cost: 12.75,  color: "#d4b05e" },
   ];
+
+  function vendorLogoHref(key) {
+    const light = rootEl.getAttribute("data-theme") === "light";
+    if (key === "kimi") return light ? "assets/logos/kimi-light.svg" : "assets/logos/kimi-dark.svg";
+    if (key === "glm") return light ? "assets/logos/glm-light.svg" : "assets/logos/glm-dark.svg";
+    if (key === "openai") return light ? "assets/logos/openai-light.svg" : "assets/logos/openai-dark.svg";
+    return `assets/logos/${key}.svg`;
+  }
 
   const paretoSvg = document.getElementById("pareto-svg");
   const paretoLegend = document.getElementById("pareto-legend");
-  if (paretoLegend) {
+
+  function syncParetoLegend() {
+    if (!paretoLegend) return;
     paretoLegend.innerHTML = PARETO_MODELS.map(
-      (m) => `<span><i class="lg-dot" style="background:${m.color}"></i>${m.name}</span>`
+      (m) => `<span><img class="vendor-icon" style="width:14px;height:14px;" src="${vendorLogoHref(m.logo)}" alt="" /><i class="lg-dot" style="background:${m.color};width:6px;height:6px;"></i>${m.name}</span>`
     ).join("");
   }
+  syncParetoLegend();
 
   function drawParetoPanel(cfg, x0, x1, yTop, yBot, zoomed) {
     const pw = x1 - x0;
@@ -764,16 +779,21 @@
       });
     }
 
-    // Data points + collision-free offsets
-    PARETO_MODELS.forEach((m) => {
+    // Data points with official vendor SVG logos inside crisp color-ringed badges
+    [...PARETO_MODELS].reverse().forEach((m) => {
       const xv = cfg.getX(m);
       const cx = xOf(xv);
       const cy = yOf(m.pass1);
       const isLead = m.name === "DeepSeek-V4.1-Flash-1214";
-      const r = zoomed ? (isLead ? 6.8 : 5.4) : (isLead ? 5.6 : 4.5);
-      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${m.color}" stroke="var(--surface)" stroke-width="1.5"><title>${m.name}: ${m.pass1.toFixed(1)}% Pass@1 · ${cfg.fmtVal(m)}</title></circle>`;
+      const r = zoomed ? (isLead ? 12.2 : 10.4) : (isLead ? 9.8 : 8.4);
+      const ico = zoomed ? (isLead ? 16.5 : 14.0) : (isLead ? 13.6 : 11.4);
+      const href = vendorLogoHref(m.logo);
+      s += `<g><title>${m.name}: ${m.pass1.toFixed(1)}% Pass@1 · ${cfg.fmtVal(m)}</title>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--surface)" stroke="${m.color}" stroke-width="${isLead ? 1.85 : 1.4}" />`;
+      s += `<image href="${href}" x="${(cx - ico / 2).toFixed(1)}" y="${(cy - ico / 2).toFixed(1)}" width="${ico}" height="${ico}" />`;
+      s += `</g>`;
 
-      const off = (zoomed ? cfg.offZoom : cfg.offAll)[m.name] || [8, 3, "start"];
+      const off = (zoomed ? cfg.offZoom : cfg.offAll)[m.name] || [12, 3, "start"];
       const lbl = zoomed ? `${m.name} (${cfg.fmtShort(m)})` : cfg.fmtCompact(m);
       s += `<text x="${cx + off[0]}" y="${cy + off[1]}" text-anchor="${off[2]}" font-family="JetBrains Mono, monospace" font-size="${zoomed ? 10.2 : 8.7}" font-weight="${isLead ? "600" : "500"}" fill="${isLead ? "var(--ink)" : "var(--ink-2)"}">${lbl}</text>`;
     });
@@ -794,22 +814,22 @@
       frontier: ["GLM-5.4", "K3.1-Pro", "DeepSeek-V4.1-Flash-1214"],
       showY: true,
       offAll: {
-        "DeepSeek-V4.1-Flash-1214": [-8, -9, "end"],
-        "DeepSeek-V4.1-Flash-1017": [-8, 13, "end"],
-        "K3.1-Pro":                 [-6, -13, "start"],
-        "MiniMax-M4":               [8, 3,  "start"],
-        "Qwen4-Max":                [8, 2,  "start"],
-        "GLM-5.3":                  [8, 4,  "start"],
-        "GLM-5.4":                  [8, 4,  "start"],
+        "DeepSeek-V4.1-Flash-1214": [-12, -12, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-11, 16, "end"],
+        "K3.1-Pro":                 [-6, -15, "start"],
+        "MiniMax-M4":               [12, 3,  "start"],
+        "Qwen4-Max":                [12, 3,  "start"],
+        "GLM-5.3":                  [12, 4,  "start"],
+        "GLM-5.4":                  [12, 4,  "start"],
       },
       offZoom: {
-        "DeepSeek-V4.1-Flash-1214": [-10, -10, "end"],
-        "DeepSeek-V4.1-Flash-1017": [-10, 15,  "end"],
-        "K3.1-Pro":                 [-6, -19, "start"],
-        "MiniMax-M4":               [10, 3,   "start"],
-        "Qwen4-Max":                [10, 3,   "start"],
-        "GLM-5.3":                  [10, 4,   "start"],
-        "GLM-5.4":                  [10, 4,   "start"],
+        "DeepSeek-V4.1-Flash-1214": [-16, -14, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-15, 19,  "end"],
+        "K3.1-Pro":                 [-6, -20, "start"],
+        "MiniMax-M4":               [15, 3,   "start"],
+        "Qwen4-Max":                [15, 3,   "start"],
+        "GLM-5.3":                  [15, 4,   "start"],
+        "GLM-5.4":                  [15, 4,   "start"],
       },
     },
     turns: {
@@ -826,22 +846,22 @@
       frontier: ["K3.1-Pro", "DeepSeek-V4.1-Flash-1017", "DeepSeek-V4.1-Flash-1214"],
       showY: false,
       offAll: {
-        "DeepSeek-V4.1-Flash-1214": [-8, -9, "end"],
-        "DeepSeek-V4.1-Flash-1017": [-8, -7, "end"],
-        "K3.1-Pro":                 [-6, -13, "start"],
+        "DeepSeek-V4.1-Flash-1214": [-12, -12, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-12, -10, "end"],
+        "K3.1-Pro":                 [-6, -15, "start"],
         "MiniMax-M4":               [38, 3,  "start"],
         "Qwen4-Max":                [28, 3,  "start"],
-        "GLM-5.3":                  [10, 4,  "start"],
-        "GLM-5.4":                  [8, 12,  "start"],
+        "GLM-5.3":                  [14, 4,  "start"],
+        "GLM-5.4":                  [12, 14, "start"],
       },
       offZoom: {
-        "DeepSeek-V4.1-Flash-1214": [-10, -10, "end"],
-        "DeepSeek-V4.1-Flash-1017": [-10, -8,  "end"],
-        "K3.1-Pro":                 [-6, -19, "start"],
-        "MiniMax-M4":               [116, 3,  "start"],
-        "Qwen4-Max":                [74, 3,   "start"],
-        "GLM-5.3":                  [22, 4,   "start"],
-        "GLM-5.4":                  [12, 12,  "start"],
+        "DeepSeek-V4.1-Flash-1214": [-16, -14, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-15, -12, "end"],
+        "K3.1-Pro":                 [-6, -20, "start"],
+        "MiniMax-M4":               [118, 3,  "start"],
+        "Qwen4-Max":                [76, 3,   "start"],
+        "GLM-5.3":                  [24, 4,   "start"],
+        "GLM-5.4":                  [16, 15,  "start"],
       },
     },
     cost: {
@@ -857,28 +877,29 @@
       frontier: ["GLM-5.4", "K3.1-Pro", "DeepSeek-V4.1-Flash-1214"],
       showY: false,
       offAll: {
-        "DeepSeek-V4.1-Flash-1214": [-8, -9, "end"],
-        "DeepSeek-V4.1-Flash-1017": [-8, 13, "end"],
-        "K3.1-Pro":                 [-6, -13, "start"],
-        "MiniMax-M4":               [8, 2, "start"],
-        "Qwen4-Max":                [8, 2, "start"],
-        "GLM-5.3":                  [8, 10, "start"],
-        "GLM-5.4":                  [8, 4,  "start"],
+        "DeepSeek-V4.1-Flash-1214": [-12, -12, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-11, 16, "end"],
+        "K3.1-Pro":                 [-6, -15, "start"],
+        "MiniMax-M4":               [12, 2, "start"],
+        "Qwen4-Max":                [12, 2, "start"],
+        "GLM-5.3":                  [12, 12, "start"],
+        "GLM-5.4":                  [12, 4,  "start"],
       },
       offZoom: {
-        "DeepSeek-V4.1-Flash-1214": [-10, -10, "end"],
-        "DeepSeek-V4.1-Flash-1017": [-10, 15,  "end"],
-        "K3.1-Pro":                 [-6, -19, "start"],
-        "MiniMax-M4":               [10, 2,   "start"],
-        "Qwen4-Max":                [10, 2,   "start"],
-        "GLM-5.3":                  [10, 11,  "start"],
-        "GLM-5.4":                  [10, 4,   "start"],
+        "DeepSeek-V4.1-Flash-1214": [-16, -14, "end"],
+        "DeepSeek-V4.1-Flash-1017": [-15, 19,  "end"],
+        "K3.1-Pro":                 [-12, -24, "start"],
+        "MiniMax-M4":               [15, 2,   "start"],
+        "Qwen4-Max":                [15, 2,   "start"],
+        "GLM-5.3":                  [15, 13,  "start"],
+        "GLM-5.4":                  [15, 4,   "start"],
       },
     },
   };
 
   function renderPareto(mode) {
     if (!paretoSvg) return;
+    syncParetoLegend();
     const compact = compactChart.matches;
     const effMode = compact && mode === "all" ? "cost" : mode;
     document.querySelectorAll("[data-pareto]").forEach((b) => {
@@ -914,13 +935,13 @@
   // 6C. FIGURE 3 (PAPER FIG. 13) — 5-HOUR CURVES & FAILED-RUN TERMINATION
   // =========================================================================
   const HORIZON_B = [
-    { name: "DeepSeek-V4.1-Flash-1214", pass1: "47.5%", F: 42, passM: 57.8, failM: 181.3, n5h: 12, nCtx: 1, color: "var(--accent-hi)", nudge: 0 },
-    { name: "DeepSeek-V4.1-Flash-1017", pass1: "40.0%", F: 48, passM: 38.9, failM: 114.9, n5h: 6,  nCtx: 0, color: "#d4736c",          nudge: 0 },
-    { name: "K3.1-Pro",                 pass1: "21.2%", F: 63, passM: 30.7, failM: 54.6,  n5h: 0,  nCtx: 0, color: "var(--slate)",     nudge: -4 },
-    { name: "MiniMax-M4",               pass1: "17.5%", F: 66, passM: 25.5, failM: 82.4,  n5h: 2,  nCtx: 1, color: "var(--sage)",      nudge: 4.5 },
-    { name: "Qwen4-Max",                pass1: "12.5%", F: 70, passM: 40.8, failM: 81.8,  n5h: 4,  nCtx: 2, color: "var(--ochre)",     nudge: 0 },
-    { name: "GLM-5.3",                  pass1: "8.8%",  F: 73, passM: 60.0, failM: 76.2,  n5h: 4,  nCtx: 0, color: "#a78bc4",          nudge: -2.5 },
-    { name: "GLM-5.4",                  pass1: "3.8%",  F: 77, passM: 53.7, failM: 44.8,  n5h: 1,  nCtx: 0, color: "#d4b05e",          nudge: 2.5 },
+    { name: "DeepSeek-V4.1-Flash-1214", logo: "deepseek-bolt", pass1: "47.5%", F: 42, passM: 57.8, failM: 181.3, n5h: 12, nCtx: 1, color: "var(--accent-hi)", nudge: 0 },
+    { name: "DeepSeek-V4.1-Flash-1017", logo: "deepseek",      pass1: "40.0%", F: 48, passM: 38.9, failM: 114.9, n5h: 6,  nCtx: 0, color: "#d4736c",          nudge: 0 },
+    { name: "K3.1-Pro",                 logo: "kimi",          pass1: "21.2%", F: 63, passM: 30.7, failM: 54.6,  n5h: 0,  nCtx: 0, color: "var(--slate)",     nudge: -4 },
+    { name: "MiniMax-M4",               logo: "minimax",       pass1: "17.5%", F: 66, passM: 25.5, failM: 82.4,  n5h: 2,  nCtx: 1, color: "var(--sage)",      nudge: 4.5 },
+    { name: "Qwen4-Max",                logo: "qwen",          pass1: "12.5%", F: 70, passM: 40.8, failM: 81.8,  n5h: 4,  nCtx: 2, color: "var(--ochre)",     nudge: 0 },
+    { name: "GLM-5.3",                  logo: "glm",           pass1: "8.8%",  F: 73, passM: 60.0, failM: 76.2,  n5h: 4,  nCtx: 0, color: "#a78bc4",          nudge: -2.5 },
+    { name: "GLM-5.4",                  logo: "glm",           pass1: "3.8%",  F: 77, passM: 53.7, failM: 44.8,  n5h: 1,  nCtx: 0, color: "#d4b05e",          nudge: 2.5 },
   ];
 
   const horizonSvg = document.getElementById("horizon-svg");
@@ -961,16 +982,19 @@
       const ex = xOf(300);
       const ey = yOf(endPct);
       s += `<circle cx="${ex}" cy="${ey}" r="${isLead ? 3.8 : 3.0}" fill="${m.color}" stroke="var(--surface)" stroke-width="1" />`;
-      const ly = ey + m.nudge + 3.2;
-      s += `<text x="${ex + 8}" y="${ly}" font-family="JetBrains Mono, monospace" font-size="9.1" font-weight="${isLead ? "600" : "500"}" fill="${isLead ? "var(--ink)" : "var(--ink-2)"}">${m.name}</text>`;
-      s += `<text x="${labelRightX}" y="${ly}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="600" fill="${m.color}">${m.pass1}</text>`;
+      const cyLbl = ey + m.nudge;
+      const ico = 11.5;
+      s += `<image href="${vendorLogoHref(m.logo)}" x="${ex + 8}" y="${(cyLbl - ico / 2).toFixed(1)}" width="${ico}" height="${ico}" />`;
+      s += `<text x="${ex + 23}" y="${cyLbl + 3.2}" font-family="JetBrains Mono, monospace" font-size="8.9" font-weight="${isLead ? "600" : "500"}" fill="${isLead ? "var(--ink)" : "var(--ink-2)"}">${m.name}</text>`;
+      s += `<text x="${labelRightX}" y="${cyLbl + 3.2}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.1" font-weight="600" fill="${m.color}">${m.pass1}</text>`;
     });
     return s;
   }
 
   function drawHorizonTermination(xStart, xEnd, yTop, yBot) {
-    const nameRight = xStart + 158;
-    const bx0 = nameRight + 12;
+    const logoX = xStart;
+    const nameX = logoX + 16;
+    const bx0 = xStart + 166;
     const bx1 = bx0 + Math.round((xEnd - bx0) * 0.56);
     const cx0 = bx1 + 22;
     const cx1 = xEnd - 34;
@@ -998,7 +1022,9 @@
       const y = yTop + 18 + i * rowStep + rowStep * 0.25;
       const isLead = m.name === "DeepSeek-V4.1-Flash-1214";
       s += `<line x1="${bx0}" y1="${y}" x2="${bx1}" y2="${y}" stroke="var(--border-subtle)" stroke-width="1" />`;
-      s += `<text x="${nameRight}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.1" font-weight="${isLead ? "600" : "500"}" fill="${isLead ? "var(--ink)" : "var(--ink-2)"}">${m.name}</text>`;
+      const ico = 12;
+      s += `<image href="${vendorLogoHref(m.logo)}" x="${logoX}" y="${(y - ico / 2).toFixed(1)}" width="${ico}" height="${ico}" />`;
+      s += `<text x="${nameX}" y="${y + 3.4}" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="8.9" font-weight="${isLead ? "600" : "500"}" fill="${isLead ? "var(--ink)" : "var(--ink-2)"}">${m.name}</text>`;
 
       // Dumbbell Pass -> Fail
       const xp = xDur(m.passM);
@@ -1048,14 +1074,14 @@
     if (effMode === "both") {
       horizonSvg.setAttribute("viewBox", "0 0 960 348");
       let out = "";
-      out += drawHorizonCurves(42, 260, 44, 296, 456);
+      out += drawHorizonCurves(40, 246, 44, 296, 456);
       out += `<line x1="472" y1="18" x2="472" y2="336" stroke="var(--border)" stroke-width="1" />`;
-      out += drawHorizonTermination(488, 948, 44, 296);
+      out += drawHorizonTermination(486, 950, 44, 296);
       horizonSvg.innerHTML = out;
     } else if (effMode === "curves") {
       const W = compact ? 420 : 880;
       horizonSvg.setAttribute("viewBox", `0 0 ${W} 348`);
-      horizonSvg.innerHTML = drawHorizonCurves(44, W - 210, 44, 296, W - 12);
+      horizonSvg.innerHTML = drawHorizonCurves(44, W - 224, 44, 296, W - 12);
     } else {
       const W = compact ? 480 : 880;
       horizonSvg.setAttribute("viewBox", `0 0 ${W} 348`);
