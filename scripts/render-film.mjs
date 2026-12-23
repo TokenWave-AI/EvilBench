@@ -7,6 +7,7 @@ import { opening, plates } from "./scene.mjs";
 const root = fileURLToPath(new URL("../website/assets/", import.meta.url));
 const [mode = "intro", out = "intro.mp4", ...frames] = process.argv.slice(2);
 const intro = mode.startsWith("intro");
+const xCut = mode === "x-launch";
 const fps = 30,
   h = mode === "intro-tall" ? 1920 : 1080,
   w = h === 1920 ? 1080 : 1920;
@@ -35,7 +36,7 @@ await Promise.all(
 );
 const canvas = createCanvas(w, h),
   c = canvas.getContext("2d");
-const render = intro ? opening : (await import("./film.mjs")).film;
+const render = intro ? opening : xCut ? (await import("./film-x.mjs")).filmX : (await import("./film.mjs")).film;
 function frame(t) {
   c.save();
   render(c, art, t, w, h);
@@ -47,8 +48,12 @@ if (frames.length) {
     writeFileSync(out + f + ".jpg", canvas.toBuffer("image/jpeg", 93));
   }
 } else {
-  const length = intro ? 12.5 : 107.5;
-  const audioSrc = intro ? root + "audio/intro_awakening.mp3" : process.env.SOUNDTRACK || root + "video/evilbench_promo.mp4";
+  const length = intro ? 12.5 : xCut ? 24.0 : 107.5;
+  const audioSrc = intro
+    ? root + "audio/intro_awakening.mp3"
+    : xCut
+      ? process.env.SOUNDTRACK || "/tmp/evilbench_x_soundtrack.wav"
+      : process.env.SOUNDTRACK || root + "video/evilbench_promo.mp4";
   const audioArgs = intro
     ? ["-c:a", "aac", "-b:a", "192k"]
     : /\.(mp4|m4a|aac)$/i.test(audioSrc)
