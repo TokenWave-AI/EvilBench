@@ -48,7 +48,7 @@ if (frames.length) {
     writeFileSync(out + f + ".jpg", canvas.toBuffer("image/jpeg", 93));
   }
 } else {
-  const length = intro ? 12.5 : xCut ? 24.0 : 107.5;
+  const length = intro ? 12.5 : xCut ? 25.0 : 107.5;
   const audioSrc = intro
     ? root + "audio/intro_awakening.mp3"
     : xCut

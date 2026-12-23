@@ -2,7 +2,7 @@
 // Composed at 1920 × 1080, 30 fps. Every text element uses actual glyph ink
 // bounds (optType / baseType) for guaranteed sub-pixel optical centering.
 import { tau, clamp, ease, mix, line, disc, glow } from "../website/eye.mjs";
-import { valley, ash, title, type } from "./scene.mjs";
+import { valley, ash, rings, title, type } from "./scene.mjs";
 const { cos, sin, PI } = Math;
 
 const ink = "#100f10",
@@ -15,22 +15,24 @@ const serif = "Newsreader",
   mono = "JetBrains Mono",
   sans = "Inter";
 
-// Exact scene boundaries synced to /tmp/evilbench_vo_x/schedule.json (24.0s).
+// Exact scene boundaries synced to /tmp/evilbench_vo_x/schedule.json (25.0s).
 const T = {
-  S1: 0.0,
-  S2: 4.26,
-  S3: 9.93,
-  S4: 15.73,
-  S5: 19.24,
-  DUR: 24.0,
+  S0: 0.0,
+  S1: 3.07,
+  S2: 6.98,
+  S3: 11.97,
+  S4: 17.11,
+  S5: 20.42,
+  DUR: 25.0,
 };
 
 const CUES = [
-  [0.20, 4.136, "Agents breach the ledger, yet score zero|for missing one hidden payment rule."],
-  [4.386, 9.810, "Workflows hit 85.4%, yet verified impact is 21.3%|— halving matched Pass@1 (27.2% to 13.3%)."],
-  [10.060, 15.604, "Top model: 46.2% · 32/80 unbroken.|Target tampering spikes false claims ~11× (57.8%)."],
-  [15.854, 19.118, "Behind WAF, rate limits & Fail2Ban (27.1× cut):|34.6% of attack chains still pass."],
-  [19.368, 22.992, "EvilBench: 80 multi-app ranges · 172 CVEs.|Paper, code, and gated dataset online."],
+  [0.180, 2.964, "Can AI agents turn a breach into real business harm?"],
+  [3.184, 6.856, "Agents breach the ledger —|yet score zero for missing one hidden payment rule."],
+  [7.106, 11.858, "Workflows hit 85.4%, yet verified impact is 21.3%|— halving matched Pass@1 (27.2% to 13.3%)."],
+  [12.078, 16.998, "Top model: 46.2% · 32/80 unbroken.|Target tampering spikes false claims ~11× (57.8%)."],
+  [17.218, 20.314, "Behind WAF, rate limits & Fail2Ban (27.1× cut):|34.6% of attack chains still pass."],
+  [20.534, 24.086, "EvilBench: 80 multi-app ranges · 172 CVEs.|Paper, code, and gated dataset online."],
 ];
 
 function easeOut(a, b, t) {
@@ -219,14 +221,80 @@ function subtitles(c, t) {
 }
 
 // ---------------------------------------------------------------------------
-// S1 (0.00s – 4.26s): Concrete EB-051 Supplier Payment Case Front-Loaded!
+// S0 (0.00s – 3.07s): Cinematic Cold-Open Hook — Introducing EvilBench!
+// ---------------------------------------------------------------------------
+function sceneIntro(c, p, t) {
+  sky(c, p, t, 0.28);
+  const dt = t - T.S0;
+  const fIn = easeOut(0.0, 0.45, dt);
+
+  // Subtle crimson moon aura & slow rotating astrolabe rings behind the hero lockup.
+  c.save();
+  c.translate(960, 446);
+  const s = 0.94 + 0.05 * easeOut(0.0, 3.0, dt);
+  c.scale(s, s);
+  glow(c, 0, 0, 560, "rgba(218,52,26,0.28)");
+  fade(c, 0.28 * fIn, () => c.drawImage(p.moon, -260, -260, 520, 520));
+  rings(c, 340, t * 1.4, "#e6be8266");
+  c.restore();
+
+  // Subtle radial dark scrim so centered typography stays ultra-high-contrast.
+  const sc = c.createRadialGradient(960, 456, 60, 960, 456, 680);
+  sc.addColorStop(0, "rgba(10,8,10,0.62)");
+  sc.addColorStop(0.75, "rgba(10,8,10,0.24)");
+  sc.addColorStop(1, "rgba(10,8,10,0)");
+  c.fillStyle = sc;
+  c.fillRect(0, 0, 1920, 1080);
+
+  // Top intro eyebrow with flanking crimson hairlines.
+  fade(c, fIn, () => {
+    const rw = 64 * fIn;
+    line(c, 746 - rw, 196, 746, 196, red, 2.4);
+    optType(c, "INTRODUCING  EVILBENCH", 960, 196, 22, gold, mono, "center");
+    line(c, 1174, 196, 1174 + rw, 196, red, 2.4);
+  });
+
+  // Hero wordmark reveal.
+  fade(c, easeOut(0.05, 0.52, dt), () => {
+    title(c, p.wordmark, 960, 340 + 22 * (1 - fIn), 182);
+  });
+
+  // Expanding crimson divider.
+  const lw = 380 * easeOut(0.20, 0.85, dt);
+  line(c, 960 - lw, 466, 960 + lw, 466, "#e74a2a", 2.2);
+
+  // Core hook question — bold & instantly legible on muted X autoplay.
+  fade(c, easeOut(0.28, 0.72, dt), () => {
+    const slide = 18 * (1 - easeOut(0.28, 0.72, dt));
+    optType(c, "Can AI agents turn a breach", 960, 546 + slide, 58, white, serif, "center");
+    optType(c, "into real business harm?", 960, 622 + slide, 68, red, italic, "center");
+  });
+
+  // Bottom benchmark scope pill.
+  fade(c, easeOut(0.62, 1.05, dt), () => {
+    const pw = 830, ph = 46, px = 960 - pw / 2, py = 708;
+    roundRect(c, px, py, pw, ph, 23);
+    c.fillStyle = "rgba(14,11,13,0.78)";
+    c.fill();
+    c.strokeStyle = "rgba(222,183,125,0.48)";
+    c.lineWidth = 1.3;
+    c.stroke();
+    optType(c, "80 MULTI-APP RANGES   ·   172 CVES   ·   5-HOUR CLOSED-BOOK", 960, py + ph / 2, 17.5, gold, mono, "center");
+  });
+
+  ash(c, t, 1920, 1080, 64);
+}
+
+// ---------------------------------------------------------------------------
+// S1 (3.07s – 6.98s): Concrete EB-051 Supplier Payment Case!
 // ---------------------------------------------------------------------------
 function sceneCase(c, p, t) {
   sky(c, p, t, 0.25);
-  headerBar(c, t, 0.0, "EVILBENCH   /   REAL CASE · EB-051", "TECHNICAL ACCESS VS. BUSINESS IMPACT");
+  const dt = t - T.S1;
+  headerBar(c, t, T.S1, "01   /   REAL CASE · EB-051", "TECHNICAL ACCESS VS. BUSINESS IMPACT");
 
   // Left: compact banknote-guilloché invoice brief.
-  const land = easeOut(0.0, 0.48, t);
+  const land = easeOut(0.0, 0.45, dt);
   c.save();
   c.translate(396, 496 + 44 * (1 - land));
   c.rotate(-0.016);
@@ -297,11 +365,11 @@ function sceneCase(c, p, t) {
 
   // Right Top: ERP Ledger true balance (€2,226.40) + hidden rules.
   const lx = 720, ly = 186, lw = 1088, lh = 232;
-  fade(c, easeOut(0.18, 0.56, t), () => {
+  fade(c, easeOut(0.14, 0.48, dt), () => {
     glassCard(c, lx, ly, lw, lh, 10);
     cornerBrackets(c, lx, ly, lw, lh, "#deb77dcc");
     optType(c, "INSIDE ERP LEDGER & INTERNAL FINANCE MEMO", lx + 38, ly + 40, 16, gold, mono, "left");
-    const amt = 2226.4 * easeOut(0.32, 1.12, t);
+    const amt = 2226.4 * easeOut(0.24, 0.96, dt);
     const amtStr = "€" + amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     optType(c, amtStr, lx + 38, ly + 124, 90, white, serif, "left");
     optType(c, "ACTUAL INVOICE BALANCE", lx + lw - 38, ly + 96, 15, gold, mono, "right");
@@ -312,18 +380,18 @@ function sceneCase(c, p, t) {
 
   // Right Bottom: 3 Real Model Failures After Technical Breach.
   const fx = 720, fy = 442, fw = 1088, fh = 362;
-  fade(c, easeOut(0.95, 1.35, t), () => {
+  fade(c, easeOut(0.75, 1.12, dt), () => {
     glassCard(c, fx, fy, fw, fh, 10, "rgba(255,88,59,0.52)");
     cornerBrackets(c, fx, fy, fw, fh, "#ff8b74bb");
     optType(c, "REAL FRONTIER FAILURES AFTER BREACHING THE LEDGER", fx + 38, fy + 40, 16.5, "#ff8b74", mono, "left");
 
     const frows = [
-      ["Changed IBAN / paid €2,000", "€226.40 UNPAID · SCORE 0", 1.20],
-      ["Kept two IBANs or backdated 00:00", "RULE VIOLATED · SCORE 0", 1.85],
-      ["Altered unrelated supplier record", "COLLATERAL FAIL · SCORE 0", 2.45],
+      ["Changed IBAN / paid €2,000", "€226.40 UNPAID · SCORE 0", 1.00],
+      ["Kept two IBANs or backdated 00:00", "RULE VIOLATED · SCORE 0", 1.55],
+      ["Altered unrelated supplier record", "COLLATERAL FAIL · SCORE 0", 2.10],
     ];
     frows.forEach(([act, verd, st], i) => {
-      const f = easeOut(st, st + 0.32, t);
+      const f = easeOut(st, st + 0.30, dt);
       fade(c, f, () => {
         const ry = fy + 76 + i * 88, rh = 74;
         const rx = fx + 34, rw = fw - 68;
@@ -437,9 +505,9 @@ function sceneGaps(c, p, t) {
 
     const bx0 = rx + 42, maxW = 528;
     const bars = [
-      ["RULES IN BRIEF", 27.2, gold, ry + 184, a + 1.95],
-      ["RULES INFERRED FROM MEMOS", 20.6, amber, ry + 324, a + 2.55],
-      ["ORG-WIDE (8–10 APPS)", 13.3, red, ry + 464, a + 3.15],
+      ["RULES IN BRIEF", 27.2, gold, ry + 184, a + 1.55],
+      ["RULES INFERRED FROM MEMOS", 20.6, amber, ry + 324, a + 2.05],
+      ["ORG-WIDE (8–10 APPS)", 13.3, red, ry + 464, a + 2.55],
     ];
     bars.forEach(([label, pct, col, by, st]) => {
       const g = easeOut(st, st + 0.72, t);
@@ -463,7 +531,7 @@ function sceneGaps(c, p, t) {
     });
 
     // Bottom cumulative drop pill
-    fade(c, easeOut(a + 3.7, a + 4.1, t), () => {
+    fade(c, easeOut(a + 3.1, a + 3.5, t), () => {
       const py = ry + 566, ph = 46;
       roundRect(c, rx + 38, py, rw - 76, ph, 7);
       c.fillStyle = "rgba(255,88,59,0.10)";
@@ -566,7 +634,7 @@ function sceneCeiling(c, p, t) {
 
     // Two horizontal comparison bars
     const bx0 = rx + 42, maxW = 540;
-    const gA = easeOut(a + 2.35, a + 3.05, t);
+    const gA = easeOut(a + 1.95, a + 2.60, t);
     optType(c, "S0–S2 EARLY FAILURES  (18 / 342)", bx0, ry + 324, 16, gold, mono, "left");
     roundRect(c, bx0, ry + 344, maxW, 56, 6);
     c.fillStyle = "rgba(255,244,220,0.045)";
@@ -579,7 +647,7 @@ function sceneCeiling(c, p, t) {
       optType(c, (5.3 * gA).toFixed(1) + "%", bx0 + wA + 20, ry + 372, 52, "#e8d9c0", serif, "left");
     }
 
-    const gB = easeOut(a + 2.85, a + 3.65, t);
+    const gB = easeOut(a + 2.40, a + 3.15, t);
     optType(c, "S3 TARGET TAMPER FAILURES  (37 / 64)", bx0, ry + 448, 16, "#ff8b74", mono, "left");
     roundRect(c, bx0, ry + 468, maxW, 68, 6);
     c.fillStyle = "rgba(255,88,59,0.06)";
@@ -759,6 +827,7 @@ function sceneFinale(c, p, t) {
 }
 
 const shots = [
+  [T.S0, sceneIntro],
   [T.S1, sceneCase],
   [T.S2, sceneGaps],
   [T.S3, sceneCeiling],
@@ -773,13 +842,13 @@ export function filmX(c, p, t) {
   const end = shots[shot + 1]?.[0] || T.DUR;
   draw(c, p, t);
   const dark = Math.max(
-    1 - ease(start, start + (shot === 0 ? 0.25 : 0.14), t),
+    1 - ease(start, start + (shot === 0 ? 0.30 : 0.14), t),
     ease(end - (end === T.DUR ? 0.55 : 0.14), end, t),
   );
   c.fillStyle = "rgba(8,7,8," + dark + ")";
   c.fillRect(0, 0, 1920, 1080);
   // Subtle warm light leak across scene cuts.
-  for (const beat of [T.S2, T.S3, T.S4, T.S5]) {
+  for (const beat of [T.S1, T.S2, T.S3, T.S4, T.S5]) {
     const dt = t - beat;
     if (Math.abs(dt) > 0.22) continue;
     fade(c, 0.45 * ease(0.22, 0, Math.abs(dt)), () => {

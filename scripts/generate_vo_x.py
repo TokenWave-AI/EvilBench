@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Generate the 24s X (Twitter) launch-cut voiceover clips with pure-English
+Generate the 25.0s X (Twitter) launch-cut voiceover clips with pure-English
 edge-tts (en-US-AndrewNeural) and lock an exact non-overlapping timeline.
+Includes a 2.8s cinematic cold-open hook introducing EvilBench before the case.
 """
 import json
 import os
@@ -17,42 +18,50 @@ VOICE = "en-US-AndrewNeural"
 # (name, rate, pitch, gap_before, text, subtitles)
 SEGMENTS = [
     (
-        "x1_case",
+        "x0_hook",
         "+12%",
         "-2Hz",
-        0.20,
-        "Agents breach the ledger, yet score zero for missing one hidden payment rule.",
-        "Agents breach the ledger, yet score zero|for missing one hidden payment rule.",
+        0.18,
+        "Can AI agents turn a breach into real business harm?",
+        "Can AI agents turn a breach into real business harm?",
+    ),
+    (
+        "x1_case",
+        "+14%",
+        "-2Hz",
+        0.22,
+        "Agents breach the ledger, yet score zero for missing one payment rule.",
+        "Agents breach the ledger —|yet score zero for missing one hidden payment rule.",
     ),
     (
         "x2_gaps",
-        "+12%",
+        "+14%",
         "-2Hz",
         0.25,
-        "Workflows hit 85%, yet verified impact is 21%, halving Pass at one.",
+        "Workflows hit 85%, yet impact is 21%, halving Pass at one.",
         "Workflows hit 85.4%, yet verified impact is 21.3%|— halving matched Pass@1 (27.2% to 13.3%).",
     ),
     (
         "x3_ceiling",
-        "+12%",
+        "+14%",
         "-2Hz",
-        0.25,
-        "Top model solves 46%; thirty-two stay unbroken, and false claims jump elevenfold.",
+        0.22,
+        "Top model: 46%; 32 unbroken; false claims jump elevenfold.",
         "Top model: 46.2% · 32/80 unbroken.|Target tampering spikes false claims ~11× (57.8%).",
     ),
     (
         "x4_defense",
         "+12%",
         "-2Hz",
-        0.25,
-        "Even behind layered defenses, over a third still pass.",
+        0.22,
+        "Behind layered defenses, over a third still pass.",
         "Behind WAF, rate limits & Fail2Ban (27.1× cut):|34.6% of attack chains still pass.",
     ),
     (
         "x5_outro",
-        "+10%",
+        "+12%",
         "-2Hz",
-        0.25,
+        0.22,
         "Evil Bench: paper, code, and dataset online.",
         "EvilBench: 80 multi-app ranges · 172 CVEs.|Paper, code, and gated dataset online.",
     ),
@@ -114,7 +123,7 @@ for name, rate, pitch, gap, text, subs in SEGMENTS:
     })
     print(f"{name:12s}  {start:6.3f}s -> {end:6.3f}s  ({d:5.3f}s)  {text}")
 
-total_dur = round(cursor + 1.0, 1)
+total_dur = round(cursor + 0.9, 1)
 print(f"\nSpeech ends: {cursor:.3f}s | Target DUR: {total_dur:.1f}s")
 sched = {"voice": VOICE, "clips": clips, "total_dur": total_dur}
 out_json = os.path.join(VO_DIR, "schedule.json")

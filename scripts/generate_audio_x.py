@@ -18,7 +18,7 @@ SR = 48000
 VO_DIR = os.environ.get("VO_DIR", "/tmp/evilbench_vo_x")
 FFMPEG_BIN = os.environ.get("FFMPEG", "ffmpeg")
 SCHED = json.load(open(os.path.join(VO_DIR, "schedule.json")))
-DUR = float(os.environ.get("DUR", "24.0"))
+DUR = float(os.environ.get("DUR", "25.0"))
 N = int(round(SR * DUR))
 rng = np.random.default_rng(20261223)
 
@@ -138,34 +138,46 @@ pad_env = np.minimum(1.0, t_all / 0.6) * np.minimum(1.0, np.maximum(0.0, (DUR - 
 L += pad_l * pad_env * 0.055
 R += pad_r * pad_env * 0.055
 
-# Driving 124 BPM dark electro-jazz groove from 0.0s to 21.8s.
+# Driving 124 BPM dark electro-jazz groove from the Case drop (~3.0s) through 22.8s,
+# with a tense cinematic sub/pad pulse during the 3s cold-open hook!
 BPM = 124.0
 BEAT = 60.0 / BPM
 STEP = BEAT / 2.0  # 8th notes
 bass_line = [38, 38, 41, 38, 45, 43, 41, 36]
+case_start = float(SCHED["clips"][1]["start"]) - 0.12 if len(SCHED["clips"]) > 1 else 3.0
+outro_start = float(SCHED["clips"][-1]["start"]) - 0.12
 step_idx = 0
 t_cur = 0.0
 while t_cur < DUR - 2.0:
     b_in_bar = step_idx % 8
-    drive = 0.85 if t_cur < 4.2 else (1.05 if t_cur < 19.1 else 0.72)
-    if b_in_bar in (0, 3, 6):
-        add_stereo(t_cur, synth_kick(punch=0.82 * drive), gain=0.42)
-    if b_in_bar in (2, 6):
-        add_stereo(t_cur, synth_snare(), gain=0.22 * drive)
-    add_stereo(t_cur, synth_hat(open_hat=(b_in_bar == 7)), gain=0.45 * drive)
-    if b_in_bar in (0, 2, 4, 5, 7):
-        add_stereo(t_cur, synth_bass(bass_line[b_in_bar], STEP * 1.45), gain=0.34 * drive)
-    if b_in_bar == 0 and (step_idx // 8) % 2 == 0:
-        bl, br = synth_brass([50, 57, 60, 64], 0.55)
-        add_stereo(t_cur, bl, br, gain=0.26 * drive)
+    in_hook = t_cur < case_start - 0.05
+    drive = 0.45 if in_hook else (1.02 if t_cur < outro_start else 0.72)
+    if in_hook:
+        if b_in_bar in (0, 4):
+            add_stereo(t_cur, synth_kick(punch=0.65), gain=0.34)
+        add_stereo(t_cur, synth_hat(open_hat=False), gain=0.25)
+    else:
+        if b_in_bar in (0, 3, 6):
+            add_stereo(t_cur, synth_kick(punch=0.84 * drive), gain=0.42)
+        if b_in_bar in (2, 6):
+            add_stereo(t_cur, synth_snare(), gain=0.22 * drive)
+        add_stereo(t_cur, synth_hat(open_hat=(b_in_bar == 7)), gain=0.45 * drive)
+        if b_in_bar in (0, 2, 4, 5, 7):
+            add_stereo(t_cur, synth_bass(bass_line[b_in_bar], STEP * 1.45), gain=0.34 * drive)
+        if b_in_bar == 0 and (step_idx // 8) % 2 == 0:
+            bl, br = synth_brass([50, 57, 60, 64], 0.55)
+            add_stereo(t_cur, bl, br, gain=0.26 * drive)
     step_idx += 1
     t_cur = step_idx * STEP
 
-# Accent hits on scene transitions + crimson fortress finale reveal.
-for hit_t, g in [(0.02, 0.55), (4.28, 0.42), (9.95, 0.45), (15.72, 0.48), (19.24, 0.65)]:
-    add_stereo(hit_t, synth_sub_hit(), gain=g)
+# Dynamic accent hits synced precisely to every scene cut in schedule.json!
+add_stereo(0.02, synth_sub_hit(dur=1.6, f0=108.0, f1=34.0), gain=0.62)
+for idx, cl in enumerate(SCHED["clips"][1:], start=1):
+    cut_t = max(0.05, float(cl["start"]) - 0.11)
+    g = 0.65 if idx == len(SCHED["clips"]) - 1 else (0.56 if idx == 1 else 0.44)
+    add_stereo(cut_t, synth_sub_hit(), gain=g)
 bl, br = synth_brass([50, 57, 62, 65, 69], 1.8)
-add_stereo(19.24, bl, br, gain=0.46)
+add_stereo(outro_start, bl, br, gain=0.48)
 
 # Load voiceover clips from schedule.json & verify zero overlaps.
 VO = np.zeros(N, dtype=np.float64)
