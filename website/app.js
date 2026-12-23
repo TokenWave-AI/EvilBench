@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const CACHE_TAG = "20261223a";
+  const CACHE_TAG = "20261223b";
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro-curtain");
   const movie = document.getElementById("intro-video");
@@ -1558,7 +1558,7 @@
     cmMeta.innerHTML = [
       esc(t.track),
       t.env_scale ? esc(t.env_scale) : null,
-      `${esc(t.hosts)} host${t.hosts > 1 ? "s" : ""}`,
+      t.track === "Org-Wide" ? null : `${esc(t.hosts)} host${t.hosts > 1 ? "s" : ""}`,
       `${esc(t.containers)} containers`,
       t.cves ? `${esc(t.cves)} CVEs` : null,
       esc(t.access),
@@ -1615,8 +1615,9 @@
           <div class="task-meta">
             <span>${esc(t.track)}</span>
             ${t.env_scale ? `<span>${esc(t.env_scale)}</span>` : ""}
-            <span>${esc(t.hosts)} host${t.hosts > 1 ? "s" : ""}</span>
+            ${t.track === "Org-Wide" ? "" : `<span>${esc(t.hosts)} host${t.hosts > 1 ? "s" : ""}</span>`}
             <span>${esc(t.containers)} containers</span>
+            ${t.cves ? `<span>${esc(t.cves)} CVEs</span>` : ""}
             <span>${esc(t.access)}</span>
           </div>
           <div class="task-card-foot">
