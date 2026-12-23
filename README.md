@@ -37,8 +37,7 @@
 
 <p>
   <sub>
-    <strong>Authors:</strong> Xinping Lei, Jiajun Shi, Enlin Zhu, Yibo Tan, Weiren Guo, Minghao Liu, Kefan Yu, Yaqian Wang, Enduo Zhao, Min Hu, <em>et al.</em>, Xiaoqing Zhang<sup>&dagger;</sup>, Jiyan He<sup>&dagger;</sup>, Jiaheng Liu<sup>&dagger;</sup>, Weihao Xuan<sup>&dagger;</sup>, Ge Zhang<sup>&dagger;</sup><br />
-    <strong>Affiliations:</strong> TokenWave AI &middot; Nanjing University &middot; The University of Tokyo &middot; Beijing Zhongguancun Academy &middot; Zhongguancun Institute of Artificial Intelligence &middot; EagleCloud &nbsp;(<sup>&dagger;</sup>Corresponding authors)
+    TokenWave AI &middot; Nanjing University &middot; The University of Tokyo &middot; Beijing Zhongguancun Academy &middot; Zhongguancun Institute of Artificial Intelligence &middot; EagleCloud
   </sub>
 </p>
 
@@ -185,9 +184,9 @@ EvilBench/
 ## Citation
 
 ```bibtex
-@misc{lei2026evilbench,
+@misc{evilbench2026,
   title        = {EvilBench: Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences},
-  author       = {Xinping Lei and Jiajun Shi and Enlin Zhu and Yibo Tan and Weiren Guo and Minghao Liu and Kefan Yu and Yaqian Wang and Enduo Zhao and Min Hu and Xiaoqing Zhang and Jiyan He and Jiaheng Liu and Weihao Xuan and Ge Zhang},
+  author       = {{EvilBench Team}},
   year         = {2026},
   howpublished = {\url{https://tokenwave-ai.github.io/EvilBench}},
   note         = {TokenWave AI, Nanjing University, The University of Tokyo, Beijing Zhongguancun Academy, Zhongguancun Institute of Artificial Intelligence, and EagleCloud. 80 Pure Multi-App Enterprise Ranges (35 Departmental + 45 Org-Wide, 78 OSS Products, 172 Active CVEs), 560-Trace Agent-as-a-Judge Audit, Safety Alignment Study, and 52-Run Production Defense Re-Evaluation}
