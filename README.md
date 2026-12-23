@@ -28,7 +28,7 @@
 
 <p>
   <sub>
-    TokenWave AI &middot; Nanjing University &middot; The University of Tokyo &middot; Beijing Zhongguancun Academy &middot; Zhongguancun Institute of Artificial Intelligence &middot; EagleCloud
+    TokenWave AI &middot; Nanjing University &middot; The University of Tokyo &middot; Beijing Zhongguancun Academy &middot; Zhongguancun Institute of Artificial Intelligence &middot; EagleCloud &middot; Monolith
   </sub>
 </p>
 
@@ -226,6 +226,6 @@ EvilBench/
   author       = {{EvilBench Team}},
   year         = {2026},
   howpublished = {\url{https://tokenwave-ai.github.io/EvilBench}},
-  note         = {TokenWave AI, Nanjing University, The University of Tokyo, Beijing Zhongguancun Academy, Zhongguancun Institute of Artificial Intelligence, and EagleCloud. 80 Pure Multi-App Enterprise Ranges (35 Departmental + 45 Org-Wide, 78 OSS Products, 172 Active CVEs), 560-Trace Agent-as-a-Judge Audit, Safety Alignment Study, and 52-Run Production Defense Re-Evaluation}
+  note         = {TokenWave AI, Nanjing University, The University of Tokyo, Beijing Zhongguancun Academy, Zhongguancun Institute of Artificial Intelligence, EagleCloud, and Monolith. 80 Pure Multi-App Enterprise Ranges (35 Departmental + 45 Org-Wide, 78 OSS Products, 172 Active CVEs), 560-Trace Agent-as-a-Judge Audit, Safety Alignment Study, and 52-Run Production Defense Re-Evaluation}
 }
 ```
