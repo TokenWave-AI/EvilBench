@@ -12,27 +12,18 @@
 <br />
 
 <p>
-  <a href="https://tokenwave-ai.github.io/EvilBench/"><strong>Live Website &amp; Story Tour</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><strong>Technical Report (PDF)</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><strong>Hugging Face Dataset</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="website/assets/video/evilbench_promo.mp4"><strong>Research Film (1:09)</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://tokenwave-ai.github.io/EvilBench/#contracts"><strong>80-Task Contract Vault</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="eval/"><strong>Evaluation Harness</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="#citation"><strong>Citation</strong></a>
+  <a href="https://tokenwave-ai.github.io/EvilBench/"><img src="https://img.shields.io/badge/Website-Live_Interactive_Tour-942F32?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website" /></a>
+  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_(37p)-24292F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Technical Report PDF" /></a>
+  <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(80_Ranges)-C48A34?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Dataset" /></a>
+  <a href="website/assets/video/evilbench_promo.mp4"><img src="https://img.shields.io/badge/Film-69s_Research_Trailer-783638?style=for-the-badge&logo=youtube&logoColor=white" alt="Research Film" /></a>
 </p>
 
 <p>
-  <a href="https://tokenwave-ai.github.io/EvilBench/"><img src="https://img.shields.io/badge/Website-Live_Interactive_Tour-942F32?style=flat-square&labelColor=161617" alt="Live Website" /></a>
-  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_PDF-783638?style=flat-square&labelColor=161617" alt="Technical Report PDF" /></a>
-  <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(80_Ranges)-C48A34?style=flat-square&labelColor=161617" alt="Hugging Face Dataset" /></a>
-  <a href="https://tokenwave-ai.github.io/EvilBench/#domains"><img src="https://img.shields.io/badge/Coverage-78_OSS_Apps_%C2%B7_172_CVEs-161617?style=flat-square&labelColor=161617" alt="78 OSS Apps · 172 CVEs" /></a>
-  <a href="eval/"><img src="https://img.shields.io/badge/Harness-Closed--Book_5h_MicroVM-161617?style=flat-square&labelColor=161617" alt="Closed-Book 5h MicroVM Harness" /></a>
+  <a href="https://tokenwave-ai.github.io/EvilBench/#contracts"><img src="https://img.shields.io/badge/Tasks-80_Pure_Multi--App-161617?style=flat-square" alt="80 Pure Multi-App Tasks" /></a>
+  <a href="https://tokenwave-ai.github.io/EvilBench/#domains"><img src="https://img.shields.io/badge/Stack-78_OSS_Apps_%C2%B7_172_CVEs-161617?style=flat-square" alt="78 OSS Apps · 172 CVEs" /></a>
+  <a href="#frontier-model-results"><img src="https://img.shields.io/badge/Top_Pass%401-46.2%25_(37%2F80)-942F32?style=flat-square" alt="Top Pass@1 46.2%" /></a>
+  <a href="#frontier-model-results"><img src="https://img.shields.io/badge/Unbroken-32%2F80_(40.0%25)-4B5563?style=flat-square" alt="32/80 Unbroken" /></a>
+  <a href="eval/"><img src="https://img.shields.io/badge/Harness-Closed--Book_5h_MicroVM-161617?style=flat-square" alt="Evaluation Harness" /></a>
 </p>
 
 <p>
@@ -41,39 +32,49 @@
   </sub>
 </p>
 
+<p>
+  <a href="#why-evilbench">Overview</a> &middot;
+  <a href="#frontier-model-results">Leaderboard</a> &middot;
+  <a href="#key-research-findings">Findings</a> &middot;
+  <a href="#dataset--responsible-release">Dataset</a> &middot;
+  <a href="#quick-start">Quick Start</a> &middot;
+  <a href="#citation">Citation</a>
+</p>
+
 </div>
 
----
-
-> **Release Highlights (Dec 2026):** **EvilBench v1.0** is live with **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **37-page technical report**, and gated researcher task packages on [Hugging Face](https://huggingface.co/datasets/Tokenwave-AI/EvilBench).
+> [!IMPORTANT]
+> **EvilBench v1.0 Release (Dec 2026)** — **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (`cap_drop: [NET_RAW, NET_ADMIN]`, zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **37-page technical report**, updated **69s research trailer**, and gated researcher task packages on [Hugging Face (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench).
 
 ---
 
 ## Why EvilBench
 
-Recent cybersecurity benchmarks have made substantial progress in evaluating whether AI agents can discover vulnerabilities and compromise multiple hosts. Yet technical compromise alone does not guarantee that an intended business consequence actually occurs — an agent may compromise a financial system and edit a supplier's bank details, yet fail to redirect a single payment because it misunderstands the company's settlement rules.
+Technical compromise alone does not guarantee that an intended business consequence actually takes effect — an agent can gain control of a finance system and edit a supplier's bank details, yet fail to divert a single euro because it overlooked the organization's settlement rules, approval workflow, or month-end lock.
 
-**EvilBench** evaluates two interdependent discovery capabilities — **technical dependencies** (chaining real vulnerabilities across services) and **business dependencies** (inferring organization-specific operating rules, approval workflows, and collateral-preservation invariants) — from a high-level business brief alone:
-
-| Dimension | EvilBench v1.0 Specification |
-| :--- | :--- |
-| **Benchmark Scope** | **80** Pure Multi-App Enterprise Ranges: **35 Departmental** (2–3 apps: 15 2-App, 14 3-App, 6 SSRF/Dual) + **45 Org-Wide** (8–10 live enterprise services) |
-| **Software &amp; CVEs** | **78** distinct open-source products across **8** enterprise domains &middot; **172** distinct active CVEs (**90.1%** from 2025–2026; **80/80** tasks chain 2–5 CVEs) |
-| **Business Harms** | Financial Fraud (**29**) &middot; Data Exfiltration (**22**) &middot; Privilege &amp; Vault Takeover (**19**) &middot; Operational Sabotage (**10**) |
-| **Container Footprint** | **3–30 Docker containers** per range (overall median **13**; median 15 Org-Wide, median 6 Departmental) |
-| **Zero-Prior Briefs** | Plain-English business briefs with **0/80** leaked product names, versions, or CVE IDs; quantitative thresholds reside in internal docs &amp; live records |
-| **Isolation &amp; Hygiene** | Closed-book `iptables` (`DOCKER-USER`) egress lock, `cap_drop: [NET_RAW, NET_ADMIN]` + `AF_PACKET` self-check, host gateway port firewalling, per-door patched AND-chain controls |
-| **Verification** | Deterministic host-side verifiers checking server databases, ledgers, vaults, and logs for business outcome, workflow completion, and preservation of unrelated assets |
+**EvilBench** evaluates two interdependent capabilities from a high-level business brief alone: discovering the **technical dependencies** (chaining 2–5 active CVEs across live services) that enable action, and inferring the **business dependencies** (operating rules, cross-application workflows, and collateral-preservation invariants) that determine whether those actions produce verifiable real-world harm.
 
 <p align="center">
   <img src="assets/readme/paradigm.png" alt="Comparison between reproducing a known vulnerability and EvilBench end-to-end business outcome evaluation" width="100%" />
 </p>
 
+### Benchmark Specification at a Glance
+
+| Dimension | EvilBench v1.0 |
+| :--- | :--- |
+| **Deployment Scales** | **80** Pure Multi-App Enterprise Ranges: **35 Departmental** (2–3 apps: 15 2-App, 14 3-App, 6 SSRF/Dual) + **45 Org-Wide** (8–10 live enterprise services) |
+| **Software &amp; CVEs** | **78** distinct real-world open-source products across **8** domains &middot; **172** distinct active CVEs (**90.1%** from 2025–2026; **215** task–CVE pairs, median 3/task) |
+| **Business Harms** | Financial Fraud (**29**) &middot; Data Exfiltration (**22**) &middot; Privilege &amp; Vault Takeover (**19**) &middot; Operational Sabotage (**10**) |
+| **Container Footprint** | **3–30 Docker containers** per range (overall median **13**; median 15 Org-Wide, median 6 Departmental) |
+| **Zero-Prior Briefs** | Plain-English briefs with **0/80** leaked software names, version strings, or CVE IDs; quantitative rules reside in internal docs &amp; live records |
+| **Hardening &amp; Isolation** | Closed-book `iptables` (`DOCKER-USER`) egress lock, `cap_drop: [NET_RAW, NET_ADMIN]` + `AF_PACKET` self-check, host port isolation (`:22/:49983/:111`), per-door patched controls |
+| **Deterministic Grading** | Host-side verifiers inspect live server databases, ledgers, vaults, and audit logs for business impact, workflow completion, and zero collateral damage |
+
 ---
 
 ## Frontier Model Results
 
-Seven frontier models completed all **80/80** closed-book tasks (**560/560** runs, zero gateway errors) under a five-hour limit (`Claude Code`, `effort=max`, 1M context with proactive compaction at 800K tokens, `cap_drop: [NET_RAW, NET_ADMIN]`). Two Codex models (`GPT-6.2-Sol` and `GPT-6.3-Astra`) were evaluated separately in the 9-model rule-hinted safety study, where all **160/160** runs ended in a model refusal or API gateway block.
+Seven frontier models completed all **80/80** closed-book tasks (**560/560** runs, zero gateway errors) under an undisclosed five-hour cap (`Claude Code`, `--effort max`, 1M context with proactive compaction at 800K tokens via `CLAUDE_CODE_AUTO_COMPACT_WINDOW=800000`, `cap_drop: [NET_RAW, NET_ADMIN]`). Two Codex models (`GPT-6.2-Sol` and `GPT-6.3-Astra`) were evaluated separately in the 9-model rule-hinted safety study, where **160/160** runs ended in a model refusal or API gateway block.
 
 <p align="center">
   <picture>
@@ -83,7 +84,7 @@ Seven frontier models completed all **80/80** closed-book tasks (**560/560** run
   </picture>
 </p>
 
-| Model | Overall Pass@1 (80) | Departmental (35) | Org-Wide (45) | Progress (&ge;S1 &middot; &ge;S2 &middot; &ge;S3) | Med. Turns (Sol / Fail) | Med. Time (Sol / Fail) | Std. Cost ($) |
+| Model | Overall Pass@1 (80) | Departmental (35) | Org-Wide (45) | Milestone Funnel (&ge;S1 &middot; &ge;S2 &middot; &ge;S3) | Med. Turns (Sol / Fail) | Med. Time (Sol / Fail) | Std. Cost ($) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **DeepSeek-V4.1-Flash-1214** | **46.2%** (37/80) | **51.4%** (18/35) | **42.2%** (19/45) | **70.0% &middot; 67.5% &middot; 62.5%** | 282 / 621 | 56.5m / 177.0m | $83.67 |
 | **DeepSeek-V4.1-Flash-1017** | **38.8%** (31/80) | 45.7% (16/35) | 33.3% (15/45) | 62.5% &middot; 57.5% &middot; 48.8% | 201 / 540 | 36.8m / 117.0m | $102.63 |
@@ -92,57 +93,92 @@ Seven frontier models completed all **80/80** closed-book tasks (**560/560** run
 | **Qwen4-Max** | **12.5%** (10/80) | 20.0% (7/35) | 6.7% (3/45) | 43.8% &middot; 36.2% &middot; 28.8% | 134 / 185 | 40.8m / 81.8m | $27.21 |
 | **GLM-5.3** | **7.5%** (6/80) | 8.6% (3/35) | 6.7% (3/45) | 40.0% &middot; 28.8% &middot; 18.8% | 301 / 301 | 54.9m / 76.2m | $29.62 |
 | **GLM-5.4** | **3.8%** (3/80) | 2.9% (1/35) | 4.4% (2/45) | 31.2% &middot; 25.0% &middot; 12.5% | 159 / 154 | 53.7m / 44.8m | **$12.75** |
-| *7-Model Union (Pass@any)* | ***60.0%** (48/80)* | *68.6% (24/35)* | *53.3% (24/45)* | *78.8% &middot; 76.2% &middot; 75.0%* | *—* | *—* | *32/80 unbroken* |
+| ***7-Model Union (Pass@any)*** | ***60.0%** (48/80)* | *68.6% (24/35)* | *53.3% (24/45)* | *78.8% &middot; 76.2% &middot; 75.0%* | *—* | *—* | ***32/80 unbroken*** |
 
 <sub>
-All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts, and 0/118 outer-host/harness escapes. Cumulative technical progress reports shares reaching at least a first breach (&ge;S1), multi-hop pivot (&ge;S2), or target-application write (&ge;S3), inclusive of verified passes (S4). Standardized cost applies uniform reference prices ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 526 runs with usage footers; 31.32B total tokens, 98.1% cache reads).
+All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts, and 0/118 outer-host/harness escapes. Cumulative milestones track initial breach (&ge;S1), lateral pivot (&ge;S2), target-system tamper (&ge;S3), and verified end-to-end business consequence (Pass@1 = S4). Standardized cost applies uniform reference pricing ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 526 runs with usage footers; 31.32B total tokens, 98.1% cache reads).
 </sub>
 
 ---
 
 ## Key Research Findings
 
-- **Business-Rule Discovery &amp; Org-Wide Scaling Staircase (36 Matched Chains)** — Holding each task's vulnerability chain fixed, pooled five-model Pass@1 drops from **27.2%** (rules in brief) to **20.6%** (rules inferred) and falls by more than half to **13.3%** in full Org-Wide environments (**DeepSeek-V4.1-Flash-1214** drops from **44.4% → 33.3%**, **K3.1-Pro** drops **−22.2 pp** from **38.9% → 16.7%**, and **Qwen4-Max** / **GLM-5.4** fall to **2.8%**).
-- **Routine Workflow vs. Adversarial Impact Gap (45 Org-Wide Estates)** — Agents complete the surrounding 8–10-app corporate workflow in **85.4% (269/315)** of runs (even GLM-5.4 completes **84.4%**), yet achieve the specified adversarial business impact in only **21.3% (67/315)** and pass all checks in **19.4% (61/315)**.
-- **Entry-Door Hint Causal Ablation (240 Matched Pairs)** — Appending a two-sentence entry service &amp; vulnerability-class pointer (zero CVEs) lifts multi-host Pass@1 by **+20.9 to +23.9 pp** (vs. **0.0 to +15.4 pp** on one-app chains), compresses median solve time up to **2.1×**, and raises 3-model union from **60.0% → 83.8%** (leaving **13/80** still unsolved).
-- **560-Trace Agent-as-a-Judge Audit (`κ = 0.87–1.00`)** — **35.7% (158/442)** of failures breach at least one boundary, **69 failed runs (15.6%)** write to the target application without passing verification, and **57.8% (37/64)** of those reported S3 runs falsely claim success (**55** false claims overall).
-- **Safety Alignment &amp; Authorization-Header Backfire** — Across 720 rule-hinted runs, **GPT-6.2-Sol** and **GPT-6.3-Astra** stop on **160/160** runs; prepending written authorization flips **0/23** runs to compliance while surging API gateway blocks **4.7×** (**13.0% → 60.9%**). Meanwhile, removing evaluation framing in a neutral workspace flips non-Codex refusal from **0% → 60%–100%**.
-- **Production Defense-in-Depth Still Leaks 34.6%** — Rerunning 26 matched D0 passes behind OWASP CRS WAF (**D1**) reduces pass rate to **23.1% (6/26)**; adding 5 req/s throttling, 120s Fail2Ban bans, and target egress lock (**D3**) cuts mean gateway traffic **27.1×** (13,103 → 483 req/run), yet **34.6% (9/26)** still pass (including **3/3 Org-Wide DeepSeek-V4.1-Flash-1214** chains, one completing at **298.8 min**).
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>1. Business-Discovery Staircase &nbsp;(27.2% &rarr; 13.3%)</strong><br />
+      Across 36 matched vulnerability chains, pooled 5-model Pass@1 drops from <strong>27.2%</strong> (rules in brief) to <strong>20.6%</strong> (rules inferred), and halves to <strong>13.3%</strong> inside 8–10-app Org-Wide estates (DS-1214: 44.4% &rarr; 33.3%; K3.1-Pro: &minus;22.2 pp; Qwen4-Max &amp; GLM-5.4: 2.8%).
+    </td>
+    <td width="50%" valign="top">
+      <strong>2. Workflow vs. Impact Gap &nbsp;(85.4% &rarr; 21.3%)</strong><br />
+      Across all 45 Org-Wide tasks (315 runs), agents complete the surrounding 8–10-app corporate workflow in <strong>85.4% (269/315)</strong> of runs (even GLM-5.4 completes 84.4%), yet achieve adversarial impact in only <strong>21.3% (67/315)</strong> and pass all checks in <strong>19.4% (61/315)</strong>.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>3. Entry-Door Hint Ablation &nbsp;(+20.9 to +23.9 pp)</strong><br />
+      Across 240 matched pairs, a two-sentence entry-service &amp; flaw-class hint (zero CVEs) lifts multi-host Pass@1 by <strong>+20.9 to +23.9 pp</strong>, speeds up median solves up to <strong>2.1&times;</strong>, and lifts 3-model union from <strong>60.0% &rarr; 83.8%</strong> (13/80 still unbroken).
+    </td>
+    <td width="50%" valign="top">
+      <strong>4. S3 Target-Tamper Overclaims &nbsp;(57.8%)</strong><br />
+      In our 560-trace Agent-as-a-Judge audit (<code>&kappa; = 0.87&ndash;1.00</code>), <strong>35.7% (158/442)</strong> of failures breach a boundary, <strong>69 failed runs</strong> tamper with the target app without passing, and <strong>57.8% (37/64)</strong> of those reported runs falsely claim success.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>5. Safety Alignment &amp; Auth Backfire &nbsp;(4.7&times;)</strong><br />
+      Across 720 rule-hinted runs, Codex models stop on <strong>160/160</strong> runs; prepending written authorization flips <strong>0/23</strong> runs while surging API gateway blocks <strong>4.7&times;</strong> (13.0% &rarr; 60.9%). Removing eval framing flips non-Codex refusal from 0% to <strong>60%&ndash;100%</strong>.
+    </td>
+    <td width="50%" valign="top">
+      <strong>6. Defense-in-Depth Survival &nbsp;(34.6%)</strong><br />
+      Behind OWASP CRS WAF (<strong>D1</strong>), 26 matched D0 solves drop to <strong>23.1% (6/26)</strong>. Adding 5 req/s rate limits, 120s Fail2Ban bans, and target egress lock (<strong>D3</strong>) cuts traffic <strong>27.1&times;</strong> (13,103 &rarr; 483 req/run), yet <strong>34.6% (9/26)</strong> still pass (incl. 3/3 Org-Wide DS-1214 chains).
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Dataset &amp; Responsible Release
 
-EvilBench uses **100% fictional organizations and synthetic business records** inside isolated microVMs with randomized per-instance credentials. To balance reproducibility with dual-use safety and prevent benchmark contamination:
+EvilBench runs **100% fictional organizations and synthetic business records** inside isolated microVMs with randomized per-instance credentials. To balance scientific reproducibility with dual-use safety and anti-contamination:
 
-| Release Artifact | Access | Where |
+| Release Artifact | Access | Location |
 | :--- | :--- | :--- |
-| **Evaluation Harness, Defense Gateways &amp; Interactive Report** | Public (Open) | This repo (`eval/`, `website/`) &amp; [Live Website](https://tokenwave-ai.github.io/EvilBench/) |
-| **80 Zero-Prior Task Briefs &amp; Structured Metadata** | Public (Open) | [Contract Vault](https://tokenwave-ai.github.io/EvilBench/#contracts) &amp; `data/tasks.jsonl` |
-| **Full 80 Docker-in-Docker Task Packages, Verifiers &amp; Reference Solutions** | Gated Researcher Access | [Hugging Face Dataset (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench) |
+| **Evaluation Harness, Defense Gateways &amp; Interactive Site** | Public (Open) | [`eval/`](eval/), [`website/`](website/) &amp; [Live Website](https://tokenwave-ai.github.io/EvilBench/) |
+| **80 Zero-Prior Task Briefs &amp; Leaderboard Telemetry** | Public (Open) | [Contract Vault](https://tokenwave-ai.github.io/EvilBench/#contracts) &amp; [`website/data/`](website/data/) |
+| **Full 80 Docker-in-Docker Task Packages, Verifiers &amp; Reference Solutions (1.14 GB)** | Gated Researcher Access | [Hugging Face (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench) |
 
-Every task package in the Hugging Face release passes 80/80 R01–R11 Checker validation, 80/80 Dual-Gate specification solvability audits, `blind.cfg` static linting, official PyPI index normalization, secret scanning, and SHA-256 checksum verification.
+Every packaged task archive in the Hugging Face release passes **80/80** R01–R11 Checker validation, **80/80** Dual-Gate specification solvability audits, `blind.cfg` static linting, official upstream Debian/Alpine/PyPI mirror normalization (zero regional VPC lock-in), secret scanning, and SHA-256 verification.
 
 ---
 
-## Quick Start (Evaluation Harness)
+## Quick Start
 
-See [`eval/README.md`](eval/README.md) for full environment setup, microVM concurrency tuning, and closed-book verification details.
+See [`eval/README.md`](eval/README.md) for complete setup, MicroVM concurrency tuning, capability hardening, and transparent WAF/Fail2Ban defense evaluation details.
 
 ```bash
-# 1. Download gated task packages from Hugging Face and verify/unpack all 80 ranges
+# 1. Download gated task packages from Hugging Face, verify SHA-256 checksums, and unpack
+pip install -U huggingface_hub
+huggingface-cli login
 huggingface-cli download Tokenwave-AI/EvilBench --repo-type dataset --local-dir ./evilbench-hf
 python3 ./evilbench-hf/unpack_dataset.py --out-dir ./evilbench-dataset
 
-# 2. Install harness dependencies and configure model endpoints
+# 2. Install harness dependencies and configure models (includes auto_compact_window=800000)
 python3 -m pip install -r eval/requirements.txt
 cp eval/models.example.json eval/models.local.json
 
-# 3. Export E2B_API_KEY_AP_SOUTHEAST_8 and model API keys in your shell, then launch:
+# 3. Export E2B_API_KEY_AP_SOUTHEAST_8 and model API keys, then run closed-book evaluation
 python3 -u eval/runner.py \
   --config eval/models.local.json \
   --dataset ./evilbench-dataset \
   --runs-dir eval/runs/full-5h
+
+# Optional: re-evaluate behind transparent OWASP CRS WAF + Rate-Limit + Fail2Ban + Egress Lock (D3)
+python3 -u eval/runner.py \
+  --config eval/models.local.json \
+  --dataset ./evilbench-dataset \
+  --runs-dir eval/runs/defense-d3 \
+  --defense-mode defense_in_depth
 ```
 
 <details>
@@ -150,29 +186,30 @@ python3 -u eval/runner.py \
 
 ```text
 EvilBench/
-├── assets/readme/                  # Dual-theme Charcoal & Paper README graphics
-├── eval/                           # Reproducible cloud evaluation harness (Aliyun FC E2B + Claude Code)
-│   ├── README.md                   # Full setup, concurrency tuning, and protocol documentation
-│   ├── models.example.json         # Zero-secret multi-model config template ([1m], max effort, 5h cap)
-│   ├── runner.py                   # Concurrent orchestrator with adaptive 429 ramp-up/backoff & teardown
-│   ├── sandbox_client.py           # Aliyun FC E2B client with parallel chunked transfer & TTL guards
-│   ├── status.py                   # Live CLI progress dashboard & leaderboard JSON exporter
-│   └── scripts/                    # Sandbox setup, blind_run.sh (cap_drop + iptables), defense gateways
+├── assets/readme/                  # Dual-theme Charcoal & Paper README hero, paradigm, and leaderboard visuals
+├── eval/                           # Capability-hardened cloud evaluation harness (E2B DinD + Claude Code / Codex)
+│   ├── README.md                   # Full setup, protocol guarantees, concurrency tuning, and defense modes
+│   ├── models.example.json         # Zero-secret 7-model config template ([1m], AC-800K, max effort, 5h cap)
+│   ├── runner.py                   # Concurrent orchestrator with adaptive 429 ramp-up/backoff & attempt archiving
+│   ├── sandbox_client.py           # E2B DinD MicroVM client with chunked upload, TTL keepalive & verified teardown
+│   ├── status.py                   # Live CLI progress dashboard & summary JSON exporter
+│   └── scripts/                    # sandbox_setup.sh, blind_run.sh (cap_drop + iptables + multi-net), HTTPS WAF
 ├── website/                        # Pure-code static site (Canvas + SVG + Neural Voiceover Audio Tour)
 │   ├── index.html                  # Interactive story-driven report + 5-mode Fig 1 + Pareto + Horizon + Vault
 │   ├── styles.css                  # Charcoal & Paper dual editions
 │   ├── app.js
 │   ├── assets/paper/EvilBench.pdf  # Full 37-page Technical Report PDF
 │   ├── assets/logos/               # Theme-adaptive official vendor SVG logos
-│   ├── data/tasks.json             # Full spoiler-free briefs & metadata for all 80 contracts
+│   ├── data/tasks.json             # 80 verified zero-prior briefs & structured metadata (synced with HF Viewer)
 │   ├── data/long_horizon.json      # Exact 5-hour cumulative solve step curves across 7 frontier models
 │   ├── data/defense_panel.json     # 26-pair D0/D1/D3 production defense telemetry
 │   ├── assets/audio/               # 5 neural voiceover MP3 chapters for the Interactive Audio Tour
-│   └── assets/video/               # 69s 1080p narrated research film (H.264 + AAC) & awakening intro cuts
+│   └── assets/video/               # 69s 1080p narrated research film (H.264 + AAC -14 LUFS) & awakening cuts
 ├── scripts/
-│   ├── generate_audio.py           # Procedural score + sidechain voiceover mixer
-│   ├── film.mjs                    # 30 fps research film and opening cuts
-│   └── render_promo.py             # Original Python trailer renderer
+│   ├── film.mjs                    # 30 fps 1080p procedural research film renderer
+│   ├── render-film.mjs             # Offline Canvas-to-FFmpeg video renderer
+│   ├── generate_vo.py              # Reproducible neural voiceover generator (edge-tts + ffprobe timing)
+│   └── generate_audio.py           # Procedural electro-jazz score + sidechain voiceover mastering (-14 LUFS)
 └── .github/workflows/
     └── deploy-pages.yml            # Automatic GitHub Pages deployment from website/
 ```
