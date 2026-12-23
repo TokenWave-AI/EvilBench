@@ -2,7 +2,6 @@ import { eye, ease } from "./eye.mjs";
 
 const canvas = document.querySelector("#moon-eye");
 const context = canvas.getContext("2d");
-const intro = document.querySelector("#intro-curtain");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const iris = new Image();
 let visible = false;
@@ -48,7 +47,7 @@ function update() {
   clearTimeout(timer);
   cancelAnimationFrame(frame);
   context.clearRect(0, 0, 632, 632);
-  if (!visible || document.hidden || reduced.matches || intro.open) return;
+  if (!visible || document.hidden || reduced.matches) return;
   if (!iris.src) iris.src = new URL("assets/scene/iris.webp", import.meta.url);
   if (iris.naturalWidth) timer = setTimeout(wake, 1800);
 }
@@ -56,7 +55,6 @@ function update() {
 iris.onload = update;
 document.addEventListener("visibilitychange", update);
 reduced.addEventListener("change", update);
-new MutationObserver(update).observe(intro, { attributes: true, attributeFilter: ["open"] });
 new IntersectionObserver(
   ([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= 0.45;

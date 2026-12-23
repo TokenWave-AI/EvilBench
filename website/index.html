@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261222g" />
+  <link rel="stylesheet" href="styles.css?v=20261223c" />
   <script>
     (function () {
       try {
@@ -21,15 +21,6 @@
   </script>
 </head>
 <body>
-  <dialog class="intro-curtain" id="intro-curtain" aria-label="EvilBench opening film">
-    <video id="intro-video" muted preload="none" playsinline aria-label="A red moon opens its eye over the fortress"></video>
-    <div class="intro-controls">
-      <button type="button" id="intro-sound-btn" aria-label="Intro sound" aria-pressed="false">Sound off</button>
-      <span role="status" id="intro-status"></span>
-      <button type="button" id="intro-skip-btn" autofocus>Skip intro</button>
-    </div>
-  </dialog>
-
   <header class="navbar">
     <div class="read-progress" id="read-progress" aria-hidden="true"></div>
     <div class="container nav-inner">
@@ -92,10 +83,6 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
             Technical Report
           </a>
-          <button type="button" class="btn btn-secondary" id="replay-intro-btn" aria-haspopup="dialog">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8Z"/></svg>
-            Play intro
-          </button>
         </div>
         <div class="hero-media">
           <button type="button" id="hero-audio-btn">
@@ -1649,7 +1636,7 @@
     <audio id="tour-audio" preload="none"></audio>
   </div>
 
-  <script type="module" src="cover.mjs?v=20261222g"></script>
-  <script src="app.js?v=20261223b"></script>
+  <script type="module" src="cover.mjs?v=20261223c"></script>
+  <script src="app.js?v=20261223c"></script>
 </body>
 </html>

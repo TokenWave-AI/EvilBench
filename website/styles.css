@@ -395,52 +395,6 @@ select:focus-visible {
   .nav-links [aria-current]::after { display: none; }
 }
 
-/* The opening uses only the edition matching the viewport. */
-.intro-curtain {
-  --played: 0;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  background: #09090a;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  color: #f8f3eb;
-}
-html:has(.intro-curtain[open]) { overflow: hidden; }
-.intro-curtain::backdrop { background: transparent; }
-.intro-curtain::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: #e24a35;
-  transform-origin: left;
-  transform: scaleX(var(--played));
-  transition: transform 240ms linear;
-}
-.intro-curtain video { width: 100%; height: 100%; object-fit: contain; display: block; }
-.intro-controls {
-  position: absolute;
-  inset: max(1rem,env(safe-area-inset-top)) 4% auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font: 500 .75rem/1.4 var(--mono);
-}
-.intro-controls button {
-  cursor: pointer;
-  background: #0c0b0bd1;
-  border: 1px solid #eee4d741;
-  border-radius: 4px;
-  padding: .65rem 1rem;
-  color: inherit;
-  font: inherit;
-}
-.intro-controls button:hover { border-color: #e47263; }
 #moon-eye {
   position: absolute;
   width: calc(100% * 316 / 1080);
