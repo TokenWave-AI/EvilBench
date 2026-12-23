@@ -42,7 +42,7 @@ if (frames.length) {
     writeFileSync(out + f + ".jpg", canvas.toBuffer("image/jpeg", 93));
   }
 } else {
-  const length = intro ? 12.5 : 69;
+  const length = intro ? 12.5 : 107.5;
   const audioSrc = intro ? root + "audio/intro_awakening.mp3" : process.env.SOUNDTRACK || root + "video/evilbench_promo.mp4";
   const audioArgs = intro
     ? ["-c:a", "aac", "-b:a", "192k"]
@@ -76,11 +76,11 @@ if (frames.length) {
     "-preset",
     intro ? "medium" : "veryfast",
     "-crf",
-    intro ? "20" : "18",
+    intro ? "20" : "19",
     "-maxrate",
-    "6500k",
+    intro ? "6500k" : "5200k",
     "-bufsize",
-    "13000k",
+    intro ? "13000k" : "10400k",
     ...audioArgs,
     "-movflags",
     "+faststart",

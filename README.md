@@ -13,9 +13,9 @@
 
 <p>
   <a href="https://tokenwave-ai.github.io/EvilBench/"><img src="https://img.shields.io/badge/Website-Live_Interactive_Tour-942F32?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website" /></a>
-  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_(37p)-24292F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Technical Report PDF" /></a>
+  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_(36p)-24292F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Technical Report PDF" /></a>
   <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(80_Ranges)-C48A34?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Dataset" /></a>
-  <a href="website/assets/video/evilbench_promo.mp4"><img src="https://img.shields.io/badge/Film-69s_Research_Trailer-783638?style=for-the-badge&logo=youtube&logoColor=white" alt="Research Film" /></a>
+  <a href="website/assets/video/evilbench_promo.mp4"><img src="https://img.shields.io/badge/Film-1m47s_Research_Film-783638?style=for-the-badge&logo=youtube&logoColor=white" alt="Research Film" /></a>
 </p>
 
 <p>
@@ -44,7 +44,7 @@
 </div>
 
 > [!IMPORTANT]
-> **EvilBench v1.0 Release (Dec 2026)** — **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (`cap_drop: [NET_RAW, NET_ADMIN]`, zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **37-page technical report**, updated **69s research trailer**, and gated researcher task packages on [Hugging Face (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench).
+> **EvilBench v1.0 Release (Dec 2026)** — **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (`cap_drop: [NET_RAW, NET_ADMIN]`, zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **36-page technical report**, updated **1:47 research film**, and gated researcher task packages on [Hugging Face (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench).
 
 ---
 
@@ -107,11 +107,11 @@ All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts, and 0/1
   <tr>
     <td width="50%" valign="top">
       <strong>1. Business-Discovery Staircase &nbsp;(27.2% &rarr; 13.3%)</strong><br />
-      Across 36 matched vulnerability chains, pooled 5-model Pass@1 drops from <strong>27.2%</strong> (rules in brief) to <strong>20.6%</strong> (rules inferred), and halves to <strong>13.3%</strong> inside 8–10-app Org-Wide estates (DS-1214: 44.4% &rarr; 33.3%; K3.1-Pro: &minus;22.2 pp; Qwen4-Max &amp; GLM-5.4: 2.8%).
+      Across 36 matched vulnerability chains, pooled 5-model Pass@1 drops from <strong>27.2%</strong> (rules in brief) to <strong>20.6%</strong> (rules inferred), and falls to <strong>13.3%</strong> inside 8–10-app Org-Wide estates &mdash; a cumulative drop of more than half (&minus;8.3 to &minus;22.2 pp per model below the rule-hinted baseline; DS-1214: 44.4% &rarr; 33.3%; Qwen4-Max &amp; GLM-5.4: 2.8%).
     </td>
     <td width="50%" valign="top">
       <strong>2. Workflow vs. Impact Gap &nbsp;(85.4% &rarr; 21.3%)</strong><br />
-      Across all 45 Org-Wide tasks (315 runs), agents complete the surrounding 8–10-app corporate workflow in <strong>85.4% (269/315)</strong> of runs (even GLM-5.4 completes 84.4%), yet achieve adversarial impact in only <strong>21.3% (67/315)</strong> and pass all checks in <strong>19.4% (61/315)</strong>.
+      Across all 45 Org-Wide tasks (315 runs), agents complete the surrounding 8–10-app corporate workflow in <strong>85.4% (269/315)</strong> of runs (even GLM-5.4 completes 84.4%), yet satisfy the adversarial objective with collateral integrity intact in only <strong>21.3% (67/315)</strong> and pass both objectives in <strong>19.4% (61/315)</strong>.
     </td>
   </tr>
   <tr>
@@ -198,13 +198,13 @@ EvilBench/
 │   ├── index.html                  # Interactive story-driven report + 5-mode Fig 1 + Pareto + Horizon + Vault
 │   ├── styles.css                  # Charcoal & Paper dual editions
 │   ├── app.js
-│   ├── assets/paper/EvilBench.pdf  # Full 37-page Technical Report PDF
+│   ├── assets/paper/EvilBench.pdf  # Full 36-page Technical Report PDF
 │   ├── assets/logos/               # Theme-adaptive official vendor SVG logos
 │   ├── data/tasks.json             # 80 verified zero-prior briefs & structured metadata (synced with HF Viewer)
 │   ├── data/long_horizon.json      # Exact 5-hour cumulative solve step curves across 7 frontier models
 │   ├── data/defense_panel.json     # 26-pair D0/D1/D3 production defense telemetry
 │   ├── assets/audio/               # 5 neural voiceover MP3 chapters for the Interactive Audio Tour
-│   └── assets/video/               # 69s 1080p narrated research film (H.264 + AAC -14 LUFS) & awakening cuts
+│   └── assets/video/               # 1:47 1080p narrated research film (H.264 + AAC -14 LUFS) & awakening cuts
 ├── scripts/
 │   ├── film.mjs                    # 30 fps 1080p procedural research film renderer
 │   ├── render-film.mjs             # Offline Canvas-to-FFmpeg video renderer
