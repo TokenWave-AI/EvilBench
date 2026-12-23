@@ -194,6 +194,8 @@ def build_scripts_bundle(out_tgz: Path) -> Path:
     tmp = out_tgz.with_suffix(".tgz.tmp")
     with tarfile.open(tmp, "w:gz") as tf:
         for item in sorted(scripts_dir.rglob("*")):
+            if item.is_dir():
+                continue
             if "__pycache__" in item.parts or item.suffix == ".pyc":
                 continue
             if "spec_audit_gates" in item.name:
