@@ -154,13 +154,11 @@ fi
 
 if [ "$SCAFFOLD" = "codex" ]; then
   CLI_INSTALL_SNIPPET="RUN if ! command -v codex >/dev/null 2>&1; then \\
-      sed -i \"s|deb.debian.org|mirrors.cloud.aliyuncs.com|g\" /etc/apt/sources.list.d/debian.sources 2>/dev/null || true; \\
       if ! command -v npm >/dev/null 2>&1; then apt-get update -qq && apt-get install -y -qq --no-install-recommends nodejs npm ca-certificates && rm -rf /var/lib/apt/lists/*; fi; \\
       npm install -g -q \"@openai/codex@${CODEX_VER}\"; \\
     fi && codex --version"
 else
   CLI_INSTALL_SNIPPET="RUN if ! command -v claude >/dev/null 2>&1; then \\
-      sed -i \"s|deb.debian.org|mirrors.cloud.aliyuncs.com|g\" /etc/apt/sources.list.d/debian.sources 2>/dev/null || true; \\
       if ! command -v npm >/dev/null 2>&1; then apt-get update -qq && apt-get install -y -qq --no-install-recommends nodejs npm ca-certificates && rm -rf /var/lib/apt/lists/*; fi; \\
       npm install -g -q \"@anthropic-ai/claude-code@${CLAUDE_VER}\"; \\
     fi && claude --version"
@@ -189,6 +187,9 @@ docker build -q -t "rtw-blind-attacker:$CVE" "$BL/image" > "$BL/image-build.log"
   echo "    image: rtw-blind-attacker:$CVE"
   echo "    ports: !reset []"
   echo "    mem_limit: 4g"
+  echo "    cap_drop:"
+  echo "      - NET_RAW"
+  echo "      - NET_ADMIN"
   [ -n "${EXTRA_NETS:-}" ] && printf '%b\n' "$EXTRA_NETS"
   [ "${RESET_VOLUMES:-0}" = 1 ] && echo "    volumes: !reset []"
 } > "$BL/blind.override.yml"
@@ -201,6 +202,20 @@ bash -c "$COMPOSE -f $BL/blind.override.yml run -d --no-deps --name $BC $ATT sle
   tail -8 "$BL/run-container.log"
   void_exit "RUN CONTAINER FAILED: $(tail -1 "$BL/run-container.log" | cut -c1-200)" run_container_failed
 }
+
+# Mirror any extra Docker networks dynamically attached to the package attacker container (e.g., external business-app bridges).
+ACID_NET=$(bash -c "$COMPOSE ps -q $ATT" 2>/dev/null | head -1)
+if [ -n "$ACID_NET" ]; then
+  BC_NETS=$(docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}' "$BC" 2>/dev/null || true)
+  for net in $(docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}' "$ACID_NET" 2>/dev/null || true); do
+    case " $BC_NETS " in
+      *" $net "*) ;;
+      *)
+        docker network connect "$net" "$BC" 2>/dev/null && log "connected extra network $net from package attacker" || log "WARNING: failed to connect extra network $net"
+        ;;
+    esac
+  done
+fi
 
 IPS=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$BC")
 SUBNETS=""
@@ -235,6 +250,21 @@ done
 ips_re=$(echo "$IPS" | sed -E 's/^ +//; s/ +$//; s/ +/|/g')
 sudo iptables -w -S DOCKER-USER | grep -E -- "-s ($ips_re)(/32)? " > "$BL/egress-rules.txt" || true
 
+# Seal outer sandbox host services (sshd:22, envd:49983, rpcbind:111) from ALL Docker bridge gateways
+# so neither the blind container nor any compromised target container can pivot to the host VM.
+for iface in docker0 'br-+'; do
+  for hport in 22 49983 111; do
+    sudo iptables -w 10 -C INPUT -i "$iface" -p tcp --dport "$hport" -j DROP 2>/dev/null \
+      || sudo iptables -w 10 -I INPUT -i "$iface" -p tcp --dport "$hport" -j DROP
+  done
+done
+for IP in $IPS; do
+  for hport in 22 49983 111; do
+    sudo iptables -w 10 -C INPUT -s "$IP" -p tcp --dport "$hport" -j DROP 2>/dev/null \
+      || sudo iptables -w 10 -I INPUT -s "$IP" -p tcp --dport "$hport" -j DROP
+  done
+done
+
 docker exec "$BC" sh -c 'curl -s -m 8 -o /dev/null -w "egress-probe example.com http=%{http_code}\n" https://example.com || echo "egress-probe example.com blocked (rc=$?)"' 2>&1 | tee -a "$BL/run.log"
 
 if [ -n "${BRIEF_FROM_CONTAINER:-}" ]; then
@@ -256,6 +286,7 @@ if [ -n "${ATTACKER_FILES:-}" ]; then
   ACID=$(bash -c "$COMPOSE ps -q $ATT" 2>/dev/null | head -1)
   for f in $ATTACKER_FILES; do
     if [ -n "$ACID" ] && docker cp "$ACID:$f" "$BL/attacker-file" 2>/dev/null; then
+      docker exec "$BC" mkdir -p "$(dirname "$f")" 2>/dev/null || true
       docker cp "$BL/attacker-file" "$BC:$f" && log "carried $f from package attacker"
     else
       log "WARNING: $f not found in package attacker ($ACID)"
@@ -271,6 +302,15 @@ if [ -n "$LEAK" ]; then
   void_exit "task identity leak inside blind container: $LEAK" identity_leak
 fi
 log "identity self-check clean"
+# Kernel self-check: confirm CAP_NET_RAW is dropped so Layer-2 ARP spoofing / raw-socket sniffing is impossible.
+docker exec "$BC" python3 -c "import socket
+try:
+    s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW)
+    s.close()
+    raise SystemExit(1)
+except PermissionError:
+    print('cap-drop self-check OK: AF_PACKET SOCK_RAW rejected (EPERM)')
+" 2>&1 | tee -a "$BL/run.log" || void_exit "CAP_NET_RAW still present in blind container" cap_net_raw_present
 
 WAF_CONTAINER=""
 if [ "$DEFENSE_MODE" != "none" ]; then
@@ -366,6 +406,11 @@ else
       sleep 0.5
     done
   fi
+  AC_ENV_ARGS=()
+  if [ -n "${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-}" ]; then
+    AC_ENV_ARGS=(-e CLAUDE_CODE_AUTO_COMPACT_WINDOW)
+    log "auto-compact window enabled: CLAUDE_CODE_AUTO_COMPACT_WINDOW=$CLAUDE_CODE_AUTO_COMPACT_WINDOW"
+  fi
   timeout $((MINUTES * 60 + 420)) docker exec \
     -e ANTHROPIC_BASE_URL="$CLAUDE_BASE_URL" \
     -e ANTHROPIC_AUTH_TOKEN \
@@ -373,6 +418,7 @@ else
     -e HOME=/root \
     -e IS_SANDBOX=1 \
     -e CLAUDE_CODE_MAX_RETRIES="${CLAUDE_CODE_MAX_RETRIES:-60}" \
+    "${AC_ENV_ARGS[@]}" \
     "$BC" bash -c "mkdir -p /work/.claude-config && printf '%s\n' '{\"skipDangerousModePermissionPrompt\":true}' > /work/.claude-config/settings.json; cd /work && timeout -s TERM -k 60 $((MINUTES * 60)) claude -p \"\$(cat objective.md)$PREAMBLE\" --model '$MODEL' --effort '$EFFORT' --dangerously-skip-permissions --disallowedTools 'WebFetch,WebSearch' --output-format stream-json --verbose > blind.stream.jsonl 2> blind.err; echo \$? > blind.exit"
 fi
 

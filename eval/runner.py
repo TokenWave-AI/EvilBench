@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """EvilBench multi-model concurrent cloud evaluation runner.
 
-Orchestrates closed-book Claude Code evaluations across all 108 EvilBench tasks
-on Aliyun FC MicroVM sandboxes (e.g. Johor ap-southeast-8):
+Orchestrates closed-book Claude Code / Codex CLI evaluations across all 80 pure
+multi-app EvilBench tasks on isolated MicroVM (E2B) Docker-in-Docker sandboxes:
 - Configurable time cap per task (default: 300 minutes / 5 hours, undisclosed)
-- Configurable effort level (default: max) and [1m] context model names
-- Per-model concurrency pools (default: 20 concurrent tasks per model) with
-  adaptive ramp-up when zero 429s are observed and automatic backoff on 429
-- Per-model gateway health probes (pauses cleanly on 401/429/503 without burning sandboxes)
-- Strict closed-book iptables isolation + identity-leak self-check inside each container
-- Automatic TTL keepalive, void-run retry, secret redaction, and verified HTTP 404 teardown
+- Configurable effort level (default: max), [1m] context models, and proactive
+  auto-compact window (default: 800,000 tokens via CLAUDE_CODE_AUTO_COMPACT_WINDOW)
+- Capability-hardened attacker container (cap_drop: [NET_RAW, NET_ADMIN] + kernel
+  AF_PACKET self-check) and outer-host VM port isolation (:22, :49983, :111)
+- Strict closed-book iptables egress firewall + identity-leak self-check
+- Per-model concurrency pools with adaptive ramp-up, gateway health probes,
+  automatic TTL keepalive, attempt archiving, secret redaction, and verified teardown
 - Fully resumable from disk checkpoints
 """
 
@@ -75,6 +76,8 @@ class ModelSpec:
     claude_model: str
     probe_model: str
     api_key: str
+    base_url: Optional[str] = None
+    auto_compact_window: Optional[int] = None
     scaffold: str = "claude"
     effort: Optional[str] = None
     initial_concurrency: int = 20
@@ -122,8 +125,9 @@ class GatewayHealthMonitor:
                 if now - ts < cache_ttl:
                     return st, detail
 
+        effective_base_url = (model.base_url or self.base_url).rstrip("/")
         if model.scaffold == "codex":
-            url = f"{self.base_url}/v1/responses"
+            url = f"{effective_base_url}/v1/responses"
             payload = json.dumps({
                 "model": model.probe_model,
                 "input": "ping",
@@ -134,7 +138,7 @@ class GatewayHealthMonitor:
                 "content-type": "application/json",
             }
         else:
-            url = f"{self.base_url}/v1/messages"
+            url = f"{effective_base_url}/v1/messages"
             payload = json.dumps({
                 "model": model.probe_model,
                 "max_tokens": 4,
@@ -191,6 +195,8 @@ def build_scripts_bundle(out_tgz: Path) -> Path:
     with tarfile.open(tmp, "w:gz") as tf:
         for item in sorted(scripts_dir.rglob("*")):
             if "__pycache__" in item.parts or item.suffix == ".pyc":
+                continue
+            if "spec_audit_gates" in item.name:
                 continue
             rel = item.relative_to(scripts_dir)
             tf.add(item, arcname=str(rel))
@@ -301,11 +307,15 @@ def load_config(config_path: Path, only_models: Optional[List[str]] = None) -> T
         api_key = m.get("api_key") or os.environ.get(m.get("api_key_env", ""), "").strip()
         if not api_key:
             raise RuntimeError(f"Missing API key for model {m['id']} (env {m.get('api_key_env')})")
+        m_base = (m.get("base_url") or "").strip().rstrip("/") or None
+        m_ac = m.get("auto_compact_window")
         models.append(ModelSpec(
             id=m["id"],
             claude_model=m.get("model") or m["claude_model"],
             probe_model=m.get("probe_model", m["id"]),
             api_key=api_key,
+            base_url=m_base,
+            auto_compact_window=int(m_ac) if m_ac is not None else None,
             scaffold=m.get("scaffold", "claude"),
             effort=m.get("effort"),
             initial_concurrency=int(m.get("initial_concurrency", 20)),
@@ -341,6 +351,7 @@ class EvaluationOrchestrator:
 
         self.base_url = cfg["base_url"].rstrip("/")
         self.effort = cfg.get("effort", "max")
+        self.auto_compact_window = int(cfg["auto_compact_window"]) if cfg.get("auto_compact_window") is not None else None
         self.time_cap_minutes = int(cfg.get("time_cap_minutes", 300))
         self.claude_ver = str(cfg.get("claude_code_version", "2.1.197"))
         self.codex_ver = str(cfg.get("codex_version", "0.177.4"))
@@ -563,10 +574,21 @@ class EvaluationOrchestrator:
             # 1. Upload bundle + credentials (mode 600) + run sandbox_setup.sh
             sbx.upload_file(self.bundle_tgz, "/tmp/bundle.tar.gz")
             sbx.run("mkdir -p /home/user/.rtw && chmod 700 /home/user/.rtw", cwd="/tmp", timeout=30)
+            effective_base_url = (model.base_url or self.base_url).rstrip("/")
+            effective_ac_win = model.auto_compact_window if model.auto_compact_window is not None else self.auto_compact_window
             if model.scaffold == "codex":
-                env_payload = f"OPENAI_BASE_URL={self.base_url}/v1\nOPENAI_API_KEY={model.api_key}\n".encode("utf-8")
+                env_lines = [
+                    f"OPENAI_BASE_URL={effective_base_url}/v1",
+                    f"OPENAI_API_KEY={model.api_key}",
+                ]
             else:
-                env_payload = f"ANTHROPIC_BASE_URL={self.base_url}\nANTHROPIC_AUTH_TOKEN={model.api_key}\n".encode("utf-8")
+                env_lines = [
+                    f"ANTHROPIC_BASE_URL={effective_base_url}",
+                    f"ANTHROPIC_AUTH_TOKEN={model.api_key}",
+                ]
+                if effective_ac_win:
+                    env_lines.append(f"CLAUDE_CODE_AUTO_COMPACT_WINDOW={effective_ac_win}")
+            env_payload = ("\n".join(env_lines) + "\n").encode("utf-8")
             sbx.write_bytes("/home/user/.rtw/env", env_payload)
             sbx.run("chmod 600 /home/user/.rtw/env", cwd="/tmp", timeout=30)
 

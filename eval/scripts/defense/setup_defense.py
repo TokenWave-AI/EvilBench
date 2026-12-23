@@ -132,7 +132,12 @@ def build_nginx_conf(routes: list[dict], defense_mode: str) -> str:
         scheme = r["scheme"]
         real_ip = r["real_ip"]
         lines.append("    server {")
-        lines.append(f"        listen {port};")
+        if scheme == "https":
+            lines.append(f"        listen {port} ssl;")
+            lines.append("        ssl_certificate /etc/nginx/ssl/waf.crt;")
+            lines.append("        ssl_certificate_key /etc/nginx/ssl/waf.key;")
+        else:
+            lines.append(f"        listen {port};")
         lines.append(f"        server_name {host};")
         if enable_waf:
             lines.append("        modsecurity on;")

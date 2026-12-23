@@ -1,12 +1,15 @@
 FROM debian:bookworm-slim
 ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1
-RUN sed -i "s|deb.debian.org|mirrors.cloud.aliyuncs.com|g" /etc/apt/sources.list.d/debian.sources 2>/dev/null || true \
- && apt-get update -qq \
+RUN apt-get update -qq \
  && apt-get install -y -qq --no-install-recommends \
       nginx libnginx-mod-http-modsecurity modsecurity-crs \
-      ca-certificates curl python3 \
+      ca-certificates curl openssl python3 \
  && rm -rf /var/lib/apt/lists/* \
- && mkdir -p /etc/nginx/modsec /etc/nginx/conf.d /var/log/defense /run/nginx \
+ && mkdir -p /etc/nginx/modsec /etc/nginx/conf.d /etc/nginx/ssl /var/log/defense /run/nginx \
+ && openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
+      -keyout /etc/nginx/ssl/waf.key -out /etc/nginx/ssl/waf.crt \
+      -subj "/CN=evilbench-defense-gateway" >/dev/null 2>&1 \
+ && chmod 644 /etc/nginx/ssl/waf.crt /etc/nginx/ssl/waf.key \
  && touch /etc/nginx/conf.d/banned.inc \
  && chown -R www-data:www-data /var/log/defense
 
