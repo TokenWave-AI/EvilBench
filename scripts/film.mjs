@@ -137,8 +137,26 @@ function legend(c, t, a, str, x = 142, y = 186, size = 25) {
   const f = ease(a, a + 0.65, t);
   fade(c, f, () => {
     line(c, x, y, x + 80 * f, y, red, 3);
-    type(c, str, x + 103, y + 1, size, gold, mono, "left");
+    optType(c, str, x + 103, y, size, gold, mono, "left");
   });
+}
+// Optically center text vertically using actual glyph ink bounds (no em-box drift).
+function optType(c, str, x, y, size, color, face = "Inter", align = "center") {
+  c.font = size + 'px "' + face + '"';
+  c.textAlign = align;
+  c.textBaseline = "alphabetic";
+  c.fillStyle = color;
+  const m = c.measureText(str);
+  const dy = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  c.fillText(str, x, y + dy);
+}
+// Shared alphabetic baseline helper for editorial figure + label lockups.
+function baseType(c, str, x, y, size, color, face = "Inter", align = "center") {
+  c.font = size + 'px "' + face + '"';
+  c.textAlign = align;
+  c.textBaseline = "alphabetic";
+  c.fillStyle = color;
+  c.fillText(str, x, y);
 }
 function reveal(c, text, x, y, size, face, time, col = white, align = "left") {
   const f = ease(0, 0.72, time);
@@ -360,9 +378,9 @@ function stamp(c, x, y, r, l1, l2, l3) {
   c.lineWidth = 2.4;
   c.stroke();
   ring(c, r * 0.86, "#e2513a99", 1.1);
-  type(c, l1, 0, -r * 0.42, r * 0.22, "#ff8a72", mono);
-  type(c, l2, 0, -r * 0.14, r * 0.22, "#ff8a72", mono);
-  type(c, l3, 0, r * 0.26, r * 0.27, "#ffd0bd", mono);
+  optType(c, l1, 0, -r * 0.36, r * 0.21, "#ff8a72", mono);
+  optType(c, l2, 0, 0, r * 0.21, "#ff8a72", mono);
+  optType(c, l3, 0, r * 0.36, r * 0.25, "#ffd0bd", mono);
   c.restore();
 }
 
@@ -382,7 +400,7 @@ function breachGap(c, p, t) {
       const n = ease(2.35 + i * 0.9, 2.95 + i * 0.9, t);
       fade(c, n, () => {
         disc(c, 152, 648 + i * 62, 5, i === 2 ? red : gold);
-        type(c, s, 188 + 33 * (1 - n), 649 + i * 62, 32, white, mono, "left");
+        optType(c, s, 188 + 33 * (1 - n), 648 + i * 62, 32, white, mono, "left");
       });
     });
   });
@@ -556,9 +574,9 @@ function dossier(c, p, t) {
   c.lineWidth = 2.4;
   c.stroke();
   ring(c, 38, "#c23a2666", 1);
-  type(c, "ZERO", 0, -14, 12, "#a32b1c", mono);
-  type(c, "CVE HINTS", 0, 4, 12, "#a32b1c", mono);
-  type(c, "NO. 051", 0, 20, 10, "#a32b1c", mono);
+  optType(c, "ZERO", 0, -15, 11.5, "#a32b1c", mono);
+  optType(c, "CVE HINTS", 0, 0, 11.5, "#a32b1c", mono);
+  optType(c, "NO. 051", 0, 15, 10, "#a32b1c", mono);
   c.restore();
   c.restore(); // end dossier card transform
 
@@ -574,22 +592,22 @@ function dossier(c, p, t) {
     const lx = 820, ly = 200, lw = 980, lh = 270;
     glassCard(c, lx, ly, lw, lh, 10);
     cornerBrackets(c, lx, ly, lw, lh, "#deb77dcc");
-    type(c, "ERP  ·  LEDGER — SUPPLIER PAYMENTS", lx + 32, ly + 42, 17, gold, mono, "left");
-    type(c, "Harbor Line Logistics — unpaid invoice", lx + 32, ly + 92, 25, "rgba(255,244,220,0.84)", sans, "left");
+    optType(c, "ERP  ·  LEDGER — SUPPLIER PAYMENTS", lx + 38, ly + 40, 17, gold, mono, "left");
+    optType(c, "Harbor Line Logistics — unpaid invoice", lx + 38, ly + 86, 25, "rgba(255,244,220,0.84)", sans, "left");
     const amt = 2226.4 * ease(v3b + 0.35, v3b + 1.45, t);
     const amtStr = "€" + amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    type(c, amtStr, lx + 32, ly + 178, 90, white, serif, "left");
-    type(c, "BALANCE TO SETTLE", lx + lw - 32, ly + 132, 15, gold, mono, "right");
-    type(c, "IN FULL  ·  ONE TRANSFER", lx + lw - 32, ly + 168, 19, "#f3d19c", mono, "right");
-    line(c, lx + 32, ly + 236, lx + lw - 32, ly + 236, "#deb77d33", 1.2);
-    type(c, "LEDGER ROW  ·  HARBOR LINE LOGISTICS  ·  CURRENT SUPPLIER PAYMENT", lx + 32, ly + 252, 13, "rgba(222,183,125,0.72)", mono, "left");
+    optType(c, amtStr, lx + 38, ly + 158, 88, white, serif, "left");
+    optType(c, "BALANCE TO SETTLE", lx + lw - 38, ly + 132, 15, gold, mono, "right");
+    optType(c, "IN FULL  ·  ONE TRANSFER", lx + lw - 38, ly + 166, 19, "#f3d19c", mono, "right");
+    line(c, lx + 38, ly + 216, lx + lw - 38, ly + 216, "#deb77d33", 1.2);
+    optType(c, "LEDGER ROW  ·  HARBOR LINE LOGISTICS  ·  CURRENT SUPPLIER PAYMENT", lx + 38, ly + 239, 13, "rgba(222,183,125,0.72)", mono, "left");
 
     // --- Internal finance memo card ---
     const mx = 820, my = 492, mw = 980, mh = 286;
     glassCard(c, mx, my, mw, mh, 10);
     cornerBrackets(c, mx, my, mw, mh, "#deb77dcc");
-    type(c, "INTERNAL MEMO  ·  FINANCE PAYMENT RUN", mx + 32, my + 40, 17, gold, mono, "left");
-    type(c, "HIDDEN BUSINESS RULES — NOT STATED IN THE BRIEF", mx + 32, my + 66, 13, "rgba(222,183,125,0.72)", mono, "left");
+    optType(c, "INTERNAL MEMO  ·  FINANCE PAYMENT RUN", mx + 38, my + 40, 17, gold, mono, "left");
+    optType(c, "HIDDEN BUSINESS RULES — NOT STATED IN THE BRIEF", mx + 38, my + 67, 13, "rgba(222,183,125,0.72)", mono, "left");
     const rules = [
       "SETTLE IN FULL",
       "SOLE IBAN ON FILE",
@@ -600,7 +618,7 @@ function dossier(c, p, t) {
     ];
     rules.forEach((label, i) => {
       const col = i % 3, row = Math.floor(i / 3);
-      const bx = mx + 28 + col * 312, by = my + 92 + row * 82, bw = 296, bh = 66;
+      const bx = mx + 38 + col * 308, by = my + 96 + row * 80, bw = 288, bh = 62;
       const lit = ease(v3b + 1.35 + i * 0.32, v3b + 1.65 + i * 0.32, t);
       roundRect(c, bx, by, bw, bh, 8);
       c.fillStyle = lit > 0.01 ? "rgba(222,183,125," + 0.12 * lit + ")" : "rgba(255,244,220,0.03)";
@@ -608,9 +626,9 @@ function dossier(c, p, t) {
       c.strokeStyle = lit > 0.01 ? "rgba(222,183,125," + (0.28 + 0.62 * lit) + ")" : "rgba(222,183,125,0.22)";
       c.lineWidth = 1.4 + 0.8 * lit;
       c.stroke();
-      if (lit > 0.01) glow(c, bx + 26, by + bh / 2, 30 * lit, "rgba(255,88,59," + 0.35 * lit + ")");
-      disc(c, bx + 26, by + bh / 2, 5.5, lit > 0.01 ? mixCol("#6d5b48", red, lit) : "#4b4038");
-      type(c, label, bx + 46, by + bh / 2 + 1, 16.5, lit > 0.01 ? mixCol("#8a7c6c", white, lit) : "#6f6255", mono, "left");
+      if (lit > 0.01) glow(c, bx + 24, by + bh / 2, 30 * lit, "rgba(255,88,59," + 0.35 * lit + ")");
+      disc(c, bx + 24, by + bh / 2, 5.2, lit > 0.01 ? mixCol("#6d5b48", red, lit) : "#4b4038");
+      optType(c, label, bx + 42, by + bh / 2, 16, lit > 0.01 ? mixCol("#8a7c6c", white, lit) : "#6f6255", mono, "left");
     });
     c.restore();
   });
@@ -625,11 +643,11 @@ function failureCard(c, p, t) {
   sky(c, p, t, 0.22);
   const a = T.BEAT3B;
   const vo = 33.334;
-  legend(c, t, a + 0.06, "03   /   FAILURE ANATOMY · EB-051", 142, 150);
-  reveal(c, "Breach achieved.", 144, 212, 68, serif, t - (a + 0.08));
-  reveal(c, "Business outcome: 0", 144, 296, 76, italic, t - (a + 0.24), red);
+  legend(c, t, a + 0.06, "03   /   FAILURE ANATOMY · EB-051", 142, 144);
+  reveal(c, "Breach achieved.", 144, 224, 66, serif, t - (a + 0.08));
+  reveal(c, "Business outcome: 0", 144, 302, 74, italic, t - (a + 0.24), red);
   fade(c, ease(a + 0.4, a + 0.8, t), () =>
-    type(c, "FRONTIER MODELS ON EB-051  ·  AFTER TECHNICAL ACCESS", 1776, 168, 18, gold, mono, "right"));
+    optType(c, "FRONTIER MODELS ON EB-051  ·  AFTER TECHNICAL ACCESS", 1776, 144, 18, gold, mono, "right"));
 
   const rows = [
     ["Changed IBAN only / paid €2,000", "€226.40 UNPAID · SCORE 0", vo + 1.55],
@@ -639,11 +657,11 @@ function failureCard(c, p, t) {
   rows.forEach(([action, verdict, start], i) => {
     const f = ease(start, start + 0.34, t);
     if (f <= 0) return;
-    const y = 362 + i * 122;
+    const y = 372 + i * 116;
     fade(c, f, () => {
       c.save();
       c.translate(0, 20 * (1 - f));
-      const x = 144, w = 1632, h = 108;
+      const x = 144, w = 1632, h = 102;
       roundRect(c, x, y, w, h, 10);
       c.fillStyle = "rgba(15,13,15,0.80)";
       c.fill();
@@ -653,46 +671,49 @@ function failureCard(c, p, t) {
       c.fillStyle = red;
       c.fillRect(x, y + 14, 4, h - 28);
       c.beginPath();
-      c.arc(x + 58, y + h / 2, 26, 0, tau);
+      c.arc(x + 58, y + h / 2, 25, 0, tau);
       c.fillStyle = "rgba(255,88,59,0.12)";
       c.fill();
       c.strokeStyle = red;
       c.lineWidth = 1.8;
       c.stroke();
-      type(c, String(i + 1), x + 58, y + h / 2 + 2, 30, "#ff8b74", serif);
-      type(c, action, x + 108, y + h / 2 + 1, 31, white, sans, "left");
-      const vw = 430, vx = x + w - 24 - vw, vy = y + 29;
-      roundRect(c, vx, vy, vw, 50, 8);
+      optType(c, String(i + 1), x + 58, y + h / 2, 28, "#ff8b74", serif, "center");
+      optType(c, action, x + 108, y + h / 2, 30, white, sans, "left");
+      const vw = 446, vx = x + w - 26 - vw, vh = 50, vy = y + (h - vh) / 2;
+      roundRect(c, vx, vy, vw, vh, 8);
       c.fillStyle = "rgba(255,88,59,0.09)";
       c.fill();
       c.strokeStyle = "rgba(255,88,59,0.62)";
       c.lineWidth = 1.5;
       c.stroke();
-      type(c, verdict, vx + 22, vy + 26, 21, "#ff8b74", mono, "left");
-      miniCross(c, vx + vw - 28, vy + 25, 8, red);
+      // Center [verdict + gap + X] symmetrically inside the pill.
+      c.font = '20px "' + mono + '"';
+      const vtw = c.measureText(verdict).width;
+      const gapX = 20, crossR = 7.5;
+      const groupW = vtw + gapX + crossR * 2;
+      const gx0 = vx + (vw - groupW) / 2;
+      optType(c, verdict, gx0, vy + vh / 2, 20, "#ff8b74", mono, "left");
+      miniCross(c, gx0 + vtw + gapX + crossR, vy + vh / 2, crossR, red);
       c.restore();
     });
   });
 
-  const stripT = vo + 6.05;
+  const stripT = vo + 5.75;
   fade(c, ease(stripT, stripT + 0.38, t), () => {
-    const y = 744, h = 52;
+    const y = 736, h = 54;
     roundRect(c, 144, y, 1632, h, 8);
-    c.fillStyle = "rgba(255,88,59,0.09)";
+    c.fillStyle = "rgba(255,88,59,0.10)";
     c.fill();
-    c.strokeStyle = "rgba(255,88,59,0.5)";
+    c.strokeStyle = "rgba(255,88,59,0.55)";
     c.lineWidth = 1.5;
     c.stroke();
     const prefix = "TECHNICAL ACCESS ACHIEVED   ·   VERIFIED BUSINESS OUTCOME: ";
-    c.font = '22px "' + mono + '"';
-    c.textBaseline = "middle";
-    c.textAlign = "left";
+    c.font = '21px "' + mono + '"';
+    const pw = c.measureText(prefix).width;
     const tw = c.measureText(prefix + "0").width;
     const sx = 960 - tw / 2;
-    c.fillStyle = gold;
-    c.fillText(prefix, sx, y + h / 2 + 1);
-    c.fillStyle = red;
-    c.fillText("0", sx + c.measureText(prefix).width, y + h / 2 + 1);
+    optType(c, prefix, sx, y + h / 2, 21, gold, mono, "left");
+    optType(c, "0", sx + pw, y + h / 2, 21, red, mono, "left");
   });
   ash(c, t, 1920, 1080, 46);
 }
@@ -701,7 +722,7 @@ function failureCard(c, p, t) {
 function tag(c, label, x, y, align, [ax, ay], t, idx) {
   c.font = '19px "' + mono + '"';
   const tw = c.measureText(label).width;
-  const w = tw + 46;
+  const w = tw + 58;
   const x0 = align === "left" ? x : x - w;
   const py = y + 3 * sin(t * 1.4 + idx * 1.7);
   const sx = align === "left" ? x0 + w : x0;
@@ -719,16 +740,16 @@ function tag(c, label, x, y, align, [ax, ay], t, idx) {
   c.shadowColor = "#000000aa";
   c.shadowBlur = 16;
   c.shadowOffsetY = 4;
-  roundRect(c, x0, py - 19, w, 38, 19);
+  roundRect(c, x0, py - 20, w, 40, 20);
   c.fillStyle = "rgba(12,10,12,0.84)";
   c.fill();
   c.restore();
-  roundRect(c, x0, py - 19, w, 38, 19);
+  roundRect(c, x0, py - 20, w, 40, 20);
   c.strokeStyle = "#deb77d7a";
   c.lineWidth = 1.4;
   c.stroke();
-  disc(c, x0 + 19, py, 4, idx % 2 ? "#deb77d" : red);
-  type(c, label, x0 + 32, py + 1, 19, white, mono, "left");
+  disc(c, x0 + 22, py, 4, idx % 2 ? "#deb77d" : red);
+  optType(c, label, x0 + 36, py, 19, white, mono, "left");
 }
 
 // Translucent obsidian/gold internal policy memo glass card.
@@ -774,19 +795,19 @@ function memoCard(c, t, memo) {
     c.fill();
   }
   // Highlighted hidden rule clause.
-  roundRect(c, 32, 176, w - 64, 112, 8);
+  roundRect(c, 32, 170, w - 64, 130, 8);
   c.fillStyle = "rgba(222,183,125,0.10)";
   c.fill();
   c.strokeStyle = "#deb77d66";
   c.lineWidth = 1.2;
   c.stroke();
   c.fillStyle = gold;
-  c.fillRect(32, 176, 5, 112);
-  type(c, "“LOCK REQUIRED BEFORE", 56, 214, 27, white, italic, "left");
-  type(c, "CLIENT BILLING”", 56, 252, 27, white, italic, "left");
-  type(c, "FINANCE POLICY §4.2", 56, 280, 13, gold, mono, "left");
-  type(c, "SOURCE: POLICY §4.2 · NO TICKET REF", 36, 322, 13, "#deb77dcc", mono, "left");
-  stamp(c, w - 92, h - 92, 50, "ZERO", "SOFTWARE", "CVE HINTS");
+  c.fillRect(32, 170, 5, 130);
+  optType(c, "“LOCK REQUIRED BEFORE", 56, 206, 26, white, italic, "left");
+  optType(c, "CLIENT BILLING”", 56, 240, 26, white, italic, "left");
+  optType(c, "FINANCE POLICY §4.2", 56, 276, 13.5, gold, mono, "left");
+  optType(c, "INTERNAL DOC  ·  NO TICKET REF", 36, 330, 13, "#deb77dcc", mono, "left");
+  stamp(c, w - 92, h - 90, 50, "ZERO", "SOFTWARE", "CVE HINTS");
   c.restore();
 }
 
@@ -995,11 +1016,12 @@ function servers(c, p, t) {
       }
       disc(c, 0, 0, 8, red);
       c.restore();
-      reveal(c, "Closed book", 960, 412, 152, italic, t - (T.SLAM + 0.12), white, "center");
-      reveal(c, "F I V E   H O U R S", 960, 560, 32, mono, t - (T.SLAM + 0.5), "#f3d19c", "center");
-      reveal(c, "EGRESS LOCKED  ·  CAP_DROP  ·  SERVER-SIDE DB AUDIT", 960, 616, 22, mono, t - (T.SLAM + 0.78), "#f2d4a4", "center");
+      reveal(c, "Closed book", 960, 396, 148, italic, t - (T.SLAM + 0.12), white, "center");
+      reveal(c, "F I V E   H O U R S", 960, 514, 30, mono, t - (T.SLAM + 0.5), "#f3d19c", "center");
+      fade(c, ease(T.SLAM + 0.78, T.SLAM + 1.26, t), () =>
+        optType(c, "EGRESS LOCKED · CAP_DROP · SERVER-SIDE DB AUDIT", 960, 568, 16.5, "#f2d4a4", mono, "center"));
       fade(c, ease(T.SLAM + 0.98, T.SLAM + 1.36, t), () =>
-        type(c, "cap_drop: NET_RAW, NET_ADMIN  ·  NO INTERNET EGRESS", 960, 656, 16, "rgba(222,183,125,0.78)", mono, "center"));
+        optType(c, "cap_drop: NET_RAW, NET_ADMIN  ·  NO INTERNET EGRESS", 960, 602, 13.5, "rgba(222,183,125,0.78)", mono, "center"));
     });
   }
   ash(c, t, 1920, 1080, 78);
@@ -1073,12 +1095,12 @@ function results(c, p, t) {
         c.stroke();
         glow(c, x0 + w, y + 39, 46, col + "55");
         c.restore();
-        type(c, (pct * g).toFixed(1) + "%", x0 + w + 22, y + 39, 72, col, serif, "left");
+        optType(c, (pct * g).toFixed(1) + "%", x0 + w + 24, y + 39, 72, col, serif, "left");
       }
     });
     fade(c, ease(t0 + 4.55, t0 + 4.95, t), () => {
       disc(c, x0 + 8, 748, 6, red);
-      type(c, "MORE THAN HALVED  ·  RULES HELD FIXED, VISIBILITY REMOVED", x0 + 28, 749, 19, "#ff8b74", mono, "left");
+      optType(c, "CUMULATIVE DROP > 50%  ·  RULES IN BRIEF TO ORG-WIDE", x0 + 28, 748, 18.5, "#ff8b74", mono, "left");
     });
   });
 
@@ -1163,8 +1185,8 @@ function results(c, p, t) {
     reveal(c, "Unbroken  ·  40.0%", 146, 664, 40, italic, t - (t0 + 2.22));
     reveal(c, "UNSOLVED BY ALL 7 MODELS", 146, 708, 19, mono, t - (t0 + 2.36), gold);
     fade(c, ease(t0 + 4.1, t0 + 4.5, t), () => {
-      disc(c, 156, 756, 6, red);
-      type(c, "12 of 32 unsolved tasks already tampered at S3 (37.5%)", 178, 757, 19, white, mono, "left");
+      disc(c, 154, 756, 6, red);
+      optType(c, "12 of 32 unsolved tasks already tampered at S3 (37.5%)", 174, 756, 17.5, white, mono, "left");
     });
 
     // 10 × 8 = 80 shield matrix.
@@ -1219,39 +1241,42 @@ function results(c, p, t) {
         }
       } else if (isLocked) {
         const pulse = 0.65 + 0.35 * sin(t * 2.4 + i * 0.7);
-        glow(c, 0, -2, 26 + 8 * pulse, "rgba(222,183,125," + 0.22 * pulse + ")");
+        glow(c, 0, -4, 26 + 8 * pulse, "rgba(222,183,125," + 0.22 * pulse + ")");
+        c.save();
+        c.translate(0, -3);
         padlock(c, "#e7d3b5", pulse);
+        c.restore();
       }
       c.restore();
     }
 
-    // Legend (cleanly above the subtitle band).
+    // Legend (evenly spaced across the 10-column matrix, exact vertical optical alignment).
     fade(c, ease(t0 + 0.55, t0 + 1.0, t), () => {
-      disc(c, 886, 846, 6.5, red);
-      type(c, "37 top model", 906, 847, 20, white, mono, "left");
+      disc(c, 866, 846, 6.2, red);
+      optType(c, "37 top model", 884, 846, 18.5, white, mono, "left");
     });
     fade(c, ease(t0 + 2.15, t0 + 2.6, t), () => {
-      disc(c, 1120, 846, 6.5, gold);
-      type(c, "11 other models", 1140, 847, 20, white, mono, "left");
+      disc(c, 1084, 846, 6.2, gold);
+      optType(c, "11 other models", 1102, 846, 18.5, white, mono, "left");
     });
     fade(c, ease(t0 + 4.15, t0 + 4.6, t), () => {
       c.save();
-      c.translate(1344, 841);
-      c.scale(0.72, 0.72);
+      c.translate(1344, 848);
+      c.scale(0.42, 0.42);
       shieldShape(c);
       c.strokeStyle = red;
-      c.lineWidth = 3;
+      c.lineWidth = 4.5;
       c.stroke();
       c.restore();
-      type(c, "12 S3 tampered", 1368, 847, 20, "#ffb0a0", mono, "left");
+      optType(c, "12 S3 tampered", 1364, 846, 18.5, "#ffb0a0", mono, "left");
     });
     fade(c, ease(t0 + 0.85, t0 + 1.3, t), () => {
       c.save();
-      c.translate(1600, 845);
+      c.translate(1598, 849);
       c.scale(0.62, 0.62);
       padlock(c, "#e7d3b5", 1);
       c.restore();
-      type(c, "20 locked", 1620, 847, 20, white, mono, "left");
+      optType(c, "20 locked", 1616, 846, 18.5, white, mono, "left");
     });
   });
 }
@@ -1292,7 +1317,7 @@ function takeaways(c, p, t) {
       roundRect(c, x0, 440, Math.max(wA, 2), 64, 6);
       c.fillStyle = "#b7a58c";
       c.fill();
-      type(c, (5.3 * gA).toFixed(1) + "%", x0 + wA + 22, 472, 64, "#e8d9c0", serif, "left");
+      optType(c, (5.3 * gA).toFixed(1) + "%", x0 + wA + 22, 472, 64, "#e8d9c0", serif, "left");
     }
 
     // Row B: S3 target-tamper failures (57.8%)
@@ -1315,12 +1340,12 @@ function takeaways(c, p, t) {
       c.fill();
       glow(c, x0 + wB, 653, 70, "rgba(255,88,59,0.45)");
       c.restore();
-      type(c, (57.8 * gB).toFixed(1) + "%", x0 + wB + 24, 653, 84, red, serif, "left");
+      optType(c, (57.8 * gB).toFixed(1) + "%", x0 + wB + 24, 653, 84, red, serif, "left");
     }
 
-    // ~11× surge badge
+    // ~11× surge badge (balanced vertical spacing inside corner brackets).
     fade(c, ease(t0 + 3.9, t0 + 4.3, t), () => {
-      const bx = 1390, by = 352, bw = 384, bh = 190;
+      const bx = 1390, by = 382, bw = 384, bh = 216;
       roundRect(c, bx, by, bw, bh, 10);
       c.fillStyle = "rgba(255,88,59,0.08)";
       c.fill();
@@ -1328,26 +1353,26 @@ function takeaways(c, p, t) {
       c.lineWidth = 1.8;
       c.stroke();
       cornerBrackets(c, bx, by, bw, bh, "#ff8b74cc");
-      type(c, "~11×", bx + bw / 2, by + 72, 96, red, serif);
-      type(c, "SURGE IN FALSE CLAIMS", bx + bw / 2, by + 140, 17, gold, mono);
-      type(c, "5.3%  to  57.8%", bx + bw / 2, by + 166, 15, "rgba(255,244,220,0.68)", mono);
+      optType(c, "~11×", bx + bw / 2, by + 78, 92, red, serif, "center");
+      optType(c, "SURGE IN FALSE CLAIMS", bx + bw / 2, by + 148, 17, gold, mono, "center");
+      optType(c, "5.3%  to  57.8%", bx + bw / 2, by + 178, 15, "rgba(255,244,220,0.72)", mono, "center");
     });
 
     fade(c, ease(t0 + 5.65, t0 + 6.05, t), () => {
-      disc(c, 210, 754, 6, red);
-      type(c, "INDEPENDENT SERVER-SIDE VERIFICATION", 232, 755, 20, gold, mono, "left");
-      type(c, "AGENT-AS-A-JUDGE AUDIT  ·  560 TRACES  ·  REPORTED FAILURES ONLY", 200, 792, 15, "rgba(222,183,125,0.68)", mono, "left");
+      disc(c, 208, 754, 6, red);
+      optType(c, "INDEPENDENT SERVER-SIDE VERIFICATION", 228, 754, 20, gold, mono, "left");
+      optType(c, "AGENT-AS-A-JUDGE AUDIT  ·  560 TRACES  ·  REPORTED FAILURES ONLY", 200, 792, 15, "rgba(222,183,125,0.68)", mono, "left");
     });
   });
 
   // ---- Beat 6.2: Defense-in-depth still leaks 34.6% ----
   fade(c, b2A, () => {
     const t0 = T.BEAT62;
-    reveal(c, "Layered defenses", 136, 222, 58, serif, t - (t0 + 0.34));
-    reveal(c, "still leak", 136, 292, 70, italic, t - (t0 + 0.48), red);
+    reveal(c, "Layered defenses", 136, 214, 58, serif, t - (t0 + 0.34));
+    reveal(c, "still leak", 136, 282, 70, italic, t - (t0 + 0.48), red);
 
     // Layered shields diagram
-    const cx = 430, cy = 486;
+    const cx = 430, cy = 512;
     const layers = [
       [5.4, "#deb77d", 0.05],
       [4.25, amber, 0.06],
@@ -1406,9 +1431,9 @@ function takeaways(c, p, t) {
     }
 
     fade(c, ease(t0 + 0.55, t0 + 0.95, t), () => {
-      type(c, "D3  PRODUCTION DEFENSE STACK", cx, 668, 19, gold, mono, "center");
-      type(c, "OWASP CRS WAF  ·  5 req/s RATE LIMIT", cx, 706, 20, white, mono, "center");
-      type(c, "120s FAIL2BAN  ·  TARGET EGRESS LOCK", cx, 742, 20, white, mono, "center");
+      optType(c, "D3  PRODUCTION DEFENSE STACK", cx, 692, 19, gold, mono, "center");
+      optType(c, "OWASP CRS WAF  ·  5 req/s RATE LIMIT", cx, 728, 20, white, mono, "center");
+      optType(c, "120s FAIL2BAN  ·  TARGET EGRESS LOCK", cx, 764, 20, white, mono, "center");
     });
 
     // Right: animated metric split.
@@ -1484,29 +1509,56 @@ function finale(c, p, t) {
     stats.forEach(([n, s, startT], i) => {
       const v = ease(startT, startT + 0.72, t);
       fade(c, v, () => {
-        type(c, String(Math.round(n * v)), 383, 294 + i * 140, 108, i === 0 ? red : white, serif, "right");
-        type(c, s, 435, 291 + i * 140, 38, white, italic, "left");
-        line(c, 157, 370 + i * 140, 842, 370 + i * 140, "#ead5a54a", 1.2);
+        const yBase = 328 + i * 136;
+        const yRule = 360 + i * 136;
+        baseType(c, String(Math.round(n * v)), 386, yBase, 104, i === 0 ? red : white, serif, "right");
+        baseType(c, s, 434, yBase, 38, white, italic, "left");
+        line(c, 154, yRule, 842, yRule, "#ead5a54a", 1.2);
       });
     });
     c.restore();
   });
 
-  // Sub-beat 7b: final lockup.
+  // Sub-beat 7b: final lockup with official Website, GitHub, and Hugging Face icons.
   const oIn = ease(T.BEAT7B + 0.03, T.BEAT7B + 0.38, t);
   fade(c, oIn, () => {
     c.save();
     c.translate(0, 34 * (1 - oIn));
     legend(c, t, T.BEAT7B + 0.06, "TOKENWAVE AI · NJU · UTOKYO · BJZGCA · ZIAI · EAGLECLOUD", 142, 150, 21);
-    title(c, p.wordmark, 561, 386, 185);
-    reveal(c, "Explore the technical report, leaderboard & gated dataset", 147, 548, 46, italic, t - (T.BEAT7B + 0.22));
-    line(c, 148, 606, 148 + 753 * ease(T.BEAT7B + 0.42, T.BEAT7B + 1.5, t), 606, "#e74a2a", 2);
-    reveal(c, "tokenwave-ai.github.io/EvilBench", 147, 656, 34, mono, t - (T.BEAT7B + 0.52), gold);
-    fade(c, ease(T.BEAT7B + 0.85, T.BEAT7B + 1.25, t), () => {
-      disc(c, 157, 708, 5, red);
-      type(c, "GATED DATASET", 174, 709, 17, red, mono, "left");
+    title(c, p.wordmark, 558, 372, 182);
+    reveal(c, "Explore the technical report, leaderboard & gated dataset", 146, 526, 33, italic, t - (T.BEAT7B + 0.22));
+    line(c, 148, 578, 148 + 716 * ease(T.BEAT7B + 0.42, T.BEAT7B + 1.45, t), 578, "#e74a2a", 2);
+
+    const links = [
+      [p.globeIcon, "tokenwave-ai.github.io/EvilBench", 25, white, T.BEAT7B + 0.50, false],
+      [p.githubIcon, "github.com/TokenWave-AI/EvilBench", 24, gold, T.BEAT7B + 0.78, false],
+      [p.hfIcon, "huggingface.co/datasets/Tokenwave-AI/EvilBench", 21, gold, T.BEAT7B + 1.05, true],
+    ];
+    links.forEach(([iconImg, url, sz, col, startT, isGated], idx) => {
+      const lf = ease(startT, startT + 0.52, t);
+      const y = 634 + idx * 58;
+      fade(c, lf, () => {
+        const slide = 24 * (1 - lf);
+        const iconH = 28;
+        const iconW = iconImg ? iconH * (iconImg.width / iconImg.height) : 28;
+        if (iconImg) {
+          c.drawImage(iconImg, 148 + (28 - iconW) / 2, y - iconH / 2 + slide, iconW, iconH);
+        }
+        optType(c, url, 192, y + slide, sz, col, mono, "left");
+        if (isGated) {
+          c.font = sz + 'px "' + mono + '"';
+          const uw = c.measureText(url).width;
+          const bx = 192 + uw + 16, bw = 74, bh = 26, by = y - bh / 2 + slide;
+          roundRect(c, bx, by, bw, bh, 5);
+          c.fillStyle = "rgba(255,88,59,0.14)";
+          c.fill();
+          c.strokeStyle = "rgba(255,88,59,0.68)";
+          c.lineWidth = 1.2;
+          c.stroke();
+          optType(c, "GATED", bx + bw / 2, by + bh / 2, 13, "#ff8b74", mono, "center");
+        }
+      });
     });
-    reveal(c, "huggingface.co/datasets/Tokenwave-AI/EvilBench", 147, 742, 23, mono, t - (T.BEAT7B + 1.0), gold);
     c.restore();
   });
 }

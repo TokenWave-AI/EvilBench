@@ -22,7 +22,12 @@ for (const [face, name] of Object.entries({
 }
 // Use the same SVG as the website with the dark edition's foreground colour.
 const mark = readFileSync(root + "img/wordmark.svg", "utf8").replace("currentColor", "#f8f2e6");
-const art = { wordmark: await loadImage(Buffer.from(mark)) };
+const art = {
+  wordmark: await loadImage(Buffer.from(mark)),
+  githubIcon: await loadImage(fileURLToPath(new URL("./art/github.svg", import.meta.url))),
+  hfIcon: await loadImage(fileURLToPath(new URL("./art/huggingface.svg", import.meta.url))),
+  globeIcon: await loadImage(fileURLToPath(new URL("./art/globe.svg", import.meta.url))),
+};
 await Promise.all(
   plates.map(async (name) => {
     art[name] = await loadImage(fileURLToPath(new URL("./art/" + name + ".webp", import.meta.url)));
