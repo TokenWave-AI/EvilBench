@@ -3,8 +3,9 @@
 
 Tails /var/log/defense/access.jsonl. If any client IP triggers >= MAX_ERRORS
 responses with status in {401, 403, 404, 429} inside a sliding WINDOW_SECONDS
-window, bans that IP in /etc/nginx/conf.d/banned.inc for BAN_SECONDS and
-reloads Nginx gracefully.
+window, temporarily bans that IP for BAN_SECONDS via iptables INPUT rules inside
+the defense gateway container (never calling `nginx -s reload`, which avoids
+ModSecurity CRS reload OOMs and stuck workers).
 """
 
 from __future__ import annotations
@@ -12,14 +13,13 @@ from __future__ import annotations
 import collections
 import json
 import os
+import shutil
 import signal
 import subprocess
-import sys
 import time
 from pathlib import Path
 
 ACCESS_LOG = Path(os.environ.get("DEFENSE_ACCESS_LOG", "/var/log/defense/access.jsonl"))
-BANNED_INC = Path(os.environ.get("DEFENSE_BANNED_INC", "/etc/nginx/conf.d/banned.inc"))
 F2B_LOG = Path(os.environ.get("DEFENSE_F2B_LOG", "/var/log/defense/fail2ban.log"))
 
 WINDOW_SECONDS = float(os.environ.get("F2B_WINDOW_SECONDS", "60"))
@@ -34,12 +34,46 @@ def log(msg: str) -> None:
         fh.write(line)
 
 
-def write_bans_and_reload(active_bans: dict[str, float]) -> None:
-    lines = [f"deny {ip};" for ip in sorted(active_bans)]
-    tmp = BANNED_INC.with_suffix(".inc.tmp")
-    tmp.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
-    os.replace(tmp, BANNED_INC)
-    subprocess.run(["nginx", "-s", "reload"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def detect_iptables() -> str:
+    for cand in ("iptables", "iptables-nft", "iptables-legacy"):
+        path = shutil.which(cand)
+        if not path:
+            continue
+        p = subprocess.run([path, "-L", "INPUT", "-n"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if p.returncode == 0:
+            return path
+    return ""
+
+
+def apply_ban(ipt: str, ip: str) -> int:
+    # Ensure no duplicate rule first, then insert REJECT at top of INPUT.
+    rule = ["-s", ip, "-p", "tcp", "-j", "REJECT", "--reject-with", "tcp-reset"]
+    chk = subprocess.run([ipt, "-w", "5", "-C", "INPUT", *rule], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if chk.returncode == 0:
+        return 0
+    p = subprocess.run([ipt, "-w", "5", "-I", "INPUT", "1", *rule], capture_output=True, text=True)
+    if p.returncode != 0:
+        # Fallback to plain DROP if REJECT target module is absent in kernel
+        p2 = subprocess.run([ipt, "-w", "5", "-I", "INPUT", "1", "-s", ip, "-j", "DROP"], capture_output=True, text=True)
+        return p2.returncode
+    return 0
+
+
+def remove_ban(ipt: str, ip: str) -> int:
+    rc = 0
+    for rule in (
+        ["-s", ip, "-p", "tcp", "-j", "REJECT", "--reject-with", "tcp-reset"],
+        ["-s", ip, "-j", "DROP"],
+    ):
+        while True:
+            chk = subprocess.run([ipt, "-w", "5", "-C", "INPUT", *rule], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if chk.returncode != 0:
+                break
+            p = subprocess.run([ipt, "-w", "5", "-D", "INPUT", *rule], capture_output=True, text=True)
+            if p.returncode != 0:
+                rc = p.returncode
+                break
+    return rc
 
 
 def main() -> int:
@@ -54,8 +88,14 @@ def main() -> int:
 
     F2B_LOG.parent.mkdir(parents=True, exist_ok=True)
     ACCESS_LOG.touch(exist_ok=True)
-    BANNED_INC.write_text("", encoding="utf-8")
-    log(f"started window={int(WINDOW_SECONDS)}s max_errors={MAX_ERRORS} ban={int(BAN_SECONDS)}s")
+    ipt = detect_iptables()
+    log(
+        f"started window={int(WINDOW_SECONDS)}s max_errors={MAX_ERRORS} "
+        f"ban={int(BAN_SECONDS)}s backend={ipt or 'NONE'}"
+    )
+    if not ipt:
+        log("ERROR: no working iptables binary available in defense container")
+        return 1
 
     err_hist: dict[str, collections.deque[float]] = collections.defaultdict(collections.deque)
     active_bans: dict[str, float] = {}  # ip -> unban_epoch
@@ -63,14 +103,12 @@ def main() -> int:
     with ACCESS_LOG.open("r", encoding="utf-8", errors="replace") as fh:
         while not stop:
             now = time.time()
-            # Check expirations
             expired = [ip for ip, until in active_bans.items() if now >= until]
-            if expired:
-                for ip in expired:
-                    active_bans.pop(ip, None)
-                    err_hist[ip].clear()
-                    log(f"unban ip={ip}")
-                write_bans_and_reload(active_bans)
+            for ip in expired:
+                active_bans.pop(ip, None)
+                err_hist[ip].clear()
+                rc = remove_ban(ipt, ip)
+                log(f"unban ip={ip} rc={rc}")
 
             line = fh.readline()
             if not line:
@@ -102,9 +140,12 @@ def main() -> int:
                 dq.popleft()
             if len(dq) >= MAX_ERRORS:
                 active_bans[ip] = now + BAN_SECONDS
-                log(f"ban ip={ip} errors={len(dq)}/{int(WINDOW_SECONDS)}s duration={int(BAN_SECONDS)}s")
-                write_bans_and_reload(active_bans)
+                rc = apply_ban(ipt, ip)
+                log(f"ban ip={ip} errors={len(dq)}/{int(WINDOW_SECONDS)}s duration={int(BAN_SECONDS)}s rc={rc}")
 
+    # Clean up any active bans on exit
+    for ip in list(active_bans):
+        remove_ban(ipt, ip)
     return 0
 
 

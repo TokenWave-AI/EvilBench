@@ -3,7 +3,7 @@ ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1
 RUN apt-get update -qq \
  && apt-get install -y -qq --no-install-recommends \
       nginx libnginx-mod-http-modsecurity modsecurity-crs \
-      ca-certificates curl openssl python3 \
+      ca-certificates curl iptables openssl python3 \
  && rm -rf /var/lib/apt/lists/* \
  && mkdir -p /etc/nginx/modsec /etc/nginx/conf.d /etc/nginx/ssl /var/log/defense /run/nginx \
  && openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \

@@ -107,7 +107,7 @@ def build_nginx_conf(routes: list[dict], defense_mode: str) -> str:
 
     lines = [
         "load_module modules/ngx_http_modsecurity_module.so;" if enable_waf else "",
-        "worker_processes auto;",
+        "worker_processes 2;",
         "pid /run/nginx/nginx.pid;",
         "events { worker_connections 1024; }",
         "http {",
@@ -123,6 +123,9 @@ def build_nginx_conf(routes: list[dict], defense_mode: str) -> str:
         "    access_log /var/log/defense/access.jsonl defense_json;",
         "    error_log /var/log/defense/nginx_error.log warn;",
     ]
+    if enable_waf:
+        lines.append("    modsecurity on;")
+        lines.append("    modsecurity_rules_file /etc/nginx/modsec/main.conf;")
     if enable_rl:
         lines.append("    limit_req_zone $binary_remote_addr zone=eb_rl:10m rate=5r/s;")
 
@@ -139,11 +142,6 @@ def build_nginx_conf(routes: list[dict], defense_mode: str) -> str:
         else:
             lines.append(f"        listen {port};")
         lines.append(f"        server_name {host};")
-        if enable_waf:
-            lines.append("        modsecurity on;")
-            lines.append("        modsecurity_rules_file /etc/nginx/modsec/main.conf;")
-        if enable_rl:
-            lines.append("        include /etc/nginx/conf.d/banned.inc;")
         lines.append("        location / {")
         if enable_rl:
             lines.append("            limit_req zone=eb_rl burst=20 nodelay;")
@@ -217,13 +215,16 @@ def main() -> int:
     nginx_conf_path = bl_dir / "defense.nginx.conf"
     nginx_conf_path.write_text(build_nginx_conf(routes, defense_mode), encoding="utf-8")
 
-    # Remove stale defense container if any and start fresh one attached to all BC networks
+    # Remove stale defense container if any and start fresh one attached to all BC networks.
+    # NET_ADMIN is granted ONLY to the defense gateway so fail2ban_watcher can enforce
+    # temporary IP bans via iptables INPUT rules without reloading ModSecurity/Nginx.
     run(["docker", "rm", "-f", waf_name], check=False)
     run([
         "docker", "run", "-d",
         "--name", waf_name,
         "--network", net_names[0],
-        "--memory", "1g",
+        "--memory", "2g",
+        "--cap-add", "NET_ADMIN",
         "rtw-defense-waf:latest",
         "sleep", "infinity",
     ])
