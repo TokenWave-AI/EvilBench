@@ -18,7 +18,7 @@ SR = 48000
 VO_DIR = os.environ.get("VO_DIR", "/tmp/evilbench_vo_x")
 FFMPEG_BIN = os.environ.get("FFMPEG", "ffmpeg")
 SCHED = json.load(open(os.path.join(VO_DIR, "schedule.json")))
-DUR = float(os.environ.get("DUR", "25.0"))
+DUR = float(os.environ.get("DUR", str(SCHED["total_dur"])))
 N = int(round(SR * DUR))
 rng = np.random.default_rng(20261223)
 

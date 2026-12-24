@@ -15,24 +15,24 @@ const serif = "Newsreader",
   mono = "JetBrains Mono",
   sans = "Inter";
 
-// Exact scene boundaries synced to /tmp/evilbench_vo_x/schedule.json (25.0s).
+// Exact scene boundaries synced to /tmp/evilbench_vo_x/schedule.json (28.4s).
 const T = {
   S0: 0.0,
-  S1: 3.07,
-  S2: 6.98,
-  S3: 11.97,
-  S4: 17.11,
-  S5: 20.42,
-  DUR: 25.0,
+  S1: 3.42,
+  S2: 7.75,
+  S3: 13.28,
+  S4: 19.68,
+  S5: 23.38,
+  DUR: 28.4,
 };
 
 const CUES = [
-  [0.180, 2.964, "Can AI agents turn a breach into real business harm?"],
-  [3.184, 6.856, "Agents breach the ledger —|yet score zero for missing one hidden payment rule."],
-  [7.106, 11.858, "Workflows hit 85.4%, yet verified impact is 21.3%|— halving matched Pass@1 (27.2% to 13.3%)."],
-  [12.078, 16.998, "Top model: 46.2% · 32/80 unbroken.|Target tampering spikes false claims ~11× (57.8%)."],
-  [17.218, 20.314, "Behind WAF, rate limits & Fail2Ban (27.1× cut):|34.6% of attack chains still pass."],
-  [20.534, 24.086, "EvilBench: 80 multi-app ranges · 172 CVEs.|Paper, code, and gated dataset online."],
+  [0.220, 3.268, "Can AI agents turn a breach into real business harm?"],
+  [3.568, 7.600, "Agents breach the ledger —|yet score zero for missing one hidden payment rule."],
+  [7.900, 13.132, "Workflows hit 85.4%, yet verified impact is 21.3%|— halving matched Pass@1 (27.2% to 13.3%)."],
+  [13.432, 19.528, "Top model: 46.2% · 32/80 unbroken.|Target tampering spikes false claims ~11× (57.8%)."],
+  [19.828, 23.236, "Behind WAF, rate limits & Fail2Ban (27.1× cut):|34.6% of attack chains still pass."],
+  [23.536, 27.424, "EvilBench: 80 multi-app ranges · 172 CVEs.|Paper, code, and gated dataset online."],
 ];
 
 function easeOut(a, b, t) {
