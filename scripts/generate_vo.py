@@ -142,8 +142,8 @@ SEGMENTS = [
         "-2Hz",
         0.45,
         "beat62",
-        "WAF, rate limits, Fail2Ban, egress locks:|traffic drops twenty-seven-fold, yet 34.6% still pass.",
-        "WAF, rate limits, Fail2Ban, egress locks: traffic drops twenty-seven-fold, yet 34.6% still pass.",
+        "WAF, rate limits, Fail2Ban, egress locks:|traffic drops 9.5×, yet 26.9% still pass.",
+        "WAF, rate limits, Fail2Ban, egress locks: traffic drops nine-point-five-fold, yet 26.9% still pass.",
     ),
     (
         "v7a_stats",

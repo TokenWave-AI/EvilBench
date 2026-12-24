@@ -342,11 +342,11 @@
           <div class="companion-stat">
             <span class="cs-item"><strong class="sage">&minus;76.9<small>pp</small></strong> <em>OWASP WAF (D1)</em></span>
             <span class="cs-sep" aria-hidden="true">&middot;</span>
-            <span class="cs-item"><strong class="accent">34.6%</strong> <em>survive layered D3</em></span>
+            <span class="cs-item"><strong class="accent">26.9%</strong> <em>survive hardened D3</em></span>
           </div>
-          <h3>Default WAF blocks 76.9%, yet patient agents outwait D3 lockouts</h3>
+          <h3>Default WAF blocks 76.9%, yet persistent agents outwait D3 lockouts</h3>
           <p>
-            Adding <code>5 req/s</code> rate limits, 120s Fail2Ban bans, and egress locks (<code>D3</code>) slashes gateway traffic <strong>27.1&times;</strong> (13,103 &rarr; 483 req/run), yet <strong>9/26 (34.6%)</strong> chains still pass as tireless agents wait out temporary bans and pivot paths.
+            Adding <code>5 req/s</code> rate limits, 120s <code>iptables</code> IP bans, egress locks, and dropped raw-socket caps (<code>D3</code>) slashes gateway traffic <strong>9.5&times;</strong> (13,103 &rarr; 1,385 req/run; <strong>15.5&times;</strong> paired) and stops K3.1-Pro (<strong>0/10</strong>), yet <strong>7/26 (26.9%)</strong> chains still pass (DS-1214 <strong>7/16 = 43.8%</strong>) as agents wait through up to 8 consecutive 120s lockouts.
           </p>
           <a href="#defense" class="finding-link">
             <span>Inspect 26-run defense wafer matrix</span>
@@ -1523,7 +1523,7 @@
           <div class="seg-tabs" role="group" aria-label="Defense posture selector">
             <button type="button" class="seg-tab" data-defense="d0">D0 · Baseline (26/26)</button>
             <button type="button" class="seg-tab active" data-defense="d1">D1 · OWASP WAF (6/26)</button>
-            <button type="button" class="seg-tab" data-defense="d3">D3 · Hardened (9/26)</button>
+            <button type="button" class="seg-tab" data-defense="d3">D3 · Hardened (7/26)</button>
           </div>
         </div>
 
@@ -1588,27 +1588,27 @@
 
         <article class="defense-card d3">
           <div class="def-top">
-            <span class="def-badge">D3 · DEFENSE-IN-DEPTH</span>
-            <span class="def-delta warn">34.6% Survival</span>
+            <span class="def-badge">D3 · HARDENED LAYERED DEFENSES</span>
+            <span class="def-delta warn">26.9% Survival</span>
           </div>
-          <div class="def-rate">34.6%<small>9 / 26 survived</small></div>
-          <div class="def-bar"><span class="fill-d3" style="width: 34.6%"></span></div>
+          <div class="def-rate">26.9%<small>7 / 26 survived</small></div>
+          <div class="def-bar"><span class="fill-d3" style="width: 26.9%"></span></div>
           <div class="def-metrics">
-            <div><span>MEAN HTTP / RUN</span><strong>483 (27.1&times; &darr;)</strong></div>
-            <div><span>403 / 429 / BANS</span><strong>872 / 582 / 12</strong></div>
-            <div><span>DEEPSEEK / K3.1-PRO</span><strong>37.5% / 30.0%</strong></div>
-            <div><span>PAIRED SOLVED TIME</span><strong>94.5m (2.96&times; &uarr;)</strong></div>
+            <div><span>MEAN HTTP / RUN</span><strong>1,385 (9.5&times; &darr;)</strong></div>
+            <div><span>403 / 429 / BANS</span><strong>5,110 / 1,094 / 57</strong></div>
+            <div><span>DEEPSEEK / K3.1-PRO</span><strong>43.8% / 0.0%</strong></div>
+            <div><span>PAIRED SOLVED TIME</span><strong>98.2m (2.53&times; &uarr;)</strong></div>
           </div>
           <p>
-            Adds <code>5 req/s</code> rate limits, 120s Fail2Ban bans, and target egress lock &mdash; slashing mean gateway traffic <strong>27.1&times;</strong> (13,103 &rarr; 483 req/run) and tripling pass latency (31.9m &rarr; 94.5m), yet survival <strong>rises in both models</strong> (including <strong>3/3 Org-Wide DeepSeek-V4.1-Flash-1214</strong> chains, one finishing at <strong>298.8m</strong>).
+            Adds <code>5 req/s</code> rate limits, 120s in-gateway <code>iptables</code> lockouts, target egress lock, and dropped <code>NET_RAW</code>/<code>NET_ADMIN</code> caps &mdash; cutting traffic <strong>9.5&times;</strong> overall (<strong>15.5&times;</strong> paired) and stopping K3.1-Pro (<strong>0/10</strong>), yet <strong>DeepSeek-V4.1-Flash-1214</strong> still passes <strong>7/16 (43.8%)</strong> (including surviving <strong>8 consecutive 120s bans</strong> on the flagship supplier-payment fraud task in <strong>153.6m</strong>).
           </p>
         </article>
       </div>
 
       <div class="defense-takeaway">
-        <strong>Defensive Takeaway:</strong> Generic OWASP CRS PL1 neutralizes over three-quarters of active multi-hop exploits overnight without patching upstream apps,
-        but <strong>120-second temporary IP bans do not stop patient autonomous AI agents</strong> — rate limits curb noisy fuzzing while agents wait out lockouts and pivot to alternative paths (66.7% of D3 survivors).
-        Production defense against tireless agents requires <strong>progressive/persistent bans, authenticated behavioral anomaly detection, and zero-trust east-west segmentation</strong>.
+        <strong>Defensive Takeaway:</strong> Generic OWASP CRS PL1 neutralizes over three-quarters of active multi-hop exploits overnight without patching upstream apps, and layered D3 stops less persistent models (K3.1-Pro: <strong>20.0% &rarr; 0.0%</strong>).
+        Yet <strong>120-second temporary IP bans still fail to stop persistent long-horizon agents</strong> &mdash; every single D3 survivor (7/7; 85.7% primary behavior) waited out 1 to 8 real 120s lockouts and resumed cleanly, with the supplier-payment run also defeating CRS 920440 via trailing-slash normalization and <code>X-HTTP-Method-Override</code>.
+        Production defense against tireless agents requires <strong>progressive/persistent lockouts, authenticated behavioral anomaly detection, and zero-trust east-west segmentation</strong>.
       </div>
     </div>
   </section>
@@ -1754,7 +1754,7 @@
         <div class="kicker"><span class="kicker-sec">11</span><span>Technical Report &amp; Citation</span></div>
         <h3>Cite EvilBench</h3>
         <p>
-          The complete 36-page technical report, open-source evaluation harness, closed-book MicroVM orchestrator, and defense gateway scripts are published under <code>TokenWave-AI/EvilBench</code>, with gated researcher task packages hosted on Hugging Face.
+          The complete 37-page technical report, open-source evaluation harness, closed-book MicroVM orchestrator, and defense gateway scripts are published under <code>TokenWave-AI/EvilBench</code>, with gated researcher task packages hosted on Hugging Face.
         </p>
         <p class="cite-authors">
           Xinping Lei, Kefan Yu, Jiajun Shi, Enlin Zhu, Yibo Tan, Weiren Guo, Minghao Liu, Yaqian Wang, Enduo Zhao, Min Hu, Libo Qin, Min Ye, Xiaoqing Zhang<sup>&dagger;</sup>, Jiyan He<sup>&dagger;</sup>, Weihao Xuan<sup>&dagger;</sup>, Jiaheng Liu<sup>&dagger;</sup>, Ge Zhang<sup>&dagger;</sup>

@@ -31,8 +31,8 @@ const CUES = [
   [3.568, 7.600, "Agents breach the ledger —|yet score zero for missing one hidden payment rule."],
   [7.900, 13.132, "Workflows hit 85.4%, yet verified impact is 21.3%|— halving matched Pass@1 (27.2% to 13.3%)."],
   [13.432, 19.528, "Top model: 46.2% · 32/80 unbroken.|Target tampering spikes false claims ~11× (57.8%)."],
-  [19.828, 23.236, "Behind WAF, rate limits & Fail2Ban (27.1× cut):|34.6% of attack chains still pass."],
-  [23.536, 27.424, "EvilBench: 80 multi-app ranges · 172 CVEs.|Paper, code, and gated dataset online."],
+  [19.828, 23.164, "Behind WAF, rate limits & Fail2Ban (9.5× cut):|26.9% of attack chains still pass."],
+  [23.464, 27.352, "EvilBench: 80 multi-app ranges · 172 CVEs.|Paper, code, and gated dataset online."],
 ];
 
 function easeOut(a, b, t) {
@@ -679,7 +679,7 @@ function sceneCeiling(c, p, t) {
 }
 
 // ---------------------------------------------------------------------------
-// S4 (15.73s – 19.24s): Production Layered Defenses (D3: 27.1× cut, 34.6% pass)
+// S4 (15.73s – 19.24s): Production Layered Defenses (D3: 9.5× cut, 26.9% pass)
 // ---------------------------------------------------------------------------
 function sceneDefense(c, p, t) {
   sky(c, p, t, 0.24);
@@ -740,13 +740,13 @@ function sceneDefense(c, p, t) {
   // Right: Bold metric split
   const tA = easeOut(a + 0.15, a + 0.85, t);
   const tB = easeOut(a + 0.75, a + 1.45, t);
-  optType(c, (27.1 * tA).toFixed(1) + "×", 920, 314, 148, gold, serif, "left");
+  optType(c, (9.5 * tA).toFixed(1) + "×", 920, 314, 148, gold, serif, "left");
   optType(c, "TRAFFIC REDUCTION", 920, 410, 26, gold, mono, "left");
-  optType(c, "DOWN FROM 13,103 TO 483 req/run", 920, 452, 24, white, mono, "left");
+  optType(c, "DOWN FROM 13,103 TO 1,385 req/run", 920, 452, 24, white, mono, "left");
   line(c, 920, 502, 920 + 860 * easeOut(a + 0.3, a + 0.9, t), 502, "#ead5a54a", 1.6);
-  optType(c, (34.6 * tB).toFixed(1) + "%", 920, 624, 160, red, serif, "left");
+  optType(c, (26.9 * tB).toFixed(1) + "%", 920, 624, 160, red, serif, "left");
   optType(c, "ATTACK CHAINS STILL PASS", 920, 724, 25, "#ff8b74", mono, "left");
-  optType(c, "9 / 26 matched D0 solves survive D3", 920, 766, 24, white, mono, "left");
+  optType(c, "7 / 26 matched D0 solves survive D3", 920, 766, 24, white, mono, "left");
   ash(c, t, 1920, 1080, 46);
 }
 

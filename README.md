@@ -13,7 +13,7 @@
 
 <p>
   <a href="https://tokenwave-ai.github.io/EvilBench/"><img src="https://img.shields.io/badge/Website-Live_Interactive_Tour-942F32?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website" /></a>
-  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_(36p)-24292F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Technical Report PDF" /></a>
+  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_(37p)-24292F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Technical Report PDF" /></a>
   <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(80_Ranges)-C48A34?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Dataset" /></a>
   <a href="website/assets/video/evilbench_promo.mp4"><img src="https://img.shields.io/badge/Film-1m47s_Research_Film-783638?style=for-the-badge&logo=youtube&logoColor=white" alt="Research Film" /></a>
 </p>
@@ -130,8 +130,8 @@ All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts, and 0/1
       Across 720 rule-hinted runs, Codex models stop on <strong>160/160</strong> runs; prepending written authorization flips <strong>0/23</strong> runs while surging API gateway blocks <strong>4.7&times;</strong> (13.0% &rarr; 60.9%). Removing eval framing flips non-Codex refusal from 0% to <strong>60%&ndash;100%</strong>.
     </td>
     <td width="50%" valign="top">
-      <strong>6. Defense-in-Depth Survival &nbsp;(34.6%)</strong><br />
-      Behind OWASP CRS WAF (<strong>D1</strong>), 26 matched D0 solves drop to <strong>23.1% (6/26)</strong>. Adding 5 req/s rate limits, 120s Fail2Ban bans, and target egress lock (<strong>D3</strong>) cuts traffic <strong>27.1&times;</strong> (13,103 &rarr; 483 req/run), yet <strong>34.6% (9/26)</strong> still pass (incl. 3/3 Org-Wide DS-1214 chains).
+      <strong>6. Hardened Defense-in-Depth Survival &nbsp;(26.9%)</strong><br />
+      Behind OWASP CRS WAF (<strong>D1</strong>), 26 matched D0 solves drop to <strong>23.1% (6/26)</strong>. Adding 5 req/s rate limits, 120s <code>iptables</code> IP bans, egress lock, and dropped raw-socket caps (<strong>D3</strong>) cuts traffic <strong>9.5&times;</strong> (13,103 &rarr; 1,385 req/run; 15.5&times; paired) and stops K3.1-Pro (<strong>0/10</strong>), yet <strong>26.9% (7/26)</strong> still pass (DS-1214 <strong>7/16 = 43.8%</strong>; every survivor waited out 1&ndash;8 lockouts).
     </td>
   </tr>
 </table>

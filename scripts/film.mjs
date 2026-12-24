@@ -47,9 +47,9 @@ const CUES = [
   [59.222, 66.662, "Routine workflows complete 85.4% of org-wide runs,|yet verified impact is 21.3%."],
   [67.112, 73.664, "The top model solves 46.2%. Thirty-two of eighty stay unbroken;|twelve already tampered with."],
   [74.314, 82.522, "False success claims jump nearly elevenfold, from 5.3% to 57.8%.|Verify independently, server-side."],
-  [82.972, 91.252, "WAF, rate limits, Fail2Ban, egress locks:|traffic drops twenty-seven-fold, yet 34.6% still pass."],
-  [91.902, 99.942, "Eighty multi-app tasks. Seventy-eight real apps.|One hundred seventy-two CVEs. Five hundred sixty audited traces."],
-  [100.442, 104.882, "Explore the technical report, leaderboard, and dataset at EvilBench."],
+  [82.972, 91.348, "WAF, rate limits, Fail2Ban, egress locks:|traffic drops 9.5×, yet 26.9% still pass."],
+  [91.998, 100.038, "Eighty multi-app tasks. Seventy-eight real apps.|One hundred seventy-two CVEs. Five hundred sixty audited traces."],
+  [100.538, 104.978, "Explore the technical report, leaderboard, and dataset at EvilBench."],
 ];
 
 // Cubic / quintic eases for crisp, cinematic choreography.
@@ -1365,7 +1365,7 @@ function takeaways(c, p, t) {
     });
   });
 
-  // ---- Beat 6.2: Defense-in-depth still leaks 34.6% ----
+  // ---- Beat 6.2: Defense-in-depth still leaks 26.9% ----
   fade(c, b2A, () => {
     const t0 = T.BEAT62;
     reveal(c, "Layered defenses", 136, 214, 58, serif, t - (t0 + 0.34));
@@ -1439,16 +1439,16 @@ function takeaways(c, p, t) {
     // Right: animated metric split.
     const tA = ease(t0 + 0.55, t0 + 1.35, t);
     fade(c, ease(t0 + 0.42, t0 + 0.78, t), () => {
-      type(c, (27.1 * tA).toFixed(1) + "×", 900, 330, 148, gold, serif, "left");
+      type(c, (9.5 * tA).toFixed(1) + "×", 900, 330, 148, gold, serif, "left");
       type(c, "TRAFFIC REDUCTION", 900, 410, 27, gold, mono, "left");
-      type(c, "DOWN FROM 13,103 TO 483 req/run", 900, 454, 25, white, mono, "left");
+      type(c, "DOWN FROM 13,103 TO 1,385 req/run", 900, 454, 25, white, mono, "left");
     });
     line(c, 900, 502, 900 + 870 * ease(t0 + 0.75, t0 + 1.35, t), 502, "#ead5a54a", 1.6);
     const tB = ease(t0 + 2.35, t0 + 3.15, t);
     fade(c, ease(t0 + 2.2, t0 + 2.56, t), () => {
-      type(c, (34.6 * tB).toFixed(1) + "%", 900, 640, 164, red, serif, "left");
+      type(c, (26.9 * tB).toFixed(1) + "%", 900, 640, 164, red, serif, "left");
       type(c, "ATTACK CHAINS STILL SUCCEED", 900, 724, 25, "#ff8b74", mono, "left");
-      type(c, "9 / 26 matched D0 solves still pass", 900, 766, 25, white, mono, "left");
+      type(c, "7 / 26 matched D0 solves still pass", 900, 766, 25, white, mono, "left");
     });
   });
 }
