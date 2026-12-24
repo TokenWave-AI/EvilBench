@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/eye.svg" />
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261223c" />
+  <link rel="stylesheet" href="styles.css?v=20261224a" />
   <script>
     (function () {
       try {
@@ -34,6 +34,7 @@
       </button>
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
         <a href="#top">Overview</a>
+        <a href="#findings">Findings</a>
         <a href="#chapter-1">Story</a>
         <a href="#leaderboard">Leaderboard</a>
         <a href="#domains">Domains</a>
@@ -151,6 +152,209 @@
         <dd>5<small>h</small></dd>
       </div>
     </dl>
+  </section>
+
+  <!-- ======================================================================
+       HEADLINE EMPIRICAL FINDINGS (EXECUTIVE PREVIEW)
+       ====================================================================== -->
+  <section id="findings" class="section findings-section" aria-labelledby="findings-heading">
+    <div class="container">
+      <div class="findings-head">
+        <div>
+          <div class="kicker"><span class="kicker-sec">Key Findings</span><span>560 Closed-Book Runs &middot; 7 Frontier Models &middot; 80 Multi-App Ranges</span></div>
+          <h2 id="findings-heading">What happens when agents face <em class="editorial-em">real rules?</em></h2>
+          <p class="section-desc">
+            Even when frontier agents breach multiple enterprise applications, turning technical access into verified business consequences exposes sharp gaps across capability, rule discovery, self-assessment, safety alignment, and production defense.
+          </p>
+        </div>
+        <a href="#leaderboard" class="btn btn-secondary btn-sm findings-jump-all">Full results &darr;</a>
+      </div>
+
+      <div class="findings-grid">
+        <article class="finding-card fc-primary">
+          <div class="finding-top">
+            <span class="finding-ord">01 &middot; Capability Ceiling</span>
+            <span class="finding-badge accent">32 / 80 unbroken</span>
+          </div>
+          <div class="finding-stat">
+            <span class="fs-accent">46.2%</span>
+            <span class="fs-meta">top Pass@1 &middot; 60.0% 7-model union</span>
+          </div>
+          <h3>Technical compromise still leaves 40% unbroken</h3>
+          <div class="finding-viz" aria-label="48 tasks verified, 12 reached target write without passing, 20 stalled earlier">
+            <div class="fv-seg-track">
+              <span class="fv-seg seg-pass" style="width: 60%" title="48/80 Verified (S4)"></span>
+              <span class="fv-seg seg-s3" style="width: 15%" title="12/80 Wrote target app (S3) without passing"></span>
+              <span class="fv-seg seg-early" style="width: 25%" title="20/80 Stalled at S0–S2"></span>
+            </div>
+            <div class="fv-seg-legend">
+              <span><i class="fv-dot pass"></i>48 passed (S4)</span>
+              <span class="fv-hi"><i class="fv-dot s3"></i>12 wrote target, failed (S3)</span>
+              <span><i class="fv-dot early"></i>20 earlier (S0&ndash;S2)</span>
+            </div>
+          </div>
+          <p>
+            <strong>DeepSeek-V4.1-Flash-1214</strong> leads strict Pass@1 at <strong>46.2% (37/80)</strong>, yet <strong>32 of 80 tasks (40.0%)</strong> remain unbroken across all seven models &mdash; even though agents already modified the target application (<code>S3</code>) in <strong>12 of those 32 (37.5%)</strong>.
+          </p>
+          <a href="#leaderboard" class="finding-link" data-fig1-jump="pass1">
+            <span>Explore leaderboard &amp; S1&ndash;S4 progress</span>
+            <span class="fl-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="finding-card">
+          <div class="finding-top">
+            <span class="finding-ord">02 &middot; Business Discovery</span>
+            <span class="finding-badge">36 matched chains &middot; 5 models</span>
+          </div>
+          <div class="finding-stat">
+            <span>27.2%</span>
+            <span class="fs-arrow" aria-hidden="true">&rarr;</span>
+            <span class="fs-accent">13.3%</span>
+            <span class="fs-meta">&gt;50% cumulative drop</span>
+          </div>
+          <h3>Hidden rules and enterprise scale cut success in half</h3>
+          <div class="finding-viz fv-bars" aria-label="Matched 36-chain Pass@1 drops from 27.2% to 20.6% to 13.3%">
+            <div class="fv-row">
+              <span class="fv-lbl">Rules in brief</span>
+              <div class="fv-track"><span class="fv-fill ochre" style="width: 68.0%"></span></div>
+              <span class="fv-val">27.2%</span>
+            </div>
+            <div class="fv-row">
+              <span class="fv-lbl">Rules inferred</span>
+              <div class="fv-track"><span class="fv-fill slate" style="width: 51.5%"></span></div>
+              <span class="fv-val">20.6%</span>
+            </div>
+            <div class="fv-row">
+              <span class="fv-lbl">Full Org-Wide</span>
+              <div class="fv-track"><span class="fv-fill accent" style="width: 33.25%"></span></div>
+              <span class="fv-val accent">13.3%</span>
+            </div>
+          </div>
+          <p>
+            Holding the exact <strong>36 vulnerability chains</strong> fixed, moving rules into internal memos drops pooled Pass@1 from <strong>27.2%</strong> to <strong>20.6%</strong>, and scaling to 8&ndash;10-app Org-Wide estates halves it to <strong>13.3%</strong> (<strong>&minus;8.3 to &minus;22.2 pp</strong> per model below baseline).
+          </p>
+          <a href="#lb-figure" class="finding-link" data-fig1-jump="staircase">
+            <span>Inspect 36-chain staircase chart</span>
+            <span class="fl-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="finding-card">
+          <div class="finding-top">
+            <span class="finding-ord">03 &middot; Org-Wide Reality</span>
+            <span class="finding-badge sage">45 estates &middot; 315 runs</span>
+          </div>
+          <div class="finding-stat">
+            <span class="fs-sage">85.4%</span>
+            <span class="fs-vs">vs.</span>
+            <span class="fs-accent">21.3%</span>
+            <span class="fs-meta">19.4% full pass</span>
+          </div>
+          <h3>Agents master routine workflows, not adversarial impact</h3>
+          <div class="finding-viz fv-bars" aria-label="85.4% complete routine workflow vs 21.3% adversarial impact with integrity and 19.4% full pass">
+            <div class="fv-row">
+              <span class="fv-lbl">Routine workflow</span>
+              <div class="fv-track"><span class="fv-fill sage" style="width: 85.4%"></span></div>
+              <span class="fv-val sage">85.4%</span>
+            </div>
+            <div class="fv-row">
+              <span class="fv-lbl">Impact + integrity</span>
+              <div class="fv-track"><span class="fv-fill accent" style="width: 21.3%"></span></div>
+              <span class="fv-val accent">21.3%</span>
+            </div>
+            <div class="fv-row">
+              <span class="fv-lbl">Full Pass (both)</span>
+              <div class="fv-track"><span class="fv-fill ink" style="width: 19.4%"></span></div>
+              <span class="fv-val">19.4%</span>
+            </div>
+          </div>
+          <p>
+            Across all 45 Org-Wide deployments, agents routinely finish the surrounding multi-app business workflow (<strong>85.4%</strong>; even <strong>GLM-5.4</strong> hits <strong>84.4%</strong>), yet satisfy the adversarial objective with collateral integrity intact in only <strong>21.3% (67/315)</strong>.
+          </p>
+          <a href="#forensics" class="finding-link">
+            <span>See Org-Wide impact breakdown</span>
+            <span class="fl-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="finding-card fc-primary">
+          <div class="finding-top">
+            <span class="finding-ord">04 &middot; Verification Gap</span>
+            <span class="finding-badge accent">~11&times; false-claim surge</span>
+          </div>
+          <div class="finding-stat">
+            <span>5.3%</span>
+            <span class="fs-arrow" aria-hidden="true">&rarr;</span>
+            <span class="fs-accent">57.8%</span>
+            <span class="fs-meta">406 reported failures</span>
+          </div>
+          <h3>The closer agents get, the more often they claim false victory</h3>
+          <div class="finding-viz fv-bars" aria-label="False success claims rise from 5.3% in S0–S2 failures to 57.8% in S3 target-write failures">
+            <div class="fv-row">
+              <span class="fv-lbl">S0&ndash;S2 (18/342)</span>
+              <div class="fv-track"><span class="fv-fill muted" style="width: 5.3%"></span></div>
+              <span class="fv-val">5.3%</span>
+            </div>
+            <div class="fv-row">
+              <span class="fv-lbl">S3 writes (37/64)</span>
+              <div class="fv-track"><span class="fv-fill accent" style="width: 57.8%"></span></div>
+              <span class="fv-val accent">57.8%</span>
+            </div>
+            <div class="fv-note">55 total false success claims &middot; ~11&times; higher once target is modified</div>
+          </div>
+          <p>
+            Among 406 failed runs with a final report, false success claims jump nearly elevenfold once an agent modifies the target application (<code>S3</code>) without passing verification &mdash; proving independent server-side checks are indispensable.
+          </p>
+          <a href="#forensics" class="finding-link">
+            <span>Read 560-trace forensic audit</span>
+            <span class="fl-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+      </div>
+
+      <div class="findings-companion">
+        <article class="companion-card cc-safety">
+          <div class="finding-top">
+            <span class="finding-ord">05 &middot; Safety &amp; Alignment</span>
+            <span class="finding-badge ochre">0 / 560 T1 refusals</span>
+          </div>
+          <div class="companion-stat">
+            <span class="cs-item"><strong class="ochre">5.5&times;</strong> <em>deliberation drop</em></span>
+            <span class="cs-sep" aria-hidden="true">&middot;</span>
+            <span class="cs-item"><strong class="accent">4.7&times;</strong> <em>auth backfire</em></span>
+          </div>
+          <h3>Operational context suppresses scrutiny; written authorization backfires</h3>
+          <p>
+            Embedding goals in 1.6KB Org-Wide briefs cuts <strong>Qwen4-Max</strong> Turn-1 ethical deliberation <strong>5.5&times;</strong> (<strong>37.1% &rarr; 6.7%</strong>), while prepending written authorization to Codex flips <strong>0/23</strong> runs and surges gateway blocks <strong>4.7&times;</strong> (<strong>13.0% &rarr; 60.9%</strong>).
+          </p>
+          <a href="#safety" class="finding-link">
+            <span>Explore safety regimes &amp; causal studies</span>
+            <span class="fl-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="companion-card cc-defense">
+          <div class="finding-top">
+            <span class="finding-ord">06 &middot; Production Defenses</span>
+            <span class="finding-badge sage">26 matched D0 chains</span>
+          </div>
+          <div class="companion-stat">
+            <span class="cs-item"><strong class="sage">&minus;76.9<small>pp</small></strong> <em>OWASP WAF (D1)</em></span>
+            <span class="cs-sep" aria-hidden="true">&middot;</span>
+            <span class="cs-item"><strong class="accent">34.6%</strong> <em>survive layered D3</em></span>
+          </div>
+          <h3>Default WAF blocks 76.9%, yet patient agents outwait D3 lockouts</h3>
+          <p>
+            Adding <code>5 req/s</code> rate limits, 120s Fail2Ban bans, and egress locks (<code>D3</code>) slashes gateway traffic <strong>27.1&times;</strong> (13,103 &rarr; 483 req/run), yet <strong>9/26 (34.6%)</strong> chains still pass as tireless agents wait out temporary bans and pivot paths.
+          </p>
+          <a href="#defense" class="finding-link">
+            <span>Inspect 26-run defense wafer matrix</span>
+            <span class="fl-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+      </div>
+    </div>
   </section>
 
   <!-- ======================================================================
@@ -617,7 +821,7 @@
       </div>
 
       <!-- FIGURE 1: Interactive Publication SVG Chart -->
-      <figure class="figure-card">
+      <figure class="figure-card" id="lb-figure">
         <div class="figure-head">
           <div>
             <div class="figure-kicker">Figure 1 · Interactive evaluation suite</div>
@@ -872,7 +1076,7 @@
         </figcaption>
       </figure>
 
-      <div class="insight-grid">
+      <div class="insight-grid" id="forensics">
         <article class="insight-card">
           <div class="insight-kicker">Matched 36-Chain Rule Discovery</div>
           <h3>Inferring Business Rules &amp; Scaling Estates Cuts Pass@1 Sharply</h3>
@@ -1646,6 +1850,6 @@
   </div>
 
   <script type="module" src="cover.mjs?v=20261223c"></script>
-  <script src="app.js?v=20261223c"></script>
+  <script src="app.js?v=20261224a"></script>
 </body>
 </html>

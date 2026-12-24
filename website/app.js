@@ -610,6 +610,11 @@
       renderFig1(btn.dataset.fig1);
     });
   });
+  document.querySelectorAll("[data-fig1-jump]").forEach((link) => {
+    link.addEventListener("click", () => {
+      renderFig1(link.dataset.fig1Jump);
+    });
+  });
   compactChart.addEventListener("change", () => {
     const a1 = document.querySelector("[data-fig1].active");
     if (a1) renderFig1(a1.dataset.fig1);
