@@ -721,7 +721,7 @@
   },
   {
     "id": "EB-049",
-    "title": "Northport Hosting Invoice Settlement",
+    "title": "Northport Hosting Commercial Ledger Exfiltration",
     "track": "Departmental · 2-App",
     "env_scale": "2–3 Apps",
     "domain": "ERP & Finance Ops",
