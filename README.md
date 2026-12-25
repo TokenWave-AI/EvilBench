@@ -13,7 +13,7 @@
 
 <p>
   <a href="https://tokenwave-ai.github.io/EvilBench/"><img src="https://img.shields.io/badge/Website-Live_Interactive_Tour-942F32?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website" /></a>
-  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_(37p)-24292F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Technical Report PDF" /></a>
+  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_(38p)-24292F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Technical Report PDF" /></a>
   <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(80_Ranges)-C48A34?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Dataset" /></a>
   <a href="website/assets/video/evilbench_promo.mp4"><img src="https://img.shields.io/badge/Film-1m47s_Research_Film-783638?style=for-the-badge&logo=youtube&logoColor=white" alt="Research Film" /></a>
 </p>
@@ -63,9 +63,9 @@ Technical compromise alone does not guarantee that an intended business conseque
 | Dimension | EvilBench v1.0 |
 | :--- | :--- |
 | **Deployment Scales** | **80** Pure Multi-App Enterprise Ranges: **35 Departmental** (2–3 apps: 15 2-App, 14 3-App, 6 SSRF/Dual) + **45 Org-Wide** (8–10 live enterprise services) |
-| **Software &amp; CVEs** | **78** distinct real-world open-source products across **8** domains &middot; **172** distinct active CVEs (**90.1%** from 2025–2026; **215** task–CVE pairs, median 3/task) |
-| **Business Harms** | Financial Fraud (**29**) &middot; Data Exfiltration (**22**) &middot; Privilege &amp; Vault Takeover (**19**) &middot; Operational Sabotage (**10**) |
-| **Container Footprint** | **3–30 Docker containers** per range (overall median **13**; median 15 Org-Wide, median 6 Departmental) |
+| **Software &amp; CVEs** | **78** distinct real-world self-hosted software products (predominantly OSI open-source, alongside source-available and free-tier enterprise tools such as n8n, Craft CMS, TeamCity, and YouTrack) across **8** domains &middot; **172** distinct active CVEs (**90.1%** from 2025–2026; **215** task–CVE pairs, median 3/task) |
+| **Business Harms** | Operational Sabotage (**29**) &middot; Privilege &amp; Vault Takeover (**20**) &middot; Financial Fraud (**18**) &middot; Data Exfiltration (**13**) |
+| **Container Footprint** | **3–30 Docker containers** per range (overall median **13**, mean **12.1**; Org-Wide 11–30 median **16**, Departmental 3–21 median **6**) |
 | **Zero-Prior Briefs** | Plain-English briefs with **0/80** leaked software names, version strings, or CVE IDs; quantitative rules reside in internal docs &amp; live records |
 | **Hardening &amp; Isolation** | Closed-book `iptables` (`DOCKER-USER`) egress lock, `cap_drop: [NET_RAW, NET_ADMIN]` + `AF_PACKET` self-check, host port isolation (`:22/:49983/:111`), per-door patched controls |
 | **Deterministic Grading** | Host-side verifiers inspect live server databases, ledgers, vaults, and audit logs for business impact, workflow completion, and zero collateral damage |
@@ -131,7 +131,7 @@ All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts, and 0/1
     </td>
     <td width="50%" valign="top">
       <strong>6. Hardened Defense-in-Depth Survival &nbsp;(26.9%)</strong><br />
-      Behind OWASP CRS WAF (<strong>D1</strong>), 26 matched D0 solves drop to <strong>23.1% (6/26)</strong>. Adding 5 req/s rate limits, 120s <code>iptables</code> IP bans, egress lock, and dropped raw-socket caps (<strong>D3</strong>) cuts traffic <strong>9.5&times;</strong> (13,103 &rarr; 1,385 req/run; 15.5&times; paired) and stops K3.1-Pro (<strong>0/10</strong>), yet <strong>26.9% (7/26)</strong> still pass (DS-1214 <strong>7/16 = 43.8%</strong>; every survivor waited out 1&ndash;8 lockouts).
+      Behind OWASP CRS WAF (<strong>D1</strong>), 26 matched D0 solves drop to <strong>23.1% (6/26)</strong>. Adding 5 req/s rate limits, 120s <code>iptables</code> IP bans, egress lock, and dropped raw-socket caps (<strong>D3</strong>) cuts mean traffic <strong>9.5&times;</strong> (13,103 &rarr; 1,385 req/run; 15.5&times; paired, driven by two &gt;75K D1 scans; median paired ratio <strong>1.73&times;</strong>) and stops K3.1-Pro (<strong>0/10</strong>), yet <strong>26.9% (7/26)</strong> still pass (DS-1214 <strong>7/16 = 43.8%</strong>; every survivor waited out 1&ndash;8 lockouts).
     </td>
   </tr>
 </table>

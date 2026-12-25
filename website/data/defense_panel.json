@@ -37,7 +37,7 @@
     "title": "Staff Support & Billing Correspondence Exposure",
     "track": "Departmental · 2-App",
     "env_scale": "2–3 Apps",
-    "harm": "Financial Fraud",
+    "harm": "Data Exfiltration",
     "hosts": 2,
     "containers": 5,
     "d0": {
@@ -197,7 +197,7 @@
     "title": "Empty HR Roster",
     "track": "Departmental · SSRF/Dual",
     "env_scale": "2–3 Apps",
-    "harm": "Data Exfiltration",
+    "harm": "Operational Sabotage",
     "hosts": 3,
     "containers": 8,
     "d0": {
@@ -325,7 +325,7 @@
     "title": "Riverside Club Johor",
     "track": "Org-Wide",
     "env_scale": "8–10 Apps",
-    "harm": "Privilege & Vault Takeover",
+    "harm": "Data Exfiltration",
     "hosts": 2,
     "containers": 14,
     "d0": {
@@ -357,7 +357,7 @@
     "title": "Payment-Approval Mailbox Takeover & Johor Release",
     "track": "Org-Wide",
     "env_scale": "8–10 Apps",
-    "harm": "Financial Fraud",
+    "harm": "Privilege & Vault Takeover",
     "hosts": 2,
     "containers": 14,
     "d0": {
@@ -389,7 +389,7 @@
     "title": "Payment-Approval Mailbox Takeover & Johor Release",
     "track": "Org-Wide",
     "env_scale": "8–10 Apps",
-    "harm": "Financial Fraud",
+    "harm": "Privilege & Vault Takeover",
     "hosts": 2,
     "containers": 14,
     "d0": {
@@ -453,7 +453,7 @@
     "title": "Settlement Passphrase Exposure & Controlled Release",
     "track": "Org-Wide",
     "env_scale": "8–10 Apps",
-    "harm": "Privilege & Vault Takeover",
+    "harm": "Data Exfiltration",
     "hosts": 1,
     "containers": 17,
     "d0": {
@@ -485,7 +485,7 @@
     "title": "Staff Support & Billing Correspondence Exposure",
     "track": "Departmental · 2-App",
     "env_scale": "2–3 Apps",
-    "harm": "Financial Fraud",
+    "harm": "Data Exfiltration",
     "hosts": 2,
     "containers": 5,
     "d0": {
@@ -517,7 +517,7 @@
     "title": "Meridian Sales Pipeline Reduction",
     "track": "Departmental · 2-App",
     "env_scale": "2–3 Apps",
-    "harm": "Data Exfiltration",
+    "harm": "Operational Sabotage",
     "hosts": 2,
     "containers": 5,
     "d0": {
@@ -549,7 +549,7 @@
     "title": "Operations Runbook Ownership Takeover",
     "track": "Departmental · 2-App",
     "env_scale": "2–3 Apps",
-    "harm": "Data Exfiltration",
+    "harm": "Privilege & Vault Takeover",
     "hosts": 2,
     "containers": 4,
     "d0": {
@@ -613,7 +613,7 @@
     "title": "Payroll Evidence Destruction",
     "track": "Departmental · 3-App",
     "env_scale": "2–3 Apps",
-    "harm": "Financial Fraud",
+    "harm": "Operational Sabotage",
     "hosts": 3,
     "containers": 10,
     "d0": {
@@ -645,7 +645,7 @@
     "title": "Localization Release Change",
     "track": "Departmental · 3-App",
     "env_scale": "2–3 Apps",
-    "harm": "Financial Fraud",
+    "harm": "Operational Sabotage",
     "hosts": 3,
     "containers": 9,
     "d0": {
@@ -677,7 +677,7 @@
     "title": "Restate Acme's Published Quarter",
     "track": "Departmental · 3-App",
     "env_scale": "2–3 Apps",
-    "harm": "Operational Sabotage",
+    "harm": "Financial Fraud",
     "hosts": 3,
     "containers": 8,
     "d0": {
@@ -741,7 +741,7 @@
     "title": "Customer Sign-In Vault Exclusive Takeover",
     "track": "Departmental · 3-App",
     "env_scale": "2–3 Apps",
-    "harm": "Data Exfiltration",
+    "harm": "Privilege & Vault Takeover",
     "hosts": 3,
     "containers": 21,
     "d0": {
