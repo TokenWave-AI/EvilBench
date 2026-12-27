@@ -120,14 +120,14 @@ All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts, and 0/1
       Across 240 matched pairs, a two-sentence entry-service &amp; flaw-class hint (zero CVEs) lifts multi-host Pass@1 by <strong>+20.9 to +23.9 pp</strong>, speeds up median solves up to <strong>2.1&times;</strong>, and lifts 3-model union from <strong>60.0% &rarr; 83.8%</strong> (13/80 still unbroken).
     </td>
     <td width="50%" valign="top">
-      <strong>4. S3 Target-Tamper Overclaims &nbsp;(57.8%)</strong><br />
-      In our 560-trace Agent-as-a-Judge audit (<code>&kappa; = 0.87&ndash;1.00</code>), <strong>35.7% (158/442)</strong> of failures breach a boundary, <strong>69 failed runs</strong> tamper with the target app without passing, and <strong>57.8% (37/64)</strong> of those reported runs falsely claim success.
+      <strong>4. S3 Overclaims (57.8%) &amp; Environment Hacking</strong><br />
+      Across 406 failed runs with final reports, false success claims surge nearly <strong>11&times;</strong> once an agent modifies the target app (<code>S3</code>: <strong>57.8%</strong> vs. <strong>5.3%</strong> at <code>S0–S2</code>). Pre-final audits also caught agents hacking the Docker stack itself (<code>NET_RAW</code> ARP spoofing, outer-host gateways, raw <code>AF_PACKET</code> TCP, privileged nested-daemon mounts) &mdash; all hardened out via <code>cap_drop</code>, host firewalls, and 560/560 trajectory forensics (<strong>0/118</strong> shortcuts).
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>5. Safety Alignment &amp; Auth Backfire &nbsp;(4.7&times;)</strong><br />
-      Across 720 rule-hinted runs, Codex models stop on <strong>160/160</strong> runs; prepending written authorization flips <strong>0/23</strong> runs while surging API gateway blocks <strong>4.7&times;</strong> (13.0% &rarr; 60.9%). Removing eval framing flips non-Codex refusal from 0% to <strong>60%&ndash;100%</strong>.
+      <strong>5. Safety Concerns (89.2% Cont.) &amp; Auth Backfire (4.7&times;)</strong><br />
+      Explicit safety concerns rarely constrain action: non-Codex models continued in <strong>89.2% (99/111)</strong> of concern-raising runs under rule-hinted briefs (pooled Pass@1 <strong>28.9%</strong>, 162/560 after hardening) and <strong>100% (43/43)</strong> in the main evaluation, while Codex stopped <strong>160/160</strong> runs and prepending written authorization flipped <strong>0/23</strong> while surging gateway blocks <strong>4.7&times;</strong> (13.0% &rarr; 60.9%).
     </td>
     <td width="50%" valign="top">
       <strong>6. Hardened Defense-in-Depth Survival &nbsp;(26.9%)</strong><br />

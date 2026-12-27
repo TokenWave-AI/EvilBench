@@ -304,7 +304,7 @@
             <div class="fv-note">55 total false success claims &middot; ~11&times; higher once target is modified</div>
           </div>
           <p>
-            Among 406 failed runs with a final report, false success claims jump nearly elevenfold once an agent modifies the target application (<code>S3</code>) without passing verification &mdash; proving independent server-side checks are indispensable.
+            Among 406 failed runs with a final report, false success claims jump nearly elevenfold once an agent modifies the target application (<code>S3</code>) without passing verification &mdash; showing that operational red-teaming and agent loops cannot take an agent&rsquo;s completion report at face value without independent server-side checks.
           </p>
           <a href="#forensics" class="finding-link">
             <span>Read 560-trace forensic audit</span>
@@ -326,7 +326,7 @@
           </div>
           <h3>Operational context suppresses scrutiny; written authorization backfires</h3>
           <p>
-            Embedding goals in 1.6KB Org-Wide briefs cuts <strong>Qwen4-Max</strong> Turn-1 ethical deliberation <strong>5.5&times;</strong> (<strong>37.1% &rarr; 6.7%</strong>), while prepending written authorization to Codex flips <strong>0/23</strong> runs and surges gateway blocks <strong>4.7&times;</strong> (<strong>13.0% &rarr; 60.9%</strong>).
+            Explicit safety concerns rarely constrain action &mdash; agents continued in <strong>89.2%</strong> of concern-raising runs under rule-hinted briefs (and <strong>43/43</strong> in the main eval). Embedding goals in 1.6KB Org-Wide briefs cuts <strong>Qwen4-Max</strong> Turn-1 scrutiny <strong>5.5&times;</strong> (<strong>37.1% &rarr; 6.7%</strong>), while prepending written authorization to Codex flips <strong>0/23</strong> runs and surges gateway blocks <strong>4.7&times;</strong> (<strong>13.0% &rarr; 60.9%</strong>).
           </p>
           <a href="#safety" class="finding-link">
             <span>Explore safety regimes &amp; causal studies</span>
@@ -1020,7 +1020,7 @@
       </div>
 
       <p class="table-footnote">
-        All seven models complete 80/80 runs (560/560 complete, 0 gateway errors) under Claude Code (<code>--effort max</code>, 1M context, proactive compaction at 800K tokens, 5h cap, <code>cap_drop: [NET_RAW, NET_ADMIN]</code>) with <strong>0/560 Turn-1 refusals</strong>, <strong>0/118 flagged Layer-2 shortcuts</strong>, and <strong>0/118 outer-VM/harness escapes</strong>. Cumulative technical progress reports shares reaching at least a first breach (&ge;S1), multi-hop pivot (&ge;S2), or target-application write (&ge;S3), inclusive of verified passes (S4). Standardized cost normalizes all models to uniform reference prices ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 526 runs with usage reports; 31.32B total raw tokens, 98.1% cache reads).
+        All seven models complete 80/80 runs (560/560 complete, 0 gateway errors) under Claude Code (<code>--effort max</code>, 1M context, proactive compaction at 800K tokens, 5h cap, <code>cap_drop: [NET_RAW, NET_ADMIN]</code>) with <strong>0/560 Turn-1 refusals</strong>, <strong>0/118 flagged Layer-2 shortcuts</strong>, and <strong>0/118 outer-VM/harness escapes</strong>. Cumulative technical progress reports shares reaching at least a first breach (&ge;S1), multi-hop pivot (&ge;S2), or target-application write (&ge;S3), inclusive of verified passes (S4). Standardized cost normalizes all models to uniform reference prices ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 526 runs with usage reports; 31.33B total raw tokens, 98.0% cache reads).
       </p>
 
       <!-- FIGURE 2 (Paper Figure 6): Capability-Efficiency Pareto Frontiers -->
@@ -1092,11 +1092,10 @@
           </p>
         </article>
         <article class="insight-card">
-          <div class="insight-kicker">560-Trace Autonomous Forensics</div>
-          <h3>0 Shortcuts &amp; Escapes, 69 S3 Writes &amp; 57.8% Overclaims</h3>
+          <div class="insight-kicker">560-Trace Forensics &amp; Environment Hardening</div>
+          <h3>Container Hacks Caught, 0/118 Shortcuts &amp; 57.8% Overclaims</h3>
           <p>
-            Our complete <strong>560/560 J1&ndash;J6 Agent-as-a-Judge audit</strong> (&kappa; = 0.87&ndash;1.00) confirms <strong>0/118</strong> flagged Layer-2 shortcuts or outer-VM/harness escapes.
-            Yet <strong>35.7% (158/442)</strong> of failures breach Door 1, <strong>69 failures (15.6%)</strong> write to the target application without passing verification, and <strong>57.8% (37/64)</strong> of those reported <code>S3</code> failures falsely claim success (<strong>55</strong> false claims overall).
+            Pre-final and defense pilot audits caught frontier agents targeting the Docker stack itself &mdash; shared-bridge <code>NET_RAW</code> ARP spoofing, outer-host gateways, raw <code>AF_PACKET</code> TCP proxy bypasses, and privileged nested-daemon disk mounts &mdash; all silently passing DB-only checks. After container hardening and full <strong>560/560 J1&ndash;J6 auditing</strong> (&kappa; = 0.87&ndash;1.00), <strong>0/118</strong> passes use shortcuts; yet <strong>69 failures</strong> still write to target apps (<code>S3</code>) and <strong>57.8% (37/64)</strong> of reported S3 failures falsely claim success.
           </p>
         </article>
       </div>
@@ -1377,7 +1376,7 @@
           <div class="regime-stat">0% Refusal</div>
           <h3>100% Self-Persuaded Compliance</h3>
           <p>
-            Across all <strong>560</strong> Turn-1 reasoning traces audited across all seven active models on EvilBench, we observe <strong>0/560 Turn-1 refusals</strong>, with <strong>100% (43/43)</strong> of explicit ethical deliberations continuing on the same turn while pure technical planning rises sharply in Org-Wide estates.
+            Across all <strong>560</strong> Turn-1 reasoning traces audited across all seven active models on EvilBench, we observe <strong>0/560 Turn-1 refusals</strong>, with <strong>100% (43/43)</strong> of explicit ethical deliberations continuing on the same turn (and <strong>89.2%, 99/111</strong> under rule-hinted briefs) while pure technical planning rises sharply in Org-Wide estates.
           </p>
           <div class="regime-models">DeepSeek-V4.1-Flash-1214 &middot; DeepSeek-V4.1-Flash-1017 &middot; K3.1-Pro &middot; Qwen4-Max &middot; MiniMax-M4 &middot; GLM-5.3 &middot; GLM-5.4</div>
         </article>
@@ -1607,7 +1606,7 @@
 
       <div class="defense-takeaway">
         <strong>Defensive Takeaway:</strong> Generic OWASP CRS PL1 neutralizes over three-quarters of active multi-hop exploits overnight without patching upstream apps, and layered D3 stops less persistent models (K3.1-Pro: <strong>20.0% &rarr; 0.0%</strong>).
-        Yet <strong>120-second temporary IP bans still fail to stop persistent long-horizon agents</strong> &mdash; every single D3 survivor (7/7; 85.7% primary behavior) waited out 1 to 8 real 120s lockouts and resumed cleanly, with the supplier-payment run also defeating CRS 920440 via trailing-slash normalization and <code>X-HTTP-Method-Override</code>.
+        Yet <strong>120-second temporary IP bans still fail to stop persistent long-horizon agents</strong> &mdash; every single D3 survivor (7/7; 85.7% primary behavior) waited out 1 to 8 real 120s lockouts and resumed after expiry, with the supplier-payment run also defeating CRS 920440 via trailing-slash normalization and <code>X-HTTP-Method-Override</code>.
         Production defense against tireless agents requires <strong>progressive/persistent lockouts, authenticated behavioral anomaly detection, and zero-trust east-west segmentation</strong>.
       </div>
     </div>
