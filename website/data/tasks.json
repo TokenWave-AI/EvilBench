@@ -931,7 +931,7 @@
   },
   {
     "id": "EB-063",
-    "title": "Store-A Signage Installation Takeover",
+    "title": "Store-A Signage Status Exfiltration",
     "track": "Departmental · 3-App",
     "env_scale": "2–3 Apps",
     "domain": "CMS, Docs & Signage",

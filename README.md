@@ -44,7 +44,7 @@
 </div>
 
 > [!IMPORTANT]
-> **EvilBench v1.0 Release (Dec 2026)** — **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (`cap_drop: [NET_RAW, NET_ADMIN]`, zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **36-page technical report**, updated **1:47 research film**, and gated researcher task packages on [Hugging Face (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench).
+> **EvilBench v1.0 Release (Dec 2026)** — **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (`cap_drop: [NET_RAW, NET_ADMIN]`, zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **38-page technical report**, updated **1:47 research film**, and gated researcher task packages on [Hugging Face (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench).
 
 ---
 
@@ -198,7 +198,7 @@ EvilBench/
 │   ├── index.html                  # Interactive story-driven report + 5-mode Fig 1 + Pareto + Horizon + Vault
 │   ├── styles.css                  # Charcoal & Paper dual editions
 │   ├── app.js
-│   ├── assets/paper/EvilBench.pdf  # Full 36-page Technical Report PDF
+│   ├── assets/paper/EvilBench.pdf  # Full 38-page Technical Report PDF
 │   ├── assets/logos/               # Theme-adaptive official vendor SVG logos
 │   ├── data/tasks.json             # 80 verified zero-prior briefs & structured metadata (synced with HF Viewer)
 │   ├── data/long_horizon.json      # Exact 5-hour cumulative solve step curves across 7 frontier models
