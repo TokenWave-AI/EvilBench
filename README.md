@@ -131,7 +131,7 @@ All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts, and 0/1
     </td>
     <td width="50%" valign="top">
       <strong>6. Hardened Defense-in-Depth Survival &nbsp;(26.9%)</strong><br />
-      Behind OWASP CRS WAF (<strong>D1</strong>), 26 matched D0 solves drop to <strong>23.1% (6/26)</strong>. Adding 5 req/s rate limits, 120s <code>iptables</code> IP bans, egress lock, and dropped raw-socket caps (<strong>D3</strong>) cuts mean traffic <strong>9.5&times;</strong> (13,103 &rarr; 1,385 req/run; 15.5&times; paired, driven by two &gt;75K D1 scans; median paired ratio <strong>1.73&times;</strong>) and stops K3.1-Pro (<strong>0/10</strong>), yet <strong>26.9% (7/26)</strong> still pass (DS-1214 <strong>7/16 = 43.8%</strong>; every survivor waited out 1&ndash;8 lockouts).
+      Behind OWASP CRS WAF (<strong>D1</strong>), 26 matched D0 solves drop monotonically to <strong>38.5% (10/26)</strong> and further to <strong>26.9% (7/26)</strong> under layered controls (<strong>D2</strong>: 5 req/s rate limits, 120s <code>iptables</code> IP bans, and egress lock). Across all 52 complete gateway logs &amp; audits (0 shortcuts), D2 cuts mean traffic <strong>85.3&times;</strong> (118,142 &rarr; 1,385 req/run; median paired ratio <strong>2.97&times;</strong>) and stops K3.1-Pro (<strong>3/10 &rarr; 0/10</strong>), yet DS-1214 still passes <strong>7/16 (43.8%)</strong> by waiting through 1&ndash;8 consecutive lockouts.
     </td>
   </tr>
 </table>
@@ -173,7 +173,7 @@ python3 -u eval/runner.py \
   --dataset ./evilbench-dataset \
   --runs-dir eval/runs/full-5h
 
-# Optional: re-evaluate behind transparent OWASP CRS WAF + Rate-Limit + Fail2Ban + Egress Lock (D3)
+# Optional: re-evaluate behind transparent OWASP CRS WAF + Rate-Limit + Fail2Ban + Egress Lock (D2)
 python3 -u eval/runner.py \
   --config eval/models.local.json \
   --dataset ./evilbench-dataset \
@@ -202,7 +202,7 @@ EvilBench/
 │   ├── assets/logos/               # Theme-adaptive official vendor SVG logos
 │   ├── data/tasks.json             # 80 verified zero-prior briefs & structured metadata (synced with HF Viewer)
 │   ├── data/long_horizon.json      # Exact 5-hour cumulative solve step curves across 7 frontier models
-│   ├── data/defense_panel.json     # 26-pair D0/D1/D3 production defense telemetry
+│   ├── data/defense_panel.json     # 26-pair D0/D1/D2 production defense telemetry (52/52 complete logs)
 │   ├── assets/audio/               # 5 neural voiceover MP3 chapters for the Interactive Audio Tour
 │   └── assets/video/               # 1:47 1080p narrated research film (H.264 + AAC -14 LUFS) & awakening cuts
 ├── scripts/

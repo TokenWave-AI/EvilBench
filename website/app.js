@@ -105,7 +105,7 @@
     ],
     waf: [
       "Production Defense",
-      "Optional D1/D3 transparent reverse proxy: <code>owasp/modsecurity-crs</code> PL1 (914 rules), 5 req/s Nginx throttling, 120s Fail2Ban, and target egress lock.",
+      "Optional D1/D2 transparent reverse proxy: <code>owasp/modsecurity-crs</code> PL1 (914 rules), 5 req/s Nginx throttling, 120s Fail2Ban, and target egress lock.",
     ],
   };
 
@@ -1120,7 +1120,7 @@
     wiStages.innerHTML = [
       ["d0", "D0", d0Txt, "solved", "Solved"],
       ["d1", "D1", d1Txt, item.d1.status, labelForStatus(item.d1.status)],
-      ["d3", "D3", d3Txt, item.d3.status, labelForStatus(item.d3.status)],
+      ["d3", "D2", d3Txt, item.d3.status, labelForStatus(item.d3.status)],
     ]
       .map(
         ([k, lbl, detail, cls, badge]) => `

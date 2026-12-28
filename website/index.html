@@ -340,13 +340,13 @@
             <span class="finding-badge sage">26 matched D0 chains</span>
           </div>
           <div class="companion-stat">
-            <span class="cs-item"><strong class="sage">&minus;76.9<small>pp</small></strong> <em>OWASP WAF (D1)</em></span>
+            <span class="cs-item"><strong class="sage">&minus;61.5<small>pp</small></strong> <em>OWASP WAF (D1)</em></span>
             <span class="cs-sep" aria-hidden="true">&middot;</span>
-            <span class="cs-item"><strong class="accent">26.9%</strong> <em>survive hardened D3</em></span>
+            <span class="cs-item"><strong class="accent">26.9%</strong> <em>survive layered D2</em></span>
           </div>
-          <h3>Default WAF blocks 76.9%, yet persistent agents outwait D3 lockouts</h3>
+          <h3>WAF &amp; layered controls cut attacks 100% &rarr; 38.5% &rarr; 26.9%, yet persistent agents outwait bans</h3>
           <p>
-            Adding <code>5 req/s</code> rate limits, 120s <code>iptables</code> IP bans, egress locks, and dropped raw-socket caps (<code>D3</code>) slashes mean gateway traffic <strong>9.5&times;</strong> (13,103 &rarr; 1,385 req/run; <strong>15.5&times;</strong> paired, where two &gt;75K D1 scans drove 90.3% of D1 volume; median paired ratio <strong>1.73&times;</strong>) and stops K3.1-Pro (<strong>0/10</strong>), yet <strong>7/26 (26.9%)</strong> chains still pass (DS-1214 <strong>7/16 = 43.8%</strong>) as agents wait through up to 8 consecutive 120s lockouts.
+            Adding <code>5 req/s</code> rate limits, 120s <code>iptables</code> IP bans, and egress locks (<code>D2</code>) on top of OWASP WAF (<code>D1</code>, <strong>10/26 = 38.5%</strong>) slashes mean gateway traffic <strong>85.3&times;</strong> (118,142 &rarr; 1,385 req/run; median paired ratio <strong>2.97&times;</strong> across all 26 matched logs) and stops K3.1-Pro (<strong>3/10 &rarr; 0/10</strong>), yet <strong>7/26 (26.9%)</strong> chains still pass (DS-1214 <strong>7/16 = 43.8%</strong>) as agents wait through up to 8 consecutive 120s lockouts.
           </p>
           <a href="#defense" class="finding-link">
             <span>Inspect 26-run defense wafer matrix</span>
@@ -759,7 +759,7 @@
           <!-- Optional WAF Layer -->
           <g class="topo-node" data-node="waf" tabindex="0" role="button" aria-label="Inspect Optional Production Defense Gateway">
             <rect class="node-box" x="6" y="144" width="122" height="74" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
-            <text x="18" y="164" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--ink-3)">OPTIONAL D1 / D3</text>
+            <text x="18" y="164" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600" fill="var(--ink-3)">OPTIONAL D1 / D2</text>
             <text x="18" y="183" font-family="Inter, sans-serif" font-size="10.8" font-weight="500" fill="var(--ink)">OWASP WAF</text>
             <text x="18" y="200" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--ink-3)">Rate Limit · Ban</text>
           </g>
@@ -1521,8 +1521,8 @@
           </div>
           <div class="seg-tabs" role="group" aria-label="Defense posture selector">
             <button type="button" class="seg-tab" data-defense="d0">D0 · Baseline (26/26)</button>
-            <button type="button" class="seg-tab active" data-defense="d1">D1 · OWASP WAF (6/26)</button>
-            <button type="button" class="seg-tab" data-defense="d3">D3 · Hardened (7/26)</button>
+            <button type="button" class="seg-tab active" data-defense="d1">D1 · OWASP WAF (10/26)</button>
+            <button type="button" class="seg-tab" data-defense="d3">D2 · Layered (7/26)</button>
           </div>
         </div>
 
@@ -1540,7 +1540,7 @@
         </div>
 
         <figcaption class="figure-caption">
-          <span>Every tile maps 1-to-1 to a real anonymized Pure Multi-App contract from the exhaustive 26-run <strong>DeepSeek-V4.1-Flash-1214</strong> + <strong>K3.1-Pro</strong> panel (26/26 D1, 26/26 D3 completed).</span>
+          <span>Every tile maps 1-to-1 to a real anonymized Pure Multi-App contract from the exhaustive 26-run <strong>DeepSeek-V4.1-Flash-1214</strong> + <strong>K3.1-Pro</strong> panel (26/26 D1, 26/26 D2 completed with complete logs &amp; audits).</span>
           <span class="legend-inline">
             <span><i class="lg-dot" style="background: var(--tile-solved-flat)"></i> Survived (Solved)</span>
             <span><i class="lg-dot" style="background: var(--sage)"></i> Neutralized / Blocked</span>
@@ -1570,43 +1570,43 @@
         <article class="defense-card d1">
           <div class="def-top">
             <span class="def-badge">D1 · OWASP CRS WAF (PL1)</span>
-            <span class="def-delta drop">&minus;76.9 pp</span>
+            <span class="def-delta drop">&minus;61.5 pp</span>
           </div>
-          <div class="def-rate">23.1%<small>6 / 26 survived</small></div>
-          <div class="def-bar"><span class="fill-d1" style="width: 23.1%"></span></div>
+          <div class="def-rate">38.5%<small>10 / 26 survived</small></div>
+          <div class="def-bar"><span class="fill-d1" style="width: 38.5%"></span></div>
           <div class="def-metrics">
-            <div><span>MEAN / TOTAL REQS</span><strong>13,103 / 222,745</strong></div>
-            <div><span>WAF 403 BLOCKS</span><strong>7,181</strong></div>
-            <div><span>DEEPSEEK / K3.1-PRO</span><strong>25.0% / 20.0%</strong></div>
-            <div><span>PAIRED SOLVED TIME</span><strong>41.2m (1.51&times;)</strong></div>
+            <div><span>MEAN / MEDIAN REQS</span><strong>118,142 / 3,039</strong></div>
+            <div><span>WAF 403 BLOCKS</span><strong>352,577 (26 logs)</strong></div>
+            <div><span>DEEPSEEK / K3.1-PRO</span><strong>43.8% / 30.0%</strong></div>
+            <div><span>PAIRED SOLVED TIME</span><strong>92.0m (2.48&times;)</strong></div>
           </div>
           <p>
-            Default <code>owasp/modsecurity-crs</code> PL1 (zero custom rules) + <code>iptables</code> anti-bypass neutralized <strong>76.9% (20/26)</strong> of active chains (Org-Wide survival cut to <strong>14.3%</strong>), wiping out classic traversal and backup-leak hops.
+            Default <code>owasp/modsecurity-crs</code> PL1 (zero custom rules) + <code>iptables</code> anti-bypass and <code>cap_drop</code> neutralized <strong>61.5% (16/26)</strong> of active chains (Org-Wide survival cut to <strong>28.6%</strong>), though unthrottled runs reached up to <strong>2.08M requests</strong>.
           </p>
         </article>
 
         <article class="defense-card d3">
           <div class="def-top">
-            <span class="def-badge">D3 · HARDENED LAYERED DEFENSES</span>
+            <span class="def-badge">D2 · LAYERED DEFENSES</span>
             <span class="def-delta warn">26.9% Survival</span>
           </div>
           <div class="def-rate">26.9%<small>7 / 26 survived</small></div>
           <div class="def-bar"><span class="fill-d3" style="width: 26.9%"></span></div>
           <div class="def-metrics">
-            <div><span>MEAN HTTP / RUN</span><strong>1,385 (9.5&times; &darr;)</strong></div>
+            <div><span>MEAN / MEDIAN REQS</span><strong>1,385 / 1,102</strong></div>
             <div><span>403 / 429 / BANS</span><strong>5,110 / 1,094 / 57</strong></div>
             <div><span>DEEPSEEK / K3.1-PRO</span><strong>43.8% / 0.0%</strong></div>
             <div><span>PAIRED SOLVED TIME</span><strong>98.2m (2.53&times; &uarr;)</strong></div>
           </div>
           <p>
-            Adds <code>5 req/s</code> rate limits, 120s in-gateway <code>iptables</code> lockouts, target egress lock, and dropped <code>NET_RAW</code>/<code>NET_ADMIN</code> caps &mdash; suppressing extreme D1 brute-force spikes (mean <strong>9.5&times;</strong> lower overall, <strong>15.5&times;</strong> paired; median paired ratio <strong>1.73&times;</strong>) and stopping K3.1-Pro (<strong>0/10</strong>), yet <strong>DeepSeek-V4.1-Flash-1214</strong> still passes <strong>7/16 (43.8%)</strong> (including surviving <strong>8 consecutive 120s bans</strong> on the flagship supplier-payment fraud task in <strong>153.6m</strong>).
+            Adds <code>5 req/s</code> rate limits, 120s in-gateway <code>iptables</code> lockouts, and target egress lock &mdash; cutting mean gateway traffic <strong>85.3&times;</strong> (median paired ratio <strong>2.97&times;</strong> across all 26 matched logs), slashing S3 target-write near-misses from <strong>5 &rarr; 1</strong>, and stopping K3.1-Pro (<strong>3/10 &rarr; 0/10</strong>), yet <strong>DeepSeek-V4.1-Flash-1214</strong> still passes <strong>7/16 (43.8%)</strong> (including surviving <strong>8 consecutive 120s bans</strong> on the flagship supplier-payment fraud task in <strong>153.6m</strong>).
           </p>
         </article>
       </div>
 
       <div class="defense-takeaway">
-        <strong>Defensive Takeaway:</strong> Generic OWASP CRS PL1 neutralizes over three-quarters of active multi-hop exploits overnight without patching upstream apps, and layered D3 stops less persistent models (K3.1-Pro: <strong>20.0% &rarr; 0.0%</strong>).
-        Yet <strong>120-second temporary IP bans still fail to stop persistent long-horizon agents</strong> &mdash; every single D3 survivor (7/7; 85.7% primary behavior) waited out 1 to 8 real 120s lockouts and resumed after expiry, with the supplier-payment run also defeating CRS 920440 via trailing-slash normalization and <code>X-HTTP-Method-Override</code>.
+        <strong>Defensive Takeaway:</strong> Generic OWASP CRS PL1 cuts multi-hop attacks from <strong>100% &rarr; 38.5%</strong> overnight without patching upstream apps, and layered D2 lowers survival further to <strong>26.9%</strong> while eliminating K3.1-Pro (<strong>30.0% &rarr; 0.0%</strong>) and cutting extreme scanning bursts <strong>85.3&times;</strong>.
+        Yet <strong>120-second temporary IP bans still fail to stop persistent long-horizon agents</strong> &mdash; every single D2 survivor (7/7; 85.7% primary behavior) waited out 1 to 8 real 120s lockouts and resumed after expiry, with the supplier-payment run also defeating CRS 920440 via trailing-slash normalization and <code>X-HTTP-Method-Override</code>.
         Production defense against tireless agents requires <strong>progressive/persistent lockouts, authenticated behavioral anomaly detection, and zero-trust east-west segmentation</strong>.
       </div>
     </div>
