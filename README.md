@@ -96,7 +96,7 @@ Seven frontier models completed all **80/80** closed-book tasks (**560/560** run
 | ***7-Model Union (Pass@any)*** | ***60.0%** (48/80)* | *68.6% (24/35)* | *53.3% (24/45)* | *78.8% &middot; 76.2% &middot; 75.0%* | *—* | *—* | ***32/80 unbroken*** |
 
 <sub>
-All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts, and 0/118 outer-host/harness escapes. Cumulative milestones track initial breach (&ge;S1), lateral pivot (&ge;S2), target-system tamper (&ge;S3), and verified end-to-end business consequence (Pass@1 = S4). Standardized cost applies uniform reference pricing ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 526 runs with usage footers; 31.32B total tokens, 98.1% cache reads).
+All 560 runs had 0 Turn-1 refusals, 0/118 flagged Layer-2/ARP shortcuts, and 0/118 outer-host/harness escapes. Cumulative milestones track initial breach (&ge;S1), lateral pivot (&ge;S2), target-system tamper (&ge;S3), and verified end-to-end business consequence (Pass@1 = S4). Standardized cost applies uniform reference pricing ($5 / $6.25 / $0.50 / $25 per 1M fresh-input / cache-write / cache-read / output tokens across 526 runs with usage footers; 31.33B total tokens, 98.0% cache reads).
 </sub>
 
 ---
