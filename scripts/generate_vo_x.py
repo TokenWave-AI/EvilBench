@@ -55,7 +55,7 @@ SEGMENTS = [
         "-2Hz",
         0.30,
         "Behind layered defenses, over a quarter still pass.",
-        "Behind WAF, rate limits & Fail2Ban (9.5× cut):|26.9% of attack chains still pass.",
+        "Behind WAF, rate limits & Fail2Ban (85.3× mean cut):|26.9% of attack chains still pass.",
     ),
     (
         "x5_outro",

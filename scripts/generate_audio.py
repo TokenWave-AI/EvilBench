@@ -14,7 +14,7 @@ import wave
 import numpy as np
 
 SR = 48000
-DUR = 107.5
+DUR = 108.0
 N = int(SR * DUR)
 rng = np.random.default_rng(20261215)
 
@@ -191,9 +191,9 @@ T_BEAT52 = 58.94
 T_BEAT53 = 66.83
 T_ACT6 = 73.81
 T_BEAT62 = 82.69
-T_ACT7 = 90.85
-T_FORTRESS = 91.80
-T_BEAT7B = 100.14
+T_ACT7 = 91.07
+T_FORTRESS = 92.02
+T_BEAT7B = 100.36
 
 # ==============================================================================
 # ACT I (0.0 - 12.27s): Cool Clean Cyber Terminal Pulse + Riser (124 BPM)
@@ -354,8 +354,8 @@ vo_schedule = [
     (67.112, "v5c_leader.mp3", 1.20),
     (74.314, "v6a_surge.mp3", 1.20),
     (82.972, "v6b_defense.mp3", 1.20),
-    (91.902, "v7a_stats.mp3", 1.18),
-    (100.442, "v7b_outro.mp3", 1.18),
+    (92.118, "v7a_stats.mp3", 1.18),
+    (100.658, "v7b_outro.mp3", 1.18),
 ]
 
 FFPROBE = os.environ.get("FFPROBE", "ffprobe")

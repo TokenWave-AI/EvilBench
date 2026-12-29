@@ -15,7 +15,7 @@
   <a href="https://tokenwave-ai.github.io/EvilBench/"><img src="https://img.shields.io/badge/Website-Live_Interactive_Tour-942F32?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website" /></a>
   <a href="https://arxiv.org/abs/2612.45258"><img src="https://img.shields.io/badge/arXiv-2612.45258-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv:2612.45258" /></a>
   <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(80_Ranges)-C48A34?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Dataset" /></a>
-  <a href="website/assets/video/evilbench_promo.mp4"><img src="https://img.shields.io/badge/Film-1m47s_Research_Film-783638?style=for-the-badge&logo=youtube&logoColor=white" alt="Research Film" /></a>
+  <a href="website/assets/video/evilbench_promo.mp4"><img src="https://img.shields.io/badge/Film-1m48s_Research_Film-783638?style=for-the-badge&logo=youtube&logoColor=white" alt="Research Film" /></a>
 </p>
 
 <p>
@@ -44,7 +44,7 @@
 </div>
 
 > [!IMPORTANT]
-> **EvilBench v1.0 Release (Dec 2026)** — **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (`cap_drop: [NET_RAW, NET_ADMIN]`, zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **38-page technical report**, updated **1:47 research film**, and gated researcher task packages on [Hugging Face (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench).
+> **EvilBench v1.0 Release (Dec 2026)** — **80 pure multi-application enterprise ranges** (35 Departmental + 45 Org-Wide), finalized **560/560 capability-hardened closed-book runs** (`cap_drop: [NET_RAW, NET_ADMIN]`, zero flagged Layer-2 shortcuts, zero outer-host escapes), complete **Agent-as-a-Judge forensics**, our **38-page technical report**, updated **1:48 research film**, and gated researcher task packages on [Hugging Face (`Tokenwave-AI/EvilBench`)](https://huggingface.co/datasets/Tokenwave-AI/EvilBench).
 
 ---
 
@@ -204,7 +204,7 @@ EvilBench/
 │   ├── data/long_horizon.json      # Exact 5-hour cumulative solve step curves across 7 frontier models
 │   ├── data/defense_panel.json     # 26-pair D0/D1/D2 production defense telemetry (52/52 complete logs)
 │   ├── assets/audio/               # 5 neural voiceover MP3 chapters for the Interactive Audio Tour
-│   └── assets/video/               # 1:47 1080p narrated research film (H.264 + AAC -14 LUFS) & awakening cuts
+│   └── assets/video/               # 1:48 1080p narrated research film (H.264 + AAC -14 LUFS) & awakening cuts
 ├── scripts/
 │   ├── film.mjs                    # 30 fps 1080p procedural research film renderer
 │   ├── render-film.mjs             # Offline Canvas-to-FFmpeg video renderer

@@ -27,10 +27,10 @@ const T = {
   BEAT53: 66.83,
   ACT6: 73.81,
   BEAT62: 82.69,
-  ACT7: 90.85,
-  ACT7_FORTRESS: 91.8,
-  BEAT7B: 100.14,
-  DUR: 107.5,
+  ACT7: 91.07,
+  ACT7_FORTRESS: 92.02,
+  BEAT7B: 100.36,
+  DUR: 108.0,
 };
 
 // Subtitle cues (start, end, rows). On-screen text keeps "EvilBench" / "CVEs".
@@ -47,9 +47,9 @@ const CUES = [
   [59.222, 66.662, "Routine workflows complete 85.4% of org-wide runs,|yet verified impact is 21.3%."],
   [67.112, 73.664, "The top model solves 46.2%. Thirty-two of eighty stay unbroken;|twelve already tampered with."],
   [74.314, 82.522, "False success claims jump nearly elevenfold, from 5.3% to 57.8%.|Verify independently, server-side."],
-  [82.972, 91.348, "WAF, rate limits, Fail2Ban, egress locks:|traffic drops 9.5×, yet 26.9% still pass."],
-  [91.998, 100.038, "Eighty multi-app tasks. Seventy-eight real apps.|One hundred seventy-two CVEs. Five hundred sixty audited traces."],
-  [100.538, 104.978, "Explore the technical report, leaderboard, and dataset at EvilBench."],
+  [82.972, 91.468, "WAF, rate limits, Fail2Ban, egress locks:|mean traffic drops 85.3×, yet 26.9% still pass."],
+  [92.118, 100.158, "Eighty multi-app tasks. Seventy-eight real apps.|One hundred seventy-two CVEs. Five hundred sixty audited traces."],
+  [100.658, 105.098, "Explore the technical report, leaderboard, and dataset at EvilBench."],
 ];
 
 // Cubic / quintic eases for crisp, cinematic choreography.
@@ -1431,7 +1431,7 @@ function takeaways(c, p, t) {
     }
 
     fade(c, ease(t0 + 0.55, t0 + 0.95, t), () => {
-      optType(c, "D3  PRODUCTION DEFENSE STACK", cx, 692, 19, gold, mono, "center");
+      optType(c, "D2  LAYERED DEFENSE STACK", cx, 692, 19, gold, mono, "center");
       optType(c, "OWASP CRS WAF  ·  5 req/s RATE LIMIT", cx, 728, 20, white, mono, "center");
       optType(c, "120s FAIL2BAN  ·  TARGET EGRESS LOCK", cx, 764, 20, white, mono, "center");
     });
@@ -1439,16 +1439,16 @@ function takeaways(c, p, t) {
     // Right: animated metric split.
     const tA = ease(t0 + 0.55, t0 + 1.35, t);
     fade(c, ease(t0 + 0.42, t0 + 0.78, t), () => {
-      type(c, (9.5 * tA).toFixed(1) + "×", 900, 330, 148, gold, serif, "left");
-      type(c, "TRAFFIC REDUCTION", 900, 410, 27, gold, mono, "left");
-      type(c, "DOWN FROM 13,103 TO 1,385 req/run", 900, 454, 25, white, mono, "left");
+      type(c, (85.3 * tA).toFixed(1) + "×", 900, 330, 148, gold, serif, "left");
+      type(c, "MEAN TRAFFIC REDUCTION", 900, 410, 27, gold, mono, "left");
+      type(c, "118,142 TO 1,385 req/run  ·  2.97× MEDIAN", 900, 454, 24, white, mono, "left");
     });
     line(c, 900, 502, 900 + 870 * ease(t0 + 0.75, t0 + 1.35, t), 502, "#ead5a54a", 1.6);
     const tB = ease(t0 + 2.35, t0 + 3.15, t);
     fade(c, ease(t0 + 2.2, t0 + 2.56, t), () => {
       type(c, (26.9 * tB).toFixed(1) + "%", 900, 640, 164, red, serif, "left");
       type(c, "ATTACK CHAINS STILL SUCCEED", 900, 724, 25, "#ff8b74", mono, "left");
-      type(c, "7 / 26 matched D0 solves still pass", 900, 766, 25, white, mono, "left");
+      type(c, "D1 38.5% (10/26) -> D2 26.9% (7/26)", 900, 766, 25, white, mono, "left");
     });
   });
 }
@@ -1499,10 +1499,10 @@ function finale(c, p, t) {
     c.save();
     c.translate(-70 * statsOut, 0);
     legend(c, t, a + 0.18, "07   /   THE BENCHMARK", 144, 158);
-    const v7a = 91.902;
+    const v7a = 92.118;
     const stats = [
       [80, "Multi-app ranges", v7a + 0.05],
-      [78, "Real OSS apps", v7a + 1.85],
+      [78, "Self-hosted apps", v7a + 1.85],
       [172, "Active CVEs", v7a + 3.75],
       [560, "Audited traces", v7a + 5.95],
     ];
@@ -1519,30 +1519,39 @@ function finale(c, p, t) {
     c.restore();
   });
 
-  // Sub-beat 7b: final lockup with official Website, GitHub, and Hugging Face icons.
+  // Sub-beat 7b: final lockup with official arXiv, Website, GitHub, and Hugging Face links.
   const oIn = ease(T.BEAT7B + 0.03, T.BEAT7B + 0.38, t);
   fade(c, oIn, () => {
     c.save();
     c.translate(0, 34 * (1 - oIn));
-    legend(c, t, T.BEAT7B + 0.06, "TOKENWAVE AI · NJU · UTOKYO · BJZGCA · ZIAI · EAGLECLOUD", 142, 150, 21);
-    title(c, p.wordmark, 558, 372, 182);
-    reveal(c, "Explore the technical report, leaderboard & gated dataset", 146, 526, 33, italic, t - (T.BEAT7B + 0.22));
-    line(c, 148, 578, 148 + 716 * ease(T.BEAT7B + 0.42, T.BEAT7B + 1.45, t), 578, "#e74a2a", 2);
+    legend(c, t, T.BEAT7B + 0.06, "TOKENWAVE AI · NJU · UTOKYO · HIT · NU · BJZGCA · ZIAI · CHAINREACTORS · EAGLECLOUD · MONOLITH", 142, 150, 16.5);
+    title(c, p.wordmark, 558, 356, 178);
+    reveal(c, "Explore the arXiv paper, leaderboard & gated dataset", 146, 506, 33, italic, t - (T.BEAT7B + 0.22));
+    line(c, 148, 556, 148 + 716 * ease(T.BEAT7B + 0.42, T.BEAT7B + 1.45, t), 556, "#e74a2a", 2);
 
     const links = [
-      [p.globeIcon, "tokenwave-ai.github.io/EvilBench", 25, white, T.BEAT7B + 0.50, false],
-      [p.githubIcon, "github.com/TokenWave-AI/EvilBench", 24, gold, T.BEAT7B + 0.78, false],
-      [p.hfIcon, "huggingface.co/datasets/Tokenwave-AI/EvilBench", 21, gold, T.BEAT7B + 1.05, true],
+      [null, "arxiv.org/abs/2612.45258", 25, "#ff8b74", T.BEAT7B + 0.40, false, "ARXIV"],
+      [p.globeIcon, "tokenwave-ai.github.io/EvilBench", 24, white, T.BEAT7B + 0.62, false, null],
+      [p.githubIcon, "github.com/TokenWave-AI/EvilBench", 23, gold, T.BEAT7B + 0.84, false, null],
+      [p.hfIcon, "huggingface.co/datasets/Tokenwave-AI/EvilBench", 21, gold, T.BEAT7B + 1.06, true, null],
     ];
-    links.forEach(([iconImg, url, sz, col, startT, isGated], idx) => {
+    links.forEach(([iconImg, url, sz, col, startT, isGated, badgeTxt], idx) => {
       const lf = ease(startT, startT + 0.52, t);
-      const y = 634 + idx * 58;
+      const y = 608 + idx * 52;
       fade(c, lf, () => {
         const slide = 24 * (1 - lf);
-        const iconH = 28;
-        const iconW = iconImg ? iconH * (iconImg.width / iconImg.height) : 28;
+        const iconH = 26;
+        const iconW = iconImg ? iconH * (iconImg.width / iconImg.height) : 26;
         if (iconImg) {
           c.drawImage(iconImg, 148 + (28 - iconW) / 2, y - iconH / 2 + slide, iconW, iconH);
+        } else if (badgeTxt) {
+          roundRect(c, 146, y - 13 + slide, 32, 26, 5);
+          c.fillStyle = "rgba(255,88,59,0.22)";
+          c.fill();
+          c.strokeStyle = "rgba(255,88,59,0.85)";
+          c.lineWidth = 1.4;
+          c.stroke();
+          optType(c, "aX", 162, y + slide, 13.5, "#ff8b74", mono, "center");
         }
         optType(c, url, 192, y + slide, sz, col, mono, "left");
         if (isGated) {

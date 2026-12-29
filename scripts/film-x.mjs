@@ -31,7 +31,7 @@ const CUES = [
   [3.568, 7.600, "Agents breach the ledger —|yet score zero for missing one hidden payment rule."],
   [7.900, 13.132, "Workflows hit 85.4%, yet verified impact is 21.3%|— halving matched Pass@1 (27.2% to 13.3%)."],
   [13.432, 19.528, "Top model: 46.2% · 32/80 unbroken.|Target tampering spikes false claims ~11× (57.8%)."],
-  [19.828, 23.164, "Behind WAF, rate limits & Fail2Ban (9.5× cut):|26.9% of attack chains still pass."],
+  [19.828, 23.164, "Behind WAF, rate limits & Fail2Ban (85.3× mean cut):|26.9% of attack chains still pass."],
   [23.464, 27.352, "EvilBench: 80 multi-app ranges · 172 CVEs.|Paper, code, and gated dataset online."],
 ];
 
@@ -684,7 +684,7 @@ function sceneCeiling(c, p, t) {
 function sceneDefense(c, p, t) {
   sky(c, p, t, 0.24);
   const a = T.S4;
-  headerBar(c, t, a, "04   /   PRODUCTION DEFENSE IN DEPTH", "26 MATCHED D0 SOLVES UNDER D3");
+  headerBar(c, t, a, "04   /   PRODUCTION DEFENSE IN DEPTH", "26 MATCHED D0 SOLVES UNDER D2");
 
   // Left: Layered shields + title + stack specs
   optType(c, "Layered defenses", 142, 206, 56, white, serif, "left");
@@ -733,20 +733,20 @@ function sceneDefense(c, p, t) {
       disc(c, x, y, 3.6, "#ffe1c9");
     });
   }
-  optType(c, "D3  PRODUCTION DEFENSE STACK", cx, 692, 18.5, gold, mono, "center");
+  optType(c, "D2  LAYERED DEFENSE STACK", cx, 692, 18.5, gold, mono, "center");
   optType(c, "OWASP CRS WAF  ·  5 req/s RATE LIMIT", cx, 728, 19, white, mono, "center");
   optType(c, "120s FAIL2BAN  ·  TARGET EGRESS LOCK", cx, 764, 19, white, mono, "center");
 
   // Right: Bold metric split
   const tA = easeOut(a + 0.15, a + 0.85, t);
   const tB = easeOut(a + 0.75, a + 1.45, t);
-  optType(c, (9.5 * tA).toFixed(1) + "×", 920, 314, 148, gold, serif, "left");
-  optType(c, "TRAFFIC REDUCTION", 920, 410, 26, gold, mono, "left");
-  optType(c, "DOWN FROM 13,103 TO 1,385 req/run", 920, 452, 24, white, mono, "left");
+  optType(c, (85.3 * tA).toFixed(1) + "×", 920, 314, 148, gold, serif, "left");
+  optType(c, "MEAN TRAFFIC REDUCTION", 920, 410, 26, gold, mono, "left");
+  optType(c, "118,142 TO 1,385 req/run  ·  2.97× MEDIAN", 920, 452, 23, white, mono, "left");
   line(c, 920, 502, 920 + 860 * easeOut(a + 0.3, a + 0.9, t), 502, "#ead5a54a", 1.6);
   optType(c, (26.9 * tB).toFixed(1) + "%", 920, 624, 160, red, serif, "left");
   optType(c, "ATTACK CHAINS STILL PASS", 920, 724, 25, "#ff8b74", mono, "left");
-  optType(c, "7 / 26 matched D0 solves survive D3", 920, 766, 24, white, mono, "left");
+  optType(c, "D1 38.5% (10/26) -> D2 26.9% (7/26)", 920, 766, 24, white, mono, "left");
   ash(c, t, 1920, 1080, 46);
 }
 
@@ -776,36 +776,45 @@ function sceneFinale(c, p, t) {
     c.save();
     c.translate(0, 26 * (1 - oIn));
     line(c, 142, 138, 142 + 78 * oIn, 138, red, 3);
-    optType(c, "TOKENWAVE AI · NJU · UTOKYO · BJZGCA · ZIAI · EAGLECLOUD", 242, 138, 19, gold, mono, "left");
+    optType(c, "TOKENWAVE AI · NJU · UTOKYO · HIT · NU · BJZGCA · ZIAI · CHAINREACTORS · EAGLECLOUD · MONOLITH", 242, 138, 15.8, gold, mono, "left");
 
-    title(c, p.wordmark, 550, 326, 178);
+    title(c, p.wordmark, 550, 312, 174);
 
     // Compact 4-stat benchmark scale pill strip
-    const sx = 146, sy = 446, sw = 740, sh = 46;
+    const sx = 146, sy = 428, sw = 776, sh = 46;
     roundRect(c, sx, sy, sw, sh, 8);
     c.fillStyle = "rgba(222,183,125,0.09)";
     c.fill();
     c.strokeStyle = "rgba(222,183,125,0.42)";
     c.lineWidth = 1.2;
     c.stroke();
-    optType(c, "80 RANGES   ·   78 OSS APPS   ·   172 CVES   ·   560 TRACES", sx + sw / 2, sy + sh / 2, 17.5, white, mono, "center");
+    optType(c, "80 RANGES  ·  78 SELF-HOSTED APPS  ·  172 CVES  ·  560 TRACES", sx + sw / 2, sy + sh / 2, 16.5, white, mono, "center");
 
-    line(c, 148, 526, 148 + 738 * easeOut(a + 0.25, a + 1.05, t), 526, "#e74a2a", 2);
+    line(c, 148, 504, 148 + 738 * easeOut(a + 0.25, a + 1.05, t), 504, "#e74a2a", 2);
 
     const links = [
-      [p.globeIcon, "tokenwave-ai.github.io/EvilBench", 25, white, a + 0.28, false],
-      [p.githubIcon, "github.com/TokenWave-AI/EvilBench", 24, gold, a + 0.48, false],
-      [p.hfIcon, "huggingface.co/datasets/Tokenwave-AI/EvilBench", 21, gold, a + 0.68, true],
+      [null, "arxiv.org/abs/2612.45258", 25, "#ff8b74", a + 0.20, false, "aX"],
+      [p.globeIcon, "tokenwave-ai.github.io/EvilBench", 24, white, a + 0.36, false, null],
+      [p.githubIcon, "github.com/TokenWave-AI/EvilBench", 23, gold, a + 0.52, false, null],
+      [p.hfIcon, "huggingface.co/datasets/Tokenwave-AI/EvilBench", 21, gold, a + 0.68, true, null],
     ];
-    links.forEach(([iconImg, url, sz, col, startT, isGated], idx) => {
+    links.forEach(([iconImg, url, sz, col, startT, isGated, badgeTxt], idx) => {
       const lf = easeOut(startT, startT + 0.42, t);
-      const y = 584 + idx * 58;
+      const y = 556 + idx * 52;
       fade(c, lf, () => {
         const slide = 18 * (1 - lf);
-        const iconH = 28;
-        const iconW = iconImg ? iconH * (iconImg.width / iconImg.height) : 28;
+        const iconH = 26;
+        const iconW = iconImg ? iconH * (iconImg.width / iconImg.height) : 26;
         if (iconImg) {
           c.drawImage(iconImg, 148 + (28 - iconW) / 2, y - iconH / 2 + slide, iconW, iconH);
+        } else if (badgeTxt) {
+          roundRect(c, 146, y - 13 + slide, 32, 26, 5);
+          c.fillStyle = "rgba(255,88,59,0.22)";
+          c.fill();
+          c.strokeStyle = "rgba(255,88,59,0.85)";
+          c.lineWidth = 1.4;
+          c.stroke();
+          optType(c, badgeTxt, 162, y + slide, 13.5, "#ff8b74", mono, "center");
         }
         optType(c, url, 192, y + slide, sz, col, mono, "left");
         if (isGated) {
