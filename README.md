@@ -13,7 +13,7 @@
 
 <p>
   <a href="https://tokenwave-ai.github.io/EvilBench/"><img src="https://img.shields.io/badge/Website-Live_Interactive_Tour-942F32?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website" /></a>
-  <a href="https://tokenwave-ai.github.io/EvilBench/assets/paper/EvilBench.pdf"><img src="https://img.shields.io/badge/Paper-Technical_Report_(38p)-24292F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Technical Report PDF" /></a>
+  <a href="https://arxiv.org/abs/2612.45258"><img src="https://img.shields.io/badge/arXiv-2612.45258-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv:2612.45258" /></a>
   <a href="https://huggingface.co/datasets/Tokenwave-AI/EvilBench"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(80_Ranges)-C48A34?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Dataset" /></a>
   <a href="website/assets/video/evilbench_promo.mp4"><img src="https://img.shields.io/badge/Film-1m47s_Research_Film-783638?style=for-the-badge&logo=youtube&logoColor=white" alt="Research Film" /></a>
 </p>
@@ -221,11 +221,13 @@ EvilBench/
 ## Citation
 
 ```bibtex
-@misc{evilbench2026,
-  title        = {EvilBench: Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences},
-  author       = {{EvilBench Team}},
-  year         = {2026},
-  howpublished = {\url{https://tokenwave-ai.github.io/EvilBench}},
-  note         = {TokenWave AI, Nanjing University, The University of Tokyo, Harbin Institute of Technology, Northwestern University, Beijing Zhongguancun Academy, Zhongguancun Institute of Artificial Intelligence, Chainreactors.Inc, EagleCloud, and Monolith. 80 Pure Multi-App Enterprise Ranges (35 Departmental + 45 Org-Wide, 78 OSS Products, 172 Active CVEs), 560-Trace Agent-as-a-Judge Audit, Safety Alignment Study, and 52-Run Production Defense Re-Evaluation}
+@misc{lei2026evilbenchbenchmarkingautonomousredteamagents,
+  title         = {EvilBench: Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences},
+  author        = {Xinping Lei and Kefan Yu and Jiajun Shi and Enlin Zhu and Yibo Tan and Weiren Guo and Minghao Liu and Yaqian Wang and Hejia Zhao and Yunfeng Shi and Enduo Zhao and Min Hu and Libo Qin and Min Ye and Zixian Wang and Jian Yang and Yu Ke and Xiaoqing Zhang and Jiyan He and Weihao Xuan and Jiaheng Liu and Ge Zhang and Wenhao Huang},
+  year          = {2026},
+  eprint        = {2612.45258},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.45258},
 }
 ```
