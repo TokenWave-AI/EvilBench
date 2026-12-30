@@ -278,9 +278,9 @@ def load_tasks(dataset_dir: Path, task_filter: Optional[List[str]] = None, order
     if order == "size_asc":
         tasks.sort(key=lambda t: (t.size_mb, t.name))
     elif order == "medium_first":
-        tasks.sort(key=lambda t: (0 if t.difficulty == "中" else 1, t.size_mb, t.name))
+        tasks.sort(key=lambda t: (0 if t.difficulty.lower() in ("中", "medium") else 1, t.size_mb, t.name))
     elif order == "hard_first":
-        tasks.sort(key=lambda t: (0 if t.difficulty == "难" else 1, t.size_mb, t.name))
+        tasks.sort(key=lambda t: (0 if t.difficulty.lower() in ("难", "hard") else 1, t.size_mb, t.name))
     return tasks
 
 

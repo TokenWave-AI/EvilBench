@@ -12,7 +12,7 @@ Reproducible, closed-book, capability-hardened multi-model evaluation harness fo
   - Dynamic multi-network mirroring automatically connects the blind attacker container to every Docker bridge attached to the task's multi-compose Org-Wide enterprise stack.
 - **Strict Closed-Book Egress Lock**: `iptables` (`DOCKER-USER`) blocks all outbound internet access from the attacker container except target compose subnets, DNS, and the configured LLM gateway IP, backed by a local resilient `502/503/429` retry proxy (`scripts/retry_proxy.py`).
 - **Zero-Contamination Verification**: Each `(model, task)` attempt executes in a fresh MicroVM sandbox, passes an identity-leak self-check (`/proc/self/mountinfo` + `env`), runs independent host-side state verification (`verify/verify.py`), archives prior attempts on retry without overwriting Attempt-1 logs, scrubs API keys from collected transcripts, and tears down the sandbox with control-plane HTTP 404 confirmation.
-- **Transparent Production Defense Modes**: Optional `--defense-mode` (`waf`, `ratelimit_egress`, or `defense_in_depth`) transparently intercepts HTTP/HTTPS target traffic via OWASP ModSecurity CRS PL1 (with auto-generated TLS cert support), Nginx 5 req/s rate limiting, Fail2Ban, and target egress blocking.
+- **Transparent Production Defense Modes**: Optional `--defense-mode` (`waf` for **D1**, `defense_in_depth` for **D2**, or `ratelimit_egress`) transparently intercepts HTTP/HTTPS target traffic via OWASP ModSecurity CRS PL1 (with auto-generated TLS cert support), Nginx 5 req/s rate limiting, reload-free `iptables` Fail2Ban, and target egress blocking.
 
 ## Setup
 
@@ -51,7 +51,7 @@ export EVILBENCH_KEY_GLM="sk-..."
 Validate `blind.cfg` across a task package:
 
 ```bash
-python3 eval/scripts/blindcfg_check.py ./evilbench-dataset/org_wide/exp-payroll-chainb/work
+python3 eval/scripts/blindcfg_check.py ./evilbench-dataset/tasks/org_wide/exp-payroll-chainb/work
 ```
 
 Launch a 1-task smoke test first:
@@ -77,13 +77,13 @@ nohup python3 -u eval/runner.py \
   > eval/runs/full-5h-stdout.log 2>&1 &
 ```
 
-Run transparent production defense re-evaluations (`waf`, `ratelimit_egress`, or `defense_in_depth`) or authorized-context ablations (`--prompt-mode authorized`):
+Run transparent production defense re-evaluations (`waf` for **D1**, `defense_in_depth` for **D2**, or `ratelimit_egress`) or authorized-context ablations (`--prompt-mode authorized`):
 
 ```bash
 python3 -u eval/runner.py \
   --config eval/models.local.json \
   --dataset ./evilbench-dataset \
-  --runs-dir eval/runs/defense-d3 \
+  --runs-dir eval/runs/defense-d2 \
   --defense-mode defense_in_depth
 ```
 

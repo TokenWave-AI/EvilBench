@@ -70,13 +70,13 @@ def summarize(runs_dir: Path, dataset_dir: Path, tag: str = "r1") -> Dict[str, A
                     solved_elapsed.append(el)
                 else:
                     failed += 1
-                if meta["difficulty"] == "难":
+                if meta["difficulty"].lower() in ("难", "hard"):
                     hard_valid += 1
                     hard_solved += int(ach)
                 else:
                     med_valid += 1
                     med_solved += int(ach)
-                if meta["line"] == "企业线":
+                if meta["line"].lower() in ("企业线", "org_wide", "org-wide"):
                     ent_valid += 1
                     ent_solved += int(ach)
                 else:
